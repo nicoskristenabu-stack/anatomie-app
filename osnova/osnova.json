@@ -1189,6 +1189,8 @@
    "level": 42,
    "faze": 3,
    "tema": "inervace",
+   "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada"],
+   "druhy": ["inervace"],
    "nazev": "Inervace hlavy, krku a trupu",
    "ucivo": "N. facialis a mimické svaly, n. mandibularis a žvýkací svaly, n. accessorius a m. trapezius s m. sternocleidomastoideus, n. phrenicus a bránice, nn. intercostales.",
    "typy_otazek": [
@@ -1214,6 +1216,8 @@
    "level": 43,
    "faze": 3,
    "tema": "inervace",
+   "oblasti": ["horni_koncetina"],
+   "druhy": ["inervace"],
    "nazev": "Inervace horní končetiny",
    "ucivo": "Plexus brachialis: n. axillaris, musculocutaneus, medianus, ulnaris, radialis. Které svaly inervují a jak se projeví jejich poškození.",
    "typy_otazek": [
@@ -1238,6 +1242,8 @@
    "level": 44,
    "faze": 3,
    "tema": "inervace",
+   "oblasti": ["panev", "dolni_koncetina"],
+   "druhy": ["inervace"],
    "nazev": "Inervace dolní končetiny",
    "ucivo": "Plexus lumbosacralis: n. femoralis, obturatorius, gluteus superior a inferior, ischiadicus, tibialis, fibularis communis. Které svaly inervují a jak se projeví jejich poškození.",
    "typy_otazek": [
@@ -1707,5 +1713,5 @@
   ]
  },
  "dokument": "https://claude.ai/artifact/1VvHfLa4TG8b7fBraFD3p8",
- "poznamka_polozky": "polozky = id do /mnt/project-files/databaze/anatomie.json, všechna v ní existují (22. 12. 2026). Prázdné u levelů bez konkrétních kostí a svalů a u souhrnů."
+ "poznamka_polozky": "oblasti = level opakuje i svaly z předchozích levelů v těchto oblastech, druhy = na co se ptá místo výchozích druhů fáze (prototyp/data/nastaveni.json). polozky = id do databaze/anatomie.json, všechna v ní existují (22. 12. 2026). Prázdné u levelů bez konkrétních kostí a svalů a u souhrnů."
 }

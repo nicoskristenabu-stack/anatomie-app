@@ -1,14 +1,14 @@
 {
-  "popis": "Ukázkové kolo soutěže. Soupeři jsou smyšlení. body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
+  "popis": "Ukázkové kolo soutěže. Otázky tvoří js/otazky.js z databáze podle oblasti, typu a obtížnosti; semínko z čísla kola zaručí, že je mají všichni stejné. Soupeři jsou smyšlení: body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
   "nazev": "Kosti a svaly na čas",
   "dni": 5,
   "sekundNaOtazku": 20,
   "bodyMax": 1000,
   "bodyMin": 500,
   "testy": [
-    {"id": "s1", "nazev": "Lebka"},
-    {"id": "s2", "nazev": "Páteř a trup"},
-    {"id": "s3", "nazev": "Svaly"}
+    {"id": "s1", "nazev": "Lebka", "otazek": 5, "typ": "bone", "oblasti": ["hlava"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
+    {"id": "s2", "nazev": "Páteř a trup", "otazek": 5, "oblasti": ["pater", "hrudnik", "bricho", "zada"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar", "upon", "funkce"]},
+    {"id": "s3", "nazev": "Svaly", "otazek": 5, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce", "inervace"]}
   ],
   "souperi": [
     {"jmeno": "Eliška", "body": [4630, 3710, 3580], "dny": [1, 2, 4]},
