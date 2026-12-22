@@ -22,7 +22,7 @@ async function nactiJson(url, nutne) {
 }
 async function nactiModel(url, hlas) {
   let r = await fetch(url).catch(() => null);
-  if (!r?.ok && url.endsWith('.glb')) r = await fetch(url = url.replace(/\.glb$/, '.json')); // server .glb neposílá, zkusí se model zabalený v JSON
+  if ((!r?.ok || /html/.test(r.headers.get('content-type'))) && url.endsWith('.glb')) r = await fetch(url = url.replace(/\.glb$/, '.json')); // server .glb neposílá, zkusí se model zabalený v JSON
   if (!r?.ok) throw Error('model ' + r?.status);
   if (!r.body) return r.arrayBuffer();
   const c = r.body.getReader(), kusy = []; let n = 0;
