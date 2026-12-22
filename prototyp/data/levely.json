@@ -1,0 +1,112 @@
+{
+  "popis": "Osnova levelů a pravidla vstupního testu, převzato z /osnova/osnova.json (první návrh). Pásma se zadani=true jsou ze zadání, ostatní jsou návrh.",
+  "xpZaOtazku": 10,
+  "faze": [
+    {
+      "id": 1,
+      "nazev": "Základy"
+    },
+    {
+      "id": 2,
+      "nazev": "Podrobná stavba"
+    },
+    {
+      "id": 3,
+      "nazev": "Souvislosti"
+    }
+  ],
+  "vstupni": {
+    "spravne": 4,
+    "spatne": -1,
+    "konecPo": 10,
+    "konecPod": 10
+  },
+  "pasma": [
+    {
+      "od": 0,
+      "level": 1,
+      "zadani": true
+    },
+    {
+      "od": 10,
+      "level": 4
+    },
+    {
+      "od": 21,
+      "level": 7
+    },
+    {
+      "od": 31,
+      "level": 10
+    },
+    {
+      "od": 41,
+      "level": 15,
+      "zadani": true
+    },
+    {
+      "od": 51,
+      "level": 21
+    },
+    {
+      "od": 61,
+      "level": 25
+    },
+    {
+      "od": 71,
+      "level": 29
+    },
+    {
+      "od": 81,
+      "level": 35,
+      "zadani": true
+    }
+  ],
+  "levely": [
+    {"level": 1, "faze": 1, "nazev": "Části těla, roviny a osy", "otazky": ["roviny_01", "roviny_04", "roviny_06", "roviny_03", "roviny_09", "roviny_02"]},
+    {"level": 2, "faze": 1, "nazev": "Směry na těle", "otazky": ["roviny_02", "roviny_03", "roviny_06", "roviny_09", "roviny_01", "roviny_04"]},
+    {"level": 3, "faze": 1, "nazev": "Pohyby v kloubech", "otazky": ["roviny_05", "roviny_07", "roviny_08", "svaly_hk_06", "roviny_02", "roviny_06"]},
+    {"level": 4, "faze": 1, "nazev": "Stavba kosti a přehled kostry", "otazky": ["roviny_10", "roviny_11", "roviny_12", "kosti_hk_09", "dolni_01", "lebka_05"]},
+    {"level": 5, "faze": 1, "nazev": "Lebka: hlavní kosti", "otazky": ["lebka_01", "lebka_11", "lebka_02", "lebka_05", "lebka_13", "lebka_15"]},
+    {"level": 6, "faze": 1, "nazev": "Páteř: oddíly", "otazky": ["pater_01", "pater_02", "pater_05", "pater_03", "pater_06", "pater_07"]},
+    {"level": 7, "faze": 1, "nazev": "Kostra hrudníku", "otazky": ["pater_04", "pater_08", "pater_09", "pater_05", "svaly_trupu_01", "svaly_trupu_07"]},
+    {"level": 8, "faze": 1, "nazev": "Kosti horní končetiny: přehled", "otazky": ["kosti_hk_01", "kosti_hk_02", "kosti_hk_06", "kosti_hk_09", "kosti_hk_05", "kosti_hk_03"]},
+    {"level": 9, "faze": 1, "nazev": "Pánev a kosti dolní končetiny: přehled", "otazky": ["dolni_01", "dolni_02", "dolni_03", "dolni_07", "dolni_09", "dolni_06"]},
+    {"level": 10, "faze": 1, "nazev": "Jak číst názvy svalů", "otazky": ["nazvy_01", "nazvy_02", "nazvy_03", "nazvy_04", "nazvy_05", "svaly_hk_07"]},
+    {"level": 11, "faze": 1, "nazev": "Svaly hlavy a krku: přehled", "otazky": ["svaly_hlavy_01", "svaly_hlavy_05", "svaly_hlavy_02", "svaly_hlavy_04", "svaly_hlavy_06", "svaly_hlavy_07"]},
+    {"level": 12, "faze": 1, "nazev": "Svaly trupu: přehled", "otazky": ["svaly_trupu_01", "svaly_trupu_06", "zada_01", "zada_06", "svaly_trupu_08", "svaly_trupu_07"]},
+    {"level": 13, "faze": 1, "nazev": "Svaly končetin: přehled", "otazky": ["svaly_hk_01", "svaly_hk_05", "svaly_hk_07", "dolni_05", "dolni_08", "svaly_hk_06"]},
+    {"level": 14, "faze": 1, "nazev": "Souhrn základů", "otazky": ["roviny_01", "lebka_05", "pater_01", "kosti_hk_06", "dolni_07", "svaly_trupu_01"]},
+    {"level": 15, "faze": 2, "nazev": "Lebka: mozková část", "otazky": ["lebka_01", "lebka_06", "lebka_08", "lebka_15", "lebka_03", "lebka_05"]},
+    {"level": 16, "faze": 2, "nazev": "Lebka: obličejová část", "otazky": ["lebka_02", "lebka_12", "lebka_13", "lebka_14", "lebka_07", "lebka_11"]},
+    {"level": 17, "faze": 2, "nazev": "Lebka: báze a otvory", "otazky": ["lebka_04", "lebka_08", "lebka_09", "lebka_10", "lebka_03", "lebka_15"]},
+    {"level": 18, "faze": 2, "nazev": "Mimické svaly", "otazky": ["svaly_hlavy_02", "svaly_hlavy_05", "svaly_hlavy_01", "lebka_09", "svaly_hlavy_03", "svaly_hlavy_06"]},
+    {"level": 19, "faze": 2, "nazev": "Žvýkací svaly a čelistní kloub", "otazky": ["svaly_hlavy_01", "svaly_hlavy_03", "svaly_hlavy_06", "lebka_07", "lebka_10", "svaly_hlavy_05"]},
+    {"level": 20, "faze": 2, "nazev": "Svaly krku", "otazky": ["svaly_hlavy_04", "svaly_hlavy_07", "svaly_hlavy_08", "svaly_hlavy_02", "zada_02", "svaly_hlavy_01"]},
+    {"level": 21, "faze": 2, "nazev": "Obratle", "otazky": ["pater_01", "pater_02", "pater_03", "pater_05", "pater_06", "pater_07"]},
+    {"level": 22, "faze": 2, "nazev": "Spojení páteře a hrudníku", "otazky": ["pater_04", "pater_07", "pater_08", "pater_09", "pater_06", "pater_03"]},
+    {"level": 23, "faze": 2, "nazev": "Svaly hrudníku a bránice", "otazky": ["svaly_trupu_01", "svaly_trupu_02", "svaly_trupu_04", "svaly_trupu_05", "svaly_trupu_03", "svaly_trupu_09"]},
+    {"level": 24, "faze": 2, "nazev": "Svaly břicha", "otazky": ["svaly_trupu_06", "svaly_trupu_08", "svaly_trupu_07", "nazvy_05", "svaly_trupu_01", "zada_06"]},
+    {"level": 25, "faze": 2, "nazev": "Zádové svaly: povrchové", "otazky": ["zada_01", "zada_02", "zada_03", "zada_04", "zada_06", "zada_07"]},
+    {"level": 26, "faze": 2, "nazev": "Zádové svaly: hluboké", "otazky": ["zada_05", "zada_08", "zada_06", "pater_06", "zada_01", "pater_05"]},
+    {"level": 27, "faze": 2, "nazev": "Lopatka, klíční kost a kost pažní", "otazky": ["kosti_hk_01", "kosti_hk_06", "kosti_hk_07", "kosti_hk_09", "kosti_hk_04", "kosti_hk_05"]},
+    {"level": 28, "faze": 2, "nazev": "Předloktí a ruka", "otazky": ["kosti_hk_02", "kosti_hk_03", "kosti_hk_08", "kosti_hk_05", "kosti_hk_06", "roviny_07"]},
+    {"level": 29, "faze": 2, "nazev": "Svaly ramene a paže", "otazky": ["svaly_hk_01", "svaly_hk_03", "svaly_hk_04", "svaly_hk_05", "svaly_hk_07", "svaly_hk_02"]},
+    {"level": 30, "faze": 2, "nazev": "Svaly předloktí a ruky", "otazky": ["svaly_hk_08", "svaly_hk_06", "roviny_07", "kosti_hk_03", "kosti_hk_08", "svaly_hk_04"]},
+    {"level": 31, "faze": 2, "nazev": "Pánev a stehenní kost", "otazky": ["dolni_01", "dolni_02", "dolni_09", "dolni_07", "dolni_10", "dolni_05"]},
+    {"level": 32, "faze": 2, "nazev": "Bérec a noha", "otazky": ["dolni_03", "dolni_07", "dolni_06", "dolni_08", "dolni_01", "dolni_09"]},
+    {"level": 33, "faze": 2, "nazev": "Svaly kyčle a stehna", "otazky": ["dolni_04", "dolni_05", "dolni_10", "dolni_06", "dolni_09", "dolni_01"]},
+    {"level": 34, "faze": 2, "nazev": "Svaly bérce a nohy", "otazky": ["dolni_08", "dolni_03", "dolni_07", "dolni_06", "dolni_04", "dolni_05"]},
+    {"level": 35, "faze": 3, "nazev": "Páteř a držení těla", "otazky": ["pater_06", "pater_07", "zada_08", "zada_05", "pater_03", "pater_02"]},
+    {"level": 36, "faze": 3, "nazev": "Dýchání a břišní stěna", "otazky": ["svaly_trupu_07", "svaly_trupu_01", "svaly_trupu_02", "svaly_trupu_08", "svaly_trupu_06", "pater_04"]},
+    {"level": 37, "faze": 3, "nazev": "Lopatka v pohybu", "otazky": ["svaly_trupu_03", "zada_07", "zada_02", "zada_04", "svaly_trupu_05", "zada_06"]},
+    {"level": 38, "faze": 3, "nazev": "Rameno a loket v pohybu", "otazky": ["svaly_hk_01", "svaly_hk_03", "svaly_hk_05", "svaly_hk_06", "svaly_trupu_04", "zada_04"]},
+    {"level": 39, "faze": 3, "nazev": "Zápěstí a ruka v pohybu", "otazky": ["roviny_07", "svaly_hk_08", "kosti_hk_08", "kosti_hk_03", "svaly_hk_06", "kosti_hk_02"]},
+    {"level": 40, "faze": 3, "nazev": "Kyčel a koleno v pohybu", "otazky": ["dolni_05", "dolni_04", "dolni_10", "dolni_06", "dolni_09", "dolni_01"]},
+    {"level": 41, "faze": 3, "nazev": "Hlezno a noha v pohybu", "otazky": ["dolni_08", "dolni_03", "dolni_07", "dolni_06", "dolni_04", "dolni_10"]},
+    {"level": 42, "faze": 3, "nazev": "Inervace hlavy, krku a trupu", "otazky": ["svaly_hlavy_02", "svaly_hlavy_03", "svaly_trupu_02", "svaly_trupu_03", "zada_02", "lebka_09"]},
+    {"level": 43, "faze": 3, "nazev": "Inervace horní končetiny", "otazky": ["svaly_hk_02", "svaly_hk_04", "svaly_hk_08", "svaly_hk_09", "kosti_hk_04", "zada_03"]},
+    {"level": 44, "faze": 3, "nazev": "Inervace dolní končetiny", "otazky": ["dolni_04", "dolni_11", "dolni_12", "dolni_13", "dolni_10", "dolni_08"]},
+    {"level": 45, "faze": 3, "nazev": "Závěrečná zkouška", "otazky": ["lebka_10", "svaly_hlavy_08", "svaly_trupu_03", "svaly_hk_09", "dolni_12", "zada_08"]}
+  ]
+}

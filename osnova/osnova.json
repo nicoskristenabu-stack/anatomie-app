@@ -1,0 +1,1711 @@
+{
+ "verze": "0.1",
+ "stav": "první návrh, neschváleno",
+ "datum": "2026-12-22",
+ "typy_otazek": {
+  "výběr": "jedna správná ze čtyř možností",
+  "poznávačka": "najít nebo pojmenovat strukturu na obrázku či 3D modelu",
+  "přiřazování": "spojit dvojice, např. sval a funkce",
+  "řazení": "seřadit položky, např. vrstvy nebo kosti",
+  "psaní": "napsat latinský název",
+  "situace": "krátký příběh, student určí sval, kost nebo nerv"
+ },
+ "level_stavba": {
+  "lekci": 3,
+  "otazek_v_lekci": 8
+ },
+ "levely": [
+  {
+   "level": 1,
+   "faze": 1,
+   "tema": "orientace",
+   "nazev": "Části těla, roviny a osy",
+   "ucivo": "Caput, collum, truncus, membrum superius a inferius. Anatomická poloha. Rovina mediánní, sagitální, frontální a transverzální, tři osy těla.",
+   "typy_otazek": [
+    "výběr",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 2,
+   "faze": 1,
+   "tema": "orientace",
+   "nazev": "Směry na těle",
+   "ucivo": "Kraniální a kaudální, ventrální a dorzální, mediální a laterální, proximální a distální. Na ruce palmární, radiální a ulnární, na noze plantární, tibiální a fibulární.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 3,
+   "faze": 1,
+   "tema": "orientace",
+   "nazev": "Pohyby v kloubech",
+   "ucivo": "Flexe, extenze, abdukce, addukce, rotace, pronace, supinace, elevace, deprese a opozice palce.",
+   "typy_otazek": [
+    "výběr",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 4,
+   "faze": 1,
+   "tema": "orientace",
+   "nazev": "Stavba kosti a přehled kostry",
+   "ucivo": "Epifýza, metafýza, diafýza. Kosti dlouhé, krátké, ploché a nepravidelné. Osová kostra a kostra končetin.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1"
+   ],
+   "polozky": [
+    "femur",
+    "clavicula"
+   ]
+  },
+  {
+   "level": 5,
+   "faze": 1,
+   "tema": "lebka",
+   "nazev": "Lebka: hlavní kosti",
+   "ucivo": "Os frontale, parietale, temporale, occipitale, zygomaticum, nasale, maxilla, mandibula. Mozková a obličejová část.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L2"
+   ],
+   "polozky": [
+    "os_frontale",
+    "os_parietale",
+    "os_temporale",
+    "os_occipitale",
+    "os_zygomaticum",
+    "os_nasale",
+    "maxilla",
+    "mandibula"
+   ]
+  },
+  {
+   "level": 6,
+   "faze": 1,
+   "tema": "páteř a hrudník",
+   "nazev": "Páteř: oddíly",
+   "ucivo": "7 krčních, 12 hrudních a 5 bederních obratlů, os sacrum, os coccygis. Lordóza a kyfóza.",
+   "typy_otazek": [
+    "výběr",
+    "řazení",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L4"
+   ],
+   "polozky": [
+    "os_sacrum",
+    "os_coccygis",
+    "vertebrae_cervicales",
+    "vertebrae_thoracicae",
+    "vertebrae_lumbales"
+   ]
+  },
+  {
+   "level": 7,
+   "faze": 1,
+   "tema": "páteř a hrudník",
+   "nazev": "Kostra hrudníku",
+   "ucivo": "Sternum a jeho tři části. 12 párů žeber: pravá, nepravá a volná.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L4"
+   ],
+   "polozky": [
+    "sternum",
+    "costae",
+    "costa_1",
+    "costa_2",
+    "costa_3",
+    "costa_4",
+    "costa_5",
+    "costa_6",
+    "costa_7",
+    "costa_8",
+    "costa_9",
+    "costa_10",
+    "costa_11",
+    "costa_12"
+   ]
+  },
+  {
+   "level": 8,
+   "faze": 1,
+   "tema": "kosti horní končetiny",
+   "nazev": "Kosti horní končetiny: přehled",
+   "ucivo": "Clavicula, scapula, humerus, radius, ulna, ossa carpi, ossa metacarpi, phalanges.",
+   "typy_otazek": [
+    "poznávačka",
+    "řazení",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L7"
+   ],
+   "polozky": [
+    "clavicula",
+    "scapula",
+    "humerus",
+    "radius",
+    "ulna",
+    "ossa_metacarpi",
+    "phalanges_manus"
+   ]
+  },
+  {
+   "level": 9,
+   "faze": 1,
+   "tema": "dolní končetina a pánev",
+   "nazev": "Pánev a kosti dolní končetiny: přehled",
+   "ucivo": "Os coxae, femur, patella, tibia, fibula, ossa tarsi, ossa metatarsi, phalanges.",
+   "typy_otazek": [
+    "poznávačka",
+    "řazení",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "os_coxae",
+    "femur",
+    "patella",
+    "tibia",
+    "fibula",
+    "ossa_metatarsi",
+    "phalanges_pedis"
+   ]
+  },
+  {
+   "level": 10,
+   "faze": 1,
+   "tema": "orientace",
+   "nazev": "Jak číst názvy svalů",
+   "ucivo": "Začátek, úpon, bříško a šlacha. Slova v názvech: longus, brevis, major, minor, biceps, flexor, extensor.",
+   "typy_otazek": [
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 11,
+   "faze": 1,
+   "tema": "svaly hlavy a krku",
+   "nazev": "Svaly hlavy a krku: přehled",
+   "ucivo": "M. occipitofrontalis, m. orbicularis oculi, m. orbicularis oris, m. masseter, m. temporalis, platysma, m. sternocleidomastoideus.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1",
+    "L3"
+   ],
+   "polozky": [
+    "m_occipitofrontalis",
+    "m_orbicularis_oculi",
+    "m_orbicularis_oris",
+    "m_masseter",
+    "m_temporalis",
+    "platysma",
+    "m_sternocleidomastoideus"
+   ]
+  },
+  {
+   "level": 12,
+   "faze": 1,
+   "tema": "svaly trupu",
+   "nazev": "Svaly trupu: přehled",
+   "ucivo": "M. pectoralis major, m. serratus anterior, diaphragma, m. rectus abdominis, m. obliquus externus abdominis, m. trapezius, m. latissimus dorsi, m. erector spinae.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "L1",
+    "L5",
+    "L6"
+   ],
+   "polozky": [
+    "m_pectoralis_major",
+    "m_serratus_anterior",
+    "diaphragma",
+    "m_rectus_abdominis",
+    "m_obliquus_externus_abdominis",
+    "m_trapezius",
+    "m_latissimus_dorsi",
+    "m_erector_spinae"
+   ]
+  },
+  {
+   "level": 13,
+   "faze": 1,
+   "tema": "svaly končetin",
+   "nazev": "Svaly končetin: přehled",
+   "ucivo": "M. deltoideus, m. biceps brachii, m. triceps brachii, m. gluteus maximus, m. quadriceps femoris, zadní svaly stehna, m. tibialis anterior, m. triceps surae.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_deltoideus",
+    "m_biceps_brachii",
+    "m_triceps_brachii",
+    "m_gluteus_maximus",
+    "m_tibialis_anterior",
+    "m_quadriceps_femoris",
+    "m_triceps_surae",
+    "m_biceps_femoris",
+    "m_semitendinosus",
+    "m_semimembranosus"
+   ]
+  },
+  {
+   "level": 14,
+   "faze": 1,
+   "tema": "souhrn",
+   "nazev": "Souhrn základů",
+   "ucivo": "Průřez levely 1 až 13 bez nového učiva.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 20,
+    "spravne": 16
+   },
+   "podklad": [
+    "L1–L7",
+    "doplněno"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 15,
+   "faze": 2,
+   "tema": "lebka",
+   "nazev": "Lebka: mozková část",
+   "ucivo": "Os frontale, parietale, occipitale, temporale, sphenoidale, ethmoidale a jejich části. Sutura coronalis, sagittalis, lambdoidea, squamosa. Lupínky.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L2"
+   ],
+   "polozky": [
+    "os_frontale",
+    "os_parietale",
+    "os_occipitale",
+    "os_temporale",
+    "os_sphenoidale",
+    "os_ethmoidale"
+   ]
+  },
+  {
+   "level": 16,
+   "faze": 2,
+   "tema": "lebka",
+   "nazev": "Lebka: obličejová část",
+   "ucivo": "Maxilla, os zygomaticum, nasale, lacrimale, palatinum, vomer, concha nasalis inferior, os hyoideum. Mandibula: corpus, ramus, angulus, processus condylaris a coronoideus, foramen mentale.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L2"
+   ],
+   "polozky": [
+    "maxilla",
+    "os_zygomaticum",
+    "os_nasale",
+    "os_lacrimale",
+    "os_palatinum",
+    "vomer",
+    "concha_nasalis_inferior",
+    "os_hyoideum",
+    "mandibula"
+   ]
+  },
+  {
+   "level": 17,
+   "faze": 2,
+   "tema": "lebka",
+   "nazev": "Lebka: báze a otvory",
+   "ucivo": "Fossa cranii anterior, media a posterior. Sella turcica, foramen magnum, canalis opticus, foramen ovale. Processus mastoideus a styloideus.",
+   "typy_otazek": [
+    "poznávačka",
+    "výběr",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L2"
+   ],
+   "polozky": [
+    "os_sphenoidale",
+    "os_temporale",
+    "os_occipitale",
+    "os_ethmoidale"
+   ]
+  },
+  {
+   "level": 18,
+   "faze": 2,
+   "tema": "svaly hlavy a krku",
+   "nazev": "Mimické svaly",
+   "ucivo": "M. occipitofrontalis, orbicularis oculi, orbicularis oris, zygomaticus major a minor, buccinator, nasalis, risorius, mentalis, depressor anguli oris. Výraz, který sval vytváří.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L3"
+   ],
+   "polozky": [
+    "m_occipitofrontalis",
+    "m_orbicularis_oculi",
+    "m_orbicularis_oris",
+    "m_zygomaticus_major",
+    "m_zygomaticus_minor",
+    "m_buccinator",
+    "m_nasalis",
+    "m_risorius",
+    "m_mentalis",
+    "m_depressor_anguli_oris"
+   ]
+  },
+  {
+   "level": 19,
+   "faze": 2,
+   "tema": "svaly hlavy a krku",
+   "nazev": "Žvýkací svaly a čelistní kloub",
+   "ucivo": "M. masseter, m. temporalis, m. pterygoideus medialis a lateralis: začátek, úpon, funkce. Articulatio temporomandibularis a její disk.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L3"
+   ],
+   "polozky": [
+    "m_masseter",
+    "m_temporalis",
+    "m_pterygoideus_medialis",
+    "m_pterygoideus_lateralis"
+   ]
+  },
+  {
+   "level": 20,
+   "faze": 2,
+   "tema": "svaly hlavy a krku",
+   "nazev": "Svaly krku",
+   "ucivo": "M. sternocleidomastoideus, platysma, svaly nad jazylkou a pod jazylkou, mm. scaleni, m. longus colli a capitis.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L3"
+   ],
+   "polozky": [
+    "m_sternocleidomastoideus",
+    "platysma",
+    "m_digastricus",
+    "m_mylohyoideus",
+    "m_geniohyoideus",
+    "m_stylohyoideus",
+    "m_sternohyoideus",
+    "m_sternothyroideus",
+    "m_thyrohyoideus",
+    "m_omohyoideus",
+    "m_scalenus_anterior",
+    "m_scalenus_medius",
+    "m_scalenus_posterior",
+    "m_longus_colli",
+    "m_longus_capitis"
+   ]
+  },
+  {
+   "level": 21,
+   "faze": 2,
+   "tema": "páteř a hrudník",
+   "nazev": "Obratle",
+   "ucivo": "Corpus, arcus, foramen vertebrale a výběžky. Atlas, axis, vertebra prominens. Rozdíly krčních, hrudních a bederních obratlů. Os sacrum a os coccygis.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L3",
+    "L4"
+   ],
+   "polozky": [
+    "vertebra_c1",
+    "vertebra_c2",
+    "vertebra_c7",
+    "os_sacrum",
+    "os_coccygis",
+    "vertebrae_cervicales",
+    "vertebrae_thoracicae",
+    "vertebrae_lumbales"
+   ]
+  },
+  {
+   "level": 22,
+   "faze": 2,
+   "tema": "páteř a hrudník",
+   "nazev": "Spojení páteře a hrudníku",
+   "ucivo": "Discus intervertebralis, vazy páteře, spojení atlasu s lebkou a s axis, sakroiliakální kloub. Stavba žebra, spojení žeber s obratli a se sternem.",
+   "typy_otazek": [
+    "poznávačka",
+    "výběr",
+    "řazení"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L3",
+    "L4"
+   ],
+   "polozky": [
+    "sternum",
+    "costae",
+    "vertebra_c1",
+    "vertebra_c2",
+    "os_sacrum"
+   ]
+  },
+  {
+   "level": 23,
+   "faze": 2,
+   "tema": "svaly hrudníku a břicha",
+   "nazev": "Svaly hrudníku a bránice",
+   "ucivo": "M. pectoralis major a minor, m. subclavius, m. serratus anterior, mm. intercostales externi a interni, m. transversus thoracis. Diaphragma a její otvory.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L5"
+   ],
+   "polozky": [
+    "m_pectoralis_major",
+    "m_pectoralis_minor",
+    "m_subclavius",
+    "m_serratus_anterior",
+    "mm_intercostales_externi",
+    "mm_intercostales_interni",
+    "m_transversus_thoracis",
+    "diaphragma"
+   ]
+  },
+  {
+   "level": 24,
+   "faze": 2,
+   "tema": "svaly hrudníku a břicha",
+   "nazev": "Svaly břicha",
+   "ucivo": "M. rectus abdominis, m. obliquus externus a internus abdominis, m. transversus abdominis, m. pyramidalis, m. quadratus lumborum. Pořadí vrstev, linea alba, ligamentum inguinale.",
+   "typy_otazek": [
+    "poznávačka",
+    "řazení",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L5"
+   ],
+   "polozky": [
+    "m_rectus_abdominis",
+    "m_obliquus_externus_abdominis",
+    "m_obliquus_internus_abdominis",
+    "m_transversus_abdominis",
+    "m_pyramidalis",
+    "m_quadratus_lumborum"
+   ]
+  },
+  {
+   "level": 25,
+   "faze": 2,
+   "tema": "zádové svaly",
+   "nazev": "Zádové svaly: povrchové",
+   "ucivo": "M. trapezius, m. latissimus dorsi, m. rhomboideus major a minor, m. levator scapulae, m. serratus posterior superior a inferior: začátek, úpon, funkce.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L6"
+   ],
+   "polozky": [
+    "m_trapezius",
+    "m_latissimus_dorsi",
+    "m_rhomboideus_major",
+    "m_rhomboideus_minor",
+    "m_levator_scapulae",
+    "m_serratus_posterior_superior",
+    "m_serratus_posterior_inferior"
+   ]
+  },
+  {
+   "level": 26,
+   "faze": 2,
+   "tema": "zádové svaly",
+   "nazev": "Zádové svaly: hluboké",
+   "ucivo": "M. splenius, m. iliocostalis, m. longissimus, m. spinalis, m. semispinalis, mm. multifidi, mm. rotatores, mm. suboccipitales. Směr snopců a funkce jednotlivých systémů.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L6"
+   ],
+   "polozky": [
+    "m_splenius_capitis",
+    "m_splenius_cervicis",
+    "m_iliocostalis",
+    "m_longissimus",
+    "m_spinalis",
+    "m_semispinalis",
+    "mm_multifidi",
+    "mm_rotatores",
+    "m_erector_spinae",
+    "m_transversospinalis",
+    "m_rectus_capitis_posterior_major",
+    "m_rectus_capitis_posterior_minor",
+    "m_obliquus_capitis_superior",
+    "m_obliquus_capitis_inferior"
+   ]
+  },
+  {
+   "level": 27,
+   "faze": 2,
+   "tema": "kosti horní končetiny",
+   "nazev": "Lopatka, klíční kost a kost pažní",
+   "ucivo": "Scapula: acromion, processus coracoideus, spina, cavitas glenoidalis. Clavicula: oba konce. Humerus: caput, tuberculum majus a minus, epikondyly, trochlea, capitulum, fossa olecrani.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L7"
+   ],
+   "polozky": [
+    "scapula",
+    "clavicula",
+    "humerus"
+   ]
+  },
+  {
+   "level": 28,
+   "faze": 2,
+   "tema": "kosti horní končetiny",
+   "nazev": "Předloktí a ruka",
+   "ucivo": "Radius: caput, tuberositas radii, processus styloideus. Ulna: olecranon, processus coronoideus. Osm zápěstních kostí, metakarpy, články prstů.",
+   "typy_otazek": [
+    "poznávačka",
+    "řazení",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "L7"
+   ],
+   "polozky": [
+    "radius",
+    "ulna",
+    "os_scaphoideum",
+    "os_lunatum",
+    "os_triquetrum",
+    "os_pisiforme",
+    "os_trapezium",
+    "os_trapezoideum",
+    "os_capitatum",
+    "os_hamatum",
+    "ossa_metacarpi",
+    "phalanges_manus",
+    "os_metacarpale_1",
+    "os_metacarpale_2",
+    "os_metacarpale_3",
+    "os_metacarpale_4",
+    "os_metacarpale_5"
+   ]
+  },
+  {
+   "level": 29,
+   "faze": 2,
+   "tema": "svaly horní končetiny",
+   "nazev": "Svaly ramene a paže",
+   "ucivo": "M. deltoideus, m. supraspinatus, infraspinatus, teres minor, teres major, subscapularis. M. biceps brachii, coracobrachialis, brachialis, triceps brachii: začátek, úpon, funkce.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_deltoideus",
+    "m_supraspinatus",
+    "m_infraspinatus",
+    "m_teres_minor",
+    "m_teres_major",
+    "m_subscapularis",
+    "m_biceps_brachii",
+    "m_coracobrachialis",
+    "m_brachialis",
+    "m_triceps_brachii"
+   ]
+  },
+  {
+   "level": 30,
+   "faze": 2,
+   "tema": "svaly horní končetiny",
+   "nazev": "Svaly předloktí a ruky",
+   "ucivo": "Přední skupina: flexory a pronátory. Zadní a zevní skupina: extenzory, m. brachioradialis, m. supinator. Svaly palce a malíku, mm. interossei, mm. lumbricales.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_pronator_teres",
+    "m_pronator_quadratus",
+    "m_flexor_carpi_radialis",
+    "m_palmaris_longus",
+    "m_flexor_carpi_ulnaris",
+    "m_flexor_digitorum_superficialis",
+    "m_flexor_digitorum_profundus",
+    "m_flexor_pollicis_longus",
+    "m_brachioradialis",
+    "m_supinator",
+    "m_extensor_digitorum",
+    "m_extensor_carpi_ulnaris",
+    "m_extensor_indicis",
+    "m_extensor_carpi_radialis_longus",
+    "m_extensor_carpi_radialis_brevis",
+    "m_extensor_digiti_minimi",
+    "m_abductor_pollicis_longus",
+    "m_extensor_pollicis_brevis",
+    "m_extensor_pollicis_longus",
+    "m_abductor_pollicis_brevis",
+    "m_flexor_pollicis_brevis",
+    "m_opponens_pollicis",
+    "m_adductor_pollicis",
+    "m_palmaris_brevis",
+    "m_abductor_digiti_minimi_manus",
+    "m_flexor_digiti_minimi_brevis_manus",
+    "m_opponens_digiti_minimi_manus",
+    "mm_lumbricales_manus",
+    "mm_interossei_palmares",
+    "mm_interossei_dorsales_manus"
+   ]
+  },
+  {
+   "level": 31,
+   "faze": 2,
+   "tema": "dolní končetina a pánev",
+   "nazev": "Pánev a stehenní kost",
+   "ucivo": "Os ilium, ischii a pubis, acetabulum, foramen obturatum, symphysis pubica. Femur: caput, collum, trochanter major a minor, linea aspera, kondyly.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "os_coxae",
+    "femur",
+    "os_ilium",
+    "os_ischii",
+    "os_pubis"
+   ]
+  },
+  {
+   "level": 32,
+   "faze": 2,
+   "tema": "dolní končetina a pánev",
+   "nazev": "Bérec a noha",
+   "ucivo": "Patella. Tibia: tuberositas tibiae, malleolus medialis. Fibula: caput, malleolus lateralis. Sedm zánártních kostí, metatarzy, články prstů.",
+   "typy_otazek": [
+    "poznávačka",
+    "řazení",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "patella",
+    "tibia",
+    "fibula",
+    "talus",
+    "calcaneus",
+    "os_naviculare",
+    "os_cuboideum",
+    "os_cuneiforme_mediale",
+    "os_cuneiforme_intermedium",
+    "os_cuneiforme_laterale",
+    "ossa_metatarsi",
+    "phalanges_pedis",
+    "os_metatarsale_1",
+    "os_metatarsale_2",
+    "os_metatarsale_3",
+    "os_metatarsale_4",
+    "os_metatarsale_5"
+   ]
+  },
+  {
+   "level": 33,
+   "faze": 2,
+   "tema": "svaly dolní končetiny",
+   "nazev": "Svaly kyčle a stehna",
+   "ucivo": "M. iliopsoas, m. gluteus maximus, medius a minimus, m. tensor fasciae latae, m. piriformis, m. sartorius, m. quadriceps femoris, adduktory, m. biceps femoris, m. semitendinosus, m. semimembranosus.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_gluteus_maximus",
+    "m_gluteus_medius",
+    "m_gluteus_minimus",
+    "m_tensor_fasciae_latae",
+    "m_piriformis",
+    "m_sartorius",
+    "m_adductor_longus",
+    "m_adductor_magnus",
+    "m_biceps_femoris",
+    "m_semitendinosus",
+    "m_semimembranosus",
+    "m_iliopsoas",
+    "m_quadriceps_femoris",
+    "m_rectus_femoris",
+    "m_vastus_lateralis",
+    "m_vastus_medialis",
+    "m_vastus_intermedius",
+    "m_pectineus",
+    "m_adductor_brevis",
+    "m_gracilis"
+   ]
+  },
+  {
+   "level": 34,
+   "faze": 2,
+   "tema": "svaly dolní končetiny",
+   "nazev": "Svaly bérce a nohy",
+   "ucivo": "M. tibialis anterior, dlouhé extenzory prstů, m. fibularis longus a brevis, m. triceps surae, m. tibialis posterior, dlouhé flexory prstů, m. quadratus plantae, mm. lumbricales.",
+   "typy_otazek": [
+    "poznávačka",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10,
+    "souhrn_faze": {
+     "otazek": 20,
+     "spravne": 17
+    }
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_tibialis_anterior",
+    "m_extensor_digitorum_longus",
+    "m_extensor_hallucis_longus",
+    "m_fibularis_longus",
+    "m_fibularis_brevis",
+    "m_gastrocnemius",
+    "m_soleus",
+    "m_tibialis_posterior",
+    "m_flexor_digitorum_longus",
+    "m_flexor_hallucis_longus",
+    "m_quadratus_plantae",
+    "m_triceps_surae",
+    "mm_lumbricales_pedis"
+   ]
+  },
+  {
+   "level": 35,
+   "faze": 3,
+   "tema": "páteř a hrudník",
+   "nazev": "Páteř a držení těla",
+   "ucivo": "Vývoj zakřivení páteře, hyperkyfóza, předsun hlavy. Pohyby v jednotlivých oddílech. Výhřez ploténky a útlak nervového kořene.",
+   "typy_otazek": [
+    "situace",
+    "výběr",
+    "poznávačka"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "L3",
+    "L4"
+   ],
+   "polozky": [
+    "vertebrae_cervicales",
+    "vertebrae_thoracicae",
+    "vertebrae_lumbales"
+   ]
+  },
+  {
+   "level": 36,
+   "faze": 3,
+   "tema": "svaly hrudníku a břicha",
+   "nazev": "Dýchání a břišní stěna",
+   "ucivo": "Brániční a hrudní dech, hlavní a pomocné dýchací svaly. Pochva přímého svalu břišního, tříselný kanál, kýla pupeční, tříselná a stehenní.",
+   "typy_otazek": [
+    "situace",
+    "řazení",
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "L5"
+   ],
+   "polozky": [
+    "diaphragma",
+    "m_rectus_abdominis",
+    "m_transversus_abdominis"
+   ]
+  },
+  {
+   "level": 37,
+   "faze": 3,
+   "tema": "zádové svaly",
+   "nazev": "Lopatka v pohybu",
+   "ucivo": "Která funkce převládá při shybu, veslování nebo zvedání nad hlavu. Spolupráce m. trapezius, mm. rhomboidei, m. levator scapulae a m. serratus anterior. Odstávající lopatka.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "L5",
+    "L6"
+   ],
+   "polozky": [
+    "m_trapezius",
+    "m_rhomboideus_major",
+    "m_rhomboideus_minor",
+    "m_levator_scapulae",
+    "m_serratus_anterior",
+    "m_latissimus_dorsi"
+   ]
+  },
+  {
+   "level": 38,
+   "faze": 3,
+   "tema": "svaly horní končetiny",
+   "nazev": "Rameno a loket v pohybu",
+   "ucivo": "Rotátorová manžeta jako stabilizátor ramene. Upažení krok za krokem. Ohybače a natahovače lokte, pronace a supinace předloktí.",
+   "typy_otazek": [
+    "situace",
+    "řazení",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_supraspinatus",
+    "m_infraspinatus",
+    "m_teres_minor",
+    "m_subscapularis",
+    "m_deltoideus"
+   ]
+  },
+  {
+   "level": 39,
+   "faze": 3,
+   "tema": "svaly horní končetiny",
+   "nazev": "Zápěstí a ruka v pohybu",
+   "ucivo": "Karpální tunel a jeho obsah, opozice palce, jemný a silový úchop, průběh šlach ohybačů a natahovačů.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_flexor_digitorum_superficialis",
+    "m_flexor_digitorum_profundus",
+    "m_flexor_pollicis_longus",
+    "m_opponens_pollicis"
+   ]
+  },
+  {
+   "level": 40,
+   "faze": 3,
+   "tema": "svaly dolní končetiny",
+   "nazev": "Kyčel a koleno v pohybu",
+   "ucivo": "Stabilita pánve při stoji na jedné noze, fáze kroku, souhra m. quadriceps femoris a zadních svalů stehna, menisky a zkřížené vazy.",
+   "typy_otazek": [
+    "situace",
+    "řazení",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_gluteus_medius",
+    "m_gluteus_minimus",
+    "m_gluteus_maximus",
+    "m_biceps_femoris",
+    "m_quadriceps_femoris"
+   ]
+  },
+  {
+   "level": 41,
+   "faze": 3,
+   "tema": "svaly dolní končetiny",
+   "nazev": "Hlezno a noha v pohybu",
+   "ucivo": "Inverze a everze, pronace a supinace nohy, podélná a příčná klenba, odraz při chůzi, Achillova šlacha.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "L1",
+    "doplněno"
+   ],
+   "polozky": [
+    "m_gastrocnemius",
+    "m_soleus",
+    "m_tibialis_posterior",
+    "m_fibularis_longus",
+    "m_triceps_surae"
+   ]
+  },
+  {
+   "level": 42,
+   "faze": 3,
+   "tema": "inervace",
+   "nazev": "Inervace hlavy, krku a trupu",
+   "ucivo": "N. facialis a mimické svaly, n. mandibularis a žvýkací svaly, n. accessorius a m. trapezius s m. sternocleidomastoideus, n. phrenicus a bránice, nn. intercostales.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_masseter",
+    "m_trapezius",
+    "m_sternocleidomastoideus",
+    "diaphragma"
+   ]
+  },
+  {
+   "level": 43,
+   "faze": 3,
+   "tema": "inervace",
+   "nazev": "Inervace horní končetiny",
+   "ucivo": "Plexus brachialis: n. axillaris, musculocutaneus, medianus, ulnaris, radialis. Které svaly inervují a jak se projeví jejich poškození.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_deltoideus",
+    "m_biceps_brachii",
+    "m_triceps_brachii"
+   ]
+  },
+  {
+   "level": 44,
+   "faze": 3,
+   "tema": "inervace",
+   "nazev": "Inervace dolní končetiny",
+   "ucivo": "Plexus lumbosacralis: n. femoralis, obturatorius, gluteus superior a inferior, ischiadicus, tibialis, fibularis communis. Které svaly inervují a jak se projeví jejich poškození.",
+   "typy_otazek": [
+    "situace",
+    "přiřazování",
+    "psaní"
+   ],
+   "postup": {
+    "otazek": 15,
+    "spravne": 13
+   },
+   "podklad": [
+    "doplněno"
+   ],
+   "polozky": [
+    "m_gluteus_medius",
+    "m_tibialis_anterior",
+    "m_gastrocnemius",
+    "m_quadriceps_femoris",
+    "m_triceps_surae"
+   ]
+  },
+  {
+   "level": 45,
+   "faze": 3,
+   "tema": "souhrn",
+   "nazev": "Závěrečná zkouška",
+   "ucivo": "Průřez celou osnovou včetně 3D poznávačky bez nápovědy.",
+   "typy_otazek": [
+    "výběr",
+    "poznávačka",
+    "přiřazování",
+    "psaní",
+    "situace"
+   ],
+   "postup": {
+    "otazek": 30,
+    "spravne": 26
+   },
+   "podklad": [
+    "L1–L7",
+    "doplněno"
+   ],
+   "polozky": []
+  }
+ ],
+ "vstupni_test": {
+  "bodovani": {
+   "spravne": 4,
+   "spatne": -1,
+   "nevim": 0
+  },
+  "maximum": 100,
+  "minimum": 0,
+  "predcasny_konec": {
+   "po_otazce": 10,
+   "pod_bodu": 10,
+   "level": 1
+  },
+  "pasma": [
+   {
+    "od": 0,
+    "do": 9,
+    "level": 1,
+    "puvod": "zadání"
+   },
+   {
+    "od": 10,
+    "do": 20,
+    "level": 4,
+    "puvod": "návrh"
+   },
+   {
+    "od": 21,
+    "do": 30,
+    "level": 7,
+    "puvod": "návrh"
+   },
+   {
+    "od": 31,
+    "do": 40,
+    "level": 10,
+    "puvod": "návrh"
+   },
+   {
+    "od": 41,
+    "do": 50,
+    "level": 15,
+    "puvod": "zadání"
+   },
+   {
+    "od": 51,
+    "do": 60,
+    "level": 21,
+    "puvod": "návrh"
+   },
+   {
+    "od": 61,
+    "do": 70,
+    "level": 25,
+    "puvod": "návrh"
+   },
+   {
+    "od": 71,
+    "do": 80,
+    "level": 29,
+    "puvod": "návrh"
+   },
+   {
+    "od": 81,
+    "do": 100,
+    "level": 35,
+    "puvod": "zadání"
+   }
+  ],
+  "otazky": [
+   {
+    "id": "vt_01",
+    "blok": "A",
+    "level": 1,
+    "otazka": "Která rovina dělí tělo na pravou a levou polovinu?",
+    "moznosti": [
+     "frontální",
+     "transverzální",
+     "mediánní",
+     "šikmá"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Mediánní rovina prochází středem těla zepředu dozadu."
+   },
+   {
+    "id": "vt_02",
+    "blok": "A",
+    "level": 2,
+    "otazka": "Paže visí podél těla. Kde leží loket vzhledem k zápěstí?",
+    "moznosti": [
+     "distálně",
+     "proximálně",
+     "kaudálně",
+     "plantárně"
+    ],
+    "spravna": 1,
+    "vysvetleni": "Loket je blíž k trupu, tedy proximálně."
+   },
+   {
+    "id": "vt_03",
+    "blok": "A",
+    "level": 3,
+    "otazka": "Jak se nazývá pohyb, při kterém končetinu oddalujeme od střední roviny těla?",
+    "moznosti": [
+     "abdukce",
+     "addukce",
+     "flexe",
+     "pronace"
+    ],
+    "spravna": 0,
+    "vysvetleni": "Abdukce je odtažení, addukce přitažení."
+   },
+   {
+    "id": "vt_04",
+    "blok": "A",
+    "level": 5,
+    "otazka": "Která kost tvoří dolní čelist?",
+    "moznosti": [
+     "maxilla",
+     "os zygomaticum",
+     "os hyoideum",
+     "mandibula"
+    ],
+    "spravna": 3,
+    "vysvetleni": "Maxilla je horní čelist, mandibula dolní."
+   },
+   {
+    "id": "vt_05",
+    "blok": "A",
+    "level": 6,
+    "otazka": "Kolik krčních obratlů má člověk obvykle?",
+    "moznosti": [
+     "5",
+     "7",
+     "8",
+     "12"
+    ],
+    "spravna": 1,
+    "vysvetleni": "Krčních je 7, hrudních 12 a bederních 5."
+   },
+   {
+    "id": "vt_06",
+    "blok": "A",
+    "level": 8,
+    "otazka": "Která kost předloktí leží na palcové straně?",
+    "moznosti": [
+     "ulna",
+     "fibula",
+     "radius",
+     "humerus"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Radius je na straně palce, ulna na straně malíku."
+   },
+   {
+    "id": "vt_07",
+    "blok": "A",
+    "level": 9,
+    "otazka": "Jak se latinsky jmenuje stehenní kost?",
+    "moznosti": [
+     "femur",
+     "tibia",
+     "fibula",
+     "humerus"
+    ],
+    "spravna": 0,
+    "vysvetleni": "Femur je nejdelší kost těla."
+   },
+   {
+    "id": "vt_08",
+    "blok": "A",
+    "level": 12,
+    "otazka": "Který sval je hlavním svalem klidného nádechu?",
+    "moznosti": [
+     "m. rectus abdominis",
+     "m. trapezius",
+     "m. masseter",
+     "diaphragma"
+    ],
+    "spravna": 3,
+    "vysvetleni": "Bránice se při stahu oploští a zvětší hrudní dutinu."
+   },
+   {
+    "id": "vt_09",
+    "blok": "A",
+    "level": 13,
+    "otazka": "Který dvouhlavý sval na přední straně paže ohýbá loket?",
+    "moznosti": [
+     "m. triceps brachii",
+     "m. biceps brachii",
+     "m. biceps femoris",
+     "m. deltoideus"
+    ],
+    "spravna": 1,
+    "vysvetleni": "M. biceps femoris má také dvě hlavy, ale leží na zadní straně stehna."
+   },
+   {
+    "id": "vt_10",
+    "blok": "A",
+    "level": 13,
+    "otazka": "Který sval na přední straně stehna natahuje koleno?",
+    "moznosti": [
+     "m. biceps femoris",
+     "m. gluteus maximus",
+     "m. quadriceps femoris",
+     "m. triceps surae"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Všechny čtyři hlavy se upínají přes patelu na tibii."
+   },
+   {
+    "id": "vt_11",
+    "blok": "B",
+    "level": 17,
+    "otazka": "Na které kosti lebky leží sella turcica?",
+    "moznosti": [
+     "os sphenoidale",
+     "os temporale",
+     "os occipitale",
+     "os ethmoidale"
+    ],
+    "spravna": 0,
+    "vysvetleni": "V tureckém sedle je uložena hypofýza."
+   },
+   {
+    "id": "vt_12",
+    "blok": "B",
+    "level": 20,
+    "otazka": "Který sval při jednostranném stahu ukloní hlavu na svou stranu a otočí obličej na opačnou?",
+    "moznosti": [
+     "m. masseter",
+     "platysma",
+     "m. temporalis",
+     "m. sternocleidomastoideus"
+    ],
+    "spravna": 3,
+    "vysvetleni": "Upíná se na processus mastoideus, proto hlavu zároveň uklání i otáčí."
+   },
+   {
+    "id": "vt_13",
+    "blok": "B",
+    "level": 21,
+    "otazka": "Který obratel má výběžek zvaný dens?",
+    "moznosti": [
+     "atlas",
+     "axis",
+     "vertebra prominens",
+     "první hrudní obratel"
+    ],
+    "spravna": 1,
+    "vysvetleni": "Kolem zubu axis se otáčí atlas s hlavou."
+   },
+   {
+    "id": "vt_14",
+    "blok": "B",
+    "level": 22,
+    "otazka": "Kolik párů žeber se vlastní chrupavkou připojuje přímo ke sternu?",
+    "moznosti": [
+     "5",
+     "10",
+     "7",
+     "12"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Pravá žebra jsou 1. až 7. pár."
+   },
+   {
+    "id": "vt_15",
+    "blok": "B",
+    "level": 24,
+    "otazka": "Který sval boční břišní stěny leží nejhlouběji?",
+    "moznosti": [
+     "m. obliquus externus abdominis",
+     "m. obliquus internus abdominis",
+     "m. latissimus dorsi",
+     "m. transversus abdominis"
+    ],
+    "spravna": 3,
+    "vysvetleni": "Pořadí od povrchu: obliquus externus, obliquus internus, transversus."
+   },
+   {
+    "id": "vt_16",
+    "blok": "B",
+    "level": 26,
+    "otazka": "Který z těchto svalů patří mezi hluboké zádové svaly?",
+    "moznosti": [
+     "m. longissimus",
+     "m. trapezius",
+     "m. latissimus dorsi",
+     "m. rhomboideus major"
+    ],
+    "spravna": 0,
+    "vysvetleni": "Ostatní tři patří k povrchovým vrstvám a upínají se na horní končetinu nebo její pletenec."
+   },
+   {
+    "id": "vt_17",
+    "blok": "B",
+    "level": 27,
+    "otazka": "Na které kosti leží fossa olecrani?",
+    "moznosti": [
+     "ulna",
+     "humerus",
+     "radius",
+     "scapula"
+    ],
+    "spravna": 1,
+    "vysvetleni": "Do jamky na humeru zapadá olecranon ulny při nataženém lokti."
+   },
+   {
+    "id": "vt_18",
+    "blok": "B",
+    "level": 29,
+    "otazka": "Kam se šlachou upíná m. biceps brachii?",
+    "moznosti": [
+     "tuberositas ulnae",
+     "olecranon",
+     "tuberositas radii",
+     "tuberositas deltoidea"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Na tuberositas ulnae se upíná m. brachialis."
+   },
+   {
+    "id": "vt_19",
+    "blok": "B",
+    "level": 31,
+    "otazka": "Které tři kosti se spojují v acetabulu?",
+    "moznosti": [
+     "os ilium, os ischii, os pubis",
+     "os ilium, os sacrum, os pubis",
+     "os sacrum, os coccygis, os ischii",
+     "os ilium, os ischii, femur"
+    ],
+    "spravna": 0,
+    "vysvetleni": "Tyto tři kosti srůstají v os coxae, v acetabulu pak kloubí hlavice femuru."
+   },
+   {
+    "id": "vt_20",
+    "blok": "B",
+    "level": 34,
+    "otazka": "Kam se upíná m. triceps surae?",
+    "moznosti": [
+     "tuberositas tibiae",
+     "malleolus medialis",
+     "talus",
+     "tuber calcanei"
+    ],
+    "spravna": 3,
+    "vysvetleni": "Upíná se Achillovou šlachou na patní kost."
+   },
+   {
+    "id": "vt_21",
+    "blok": "C",
+    "level": 35,
+    "otazka": "Výhřez ploténky L4/L5 směřuje dozadu a do strany, ne však až do meziobratlového otvoru. Který kořen obvykle utlačí?",
+    "moznosti": [
+     "L3",
+     "L4",
+     "L5",
+     "S2"
+    ],
+    "spravna": 2,
+    "vysvetleni": "Kořen L4 už páteřní kanál opustil výš, útlak proto postihne sestupující kořen L5."
+   },
+   {
+    "id": "vt_22",
+    "blok": "C",
+    "level": 36,
+    "otazka": "Kudy vstupuje nepřímá tříselná kýla do tříselného kanálu?",
+    "moznosti": [
+     "anulus inguinalis superficialis",
+     "anulus inguinalis profundus",
+     "hiatus saphenus",
+     "linea alba"
+    ],
+    "spravna": 1,
+    "vysvetleni": "Přímá kýla se naproti tomu vyklenuje zadní stěnou kanálu."
+   },
+   {
+    "id": "vt_23",
+    "blok": "C",
+    "level": 40,
+    "otazka": "Pacient stojí na pravé noze a levá strana pánve mu klesá. Který sval je nejspíš oslabený?",
+    "moznosti": [
+     "pravý m. gluteus medius",
+     "levý m. gluteus medius",
+     "pravý m. gluteus maximus",
+     "levý m. iliopsoas"
+    ],
+    "spravna": 0,
+    "vysvetleni": "Pánev drží ve vodorovné poloze abduktory na straně stojné nohy."
+   },
+   {
+    "id": "vt_24",
+    "blok": "C",
+    "level": 42,
+    "otazka": "Pacient na jedné straně obličeje nezavře oko a klesá mu ústní koutek. Který nerv je nejspíš poškozený?",
+    "moznosti": [
+     "n. trigeminus",
+     "n. oculomotorius",
+     "n. hypoglossus",
+     "n. facialis"
+    ],
+    "spravna": 3,
+    "vysvetleni": "N. facialis inervuje mimické svaly včetně kruhového svalu očního."
+   },
+   {
+    "id": "vt_25",
+    "blok": "C",
+    "level": 43,
+    "otazka": "Který nerv bývá nejčastěji poraněn při zlomenině diafýzy humeru?",
+    "moznosti": [
+     "n. ulnaris",
+     "n. radialis",
+     "n. medianus",
+     "n. axillaris"
+    ],
+    "spravna": 1,
+    "vysvetleni": "N. radialis běží těsně po zadní ploše diafýzy."
+   }
+  ]
+ },
+ "dokument": "https://claude.ai/artifact/1VvHfLa4TG8b7fBraFD3p8",
+ "poznamka_polozky": "polozky = id do /mnt/project-files/databaze/anatomie.json, všechna v ní existují (22. 12. 2026). Prázdné u levelů bez konkrétních kostí a svalů a u souhrnů."
+}

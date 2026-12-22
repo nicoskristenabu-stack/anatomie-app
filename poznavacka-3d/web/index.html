@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Poznávačka kostí a svalů</title>
+<meta name="claude:search" content="3D poznávačka lidské kostry a svalstva v češtině a latině. První klik na kost nebo sval ho přiblíží, druhý klik ukáže latinský a český název s poznámkami. Vrstvy kostí, hlubokých a povrchových svalů jdou zapínat a vypínat. Model v barvách kosti a svaloviny na tmavě tyrkysovém pozadí. Interaktivní anatomický atlas, 3D anatomy quiz viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,600&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="poznavacka.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<main id="poznavacka"></main>
+<script type="module">
+import { spustPoznavacku } from './poznavacka.js';
+spustPoznavacku(document.getElementById('poznavacka'));
+</script>
+</body>
+</html>

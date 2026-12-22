@@ -1,0 +1,21 @@
+{
+  "popis": "Ukázkové kolo soutěže. Soupeři jsou smyšlení. body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
+  "nazev": "Kosti a svaly na čas",
+  "dni": 5,
+  "sekundNaOtazku": 20,
+  "bodyMax": 1000,
+  "bodyMin": 500,
+  "testy": [
+    {"id": "s1", "nazev": "Lebka"},
+    {"id": "s2", "nazev": "Páteř a trup"},
+    {"id": "s3", "nazev": "Svaly"}
+  ],
+  "souperi": [
+    {"jmeno": "Eliška", "body": [4630, 3710, 3580], "dny": [1, 2, 4]},
+    {"jmeno": "Matěj", "body": [3790, 3640, 2820], "dny": [1, 3, 5]},
+    {"jmeno": "Tereza", "body": [2850, 4420, 1760], "dny": [2, 2, 3]},
+    {"jmeno": "Vojta", "body": [3560, 1840, 2690], "dny": [2, 4, 5]},
+    {"jmeno": "Klára", "body": [1890, 2710, 1720], "dny": [3, 4, 4]},
+    {"jmeno": "Ondra", "body": [2640, 950, null], "dny": [1, 5, null]}
+  ]
+}

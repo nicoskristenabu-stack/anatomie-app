@@ -1,0 +1,9 @@
+# Obrázky z přednášek, cizí autorská práva
+anki_media/
+obrazky/
+uploads/
+
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

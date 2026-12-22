@@ -1,0 +1,54 @@
+/* Barvy: operační rouška (tyrkys), kost, svalovina. Stejné ve světlém i tmavém režimu. */
+:root{color-scheme:dark;--rouska:#0e4f52;--rouska2:#0a3b3e;--kost:#f4efe4;--ink:#12292b;--sval:#c8372d;--mlha:#b9d6d4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--rouska);overscroll-behavior:none}
+.pz{position:fixed;inset:0;overflow:hidden;background:var(--rouska);color:var(--kost);font:500 17px/1.45 "Alegreya Sans","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.pz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}
+.pz canvas.nad{cursor:pointer}
+.pz button,.pz input{font:inherit;color:inherit}
+.pz button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;background:var(--rouska2);color:var(--kost);font-weight:700}
+.pz button:focus-visible,.pz input:focus-visible,.pz a:focus-visible,.pz canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pz button[aria-pressed=true]{background:var(--kost);color:var(--ink)}
+.pz [hidden]{display:none!important}
+.pz-hlava{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.pz-hlava>*{pointer-events:auto}
+.pz h1{margin:0;font-size:clamp(20px,3.4vw,34px);line-height:1.05;font-weight:800;white-space:nowrap;flex:none;pointer-events:none;padding-top:8px}
+.pz-hledat{position:relative;flex:0 1 300px}
+.pz-hledat input{width:100%;height:44px;border-radius:12px;border:0;padding:0 14px;background:var(--rouska2);font-size:16px}
+.pz-hledat input::placeholder{color:var(--mlha);opacity:1}
+.pz-hledat ul{position:absolute;right:0;top:50px;width:min(360px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:var(--kost);color:var(--ink);border-radius:14px;max-height:min(50vh,420px);overflow:auto}
+.pz-hledat li button{width:100%;text-align:left;background:none;color:var(--ink);font-weight:500;padding:6px 10px;border-radius:9px;line-height:1.25}
+.pz-hledat li button:hover,.pz-hledat li button:focus-visible{background:#dfe9e4}
+.pz-hledat li b{display:block}
+.pz-hledat li p{margin:8px 10px}
+.pz-dole{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center;pointer-events:none}
+.pz-dole>*{pointer-events:auto}
+.pz-napoveda{margin:0;padding:10px 18px;border-radius:16px;background:var(--kost);color:var(--ink);font-weight:700;text-align:center;pointer-events:none;text-wrap:balance}
+.pz-rada{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pz-karta{position:absolute;background:var(--kost);color:var(--ink);overflow:auto;right:20px;top:84px;width:min(400px,40vw);max-height:calc(100% - 190px);border-radius:22px;padding:22px 24px 20px}
+.pz-karta h2{margin:0;font:italic 600 clamp(26px,3vw,34px)/1.08 "Alegreya",Georgia,serif;overflow-wrap:break-word;padding-right:44px}
+.pz-karta h2+p{margin:6px 0 0;font-size:22px;font-weight:800;line-height:1.2;color:#a82a21}
+.pz-karta .kde{margin:8px 0 0;color:#3d5759}
+.pz-karta .pozn{margin:14px 0 0}
+.pz-karta dl{margin:14px 0 0;display:grid;gap:10px}
+.pz-karta dt{font-weight:800}
+.pz-karta dd{margin:0}
+.pz-karta small{display:block;margin-top:16px;font-size:14px;color:#4b6365}
+.pz button.zavrit{position:absolute;right:12px;top:12px;width:44px;padding:0;background:none;color:var(--ink);font-size:26px;line-height:1}
+.pz-nacitani{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--rouska);padding:24px}
+.pz-nacitani progress{width:min(320px,70vw);height:12px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:var(--rouska2)}
+.pz-nacitani progress::-webkit-progress-bar{background:var(--rouska2)}
+.pz-nacitani progress::-webkit-progress-value{background:var(--kost)}
+.pz-nacitani progress::-moz-progress-bar{background:var(--kost)}
+.pz dialog{border:0;border-radius:20px;background:var(--kost);color:var(--ink);max-width:min(560px,calc(100vw - 32px));padding:24px;font:inherit}
+.pz dialog::backdrop{background:#06292bcc}
+.pz dialog h2{margin:0 0 10px;font-size:26px;line-height:1.1}
+.pz dialog p{margin:0 0 12px}
+.pz dialog a{color:#a82a21}
+@media(max-width:760px){
+.pz-karta{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;border-radius:22px 22px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.pz-karta h2{font-size:27px}.pz-karta h2+p{font-size:20px}
+.pz-dole{padding-inline:10px}.pz-dole button{padding:8px 13px;font-size:16px}
+}
+@media(max-width:380px){.pz-dole button{padding:8px 10px;font-size:15px}.pz-rada{gap:6px}}
+@media(min-width:761px){.pz-dole{display:flex;flex-wrap:wrap;justify-content:center}.pz-dole::before{content:"";order:1;width:100%;height:0;margin-top:-10px}.pz-napoveda{order:0}.pz-rada{order:2}}

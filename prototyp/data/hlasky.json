@@ -1,0 +1,32 @@
+{
+  "popis": "Co říká Kosťa v komiksové bublině a v jaké póze. {level}, {body}, {streak}, {misto} a {nazev} se doplní.",
+  "vitej": {"poza": "mava", "text": "Ahoj, já jsem Kosťa! Zjistím, co už umíš, ať nezačínáš zbytečně od nuly."},
+  "vysledek_nizky": {"poza": "ukazuje", "text": "Každý kostlivec začínal první kostí. Jdeme na level {level}!"},
+  "vysledek_stredni": {"poza": "radost", "text": "Základy držíš. Přeskakuješ rovnou na level {level}!"},
+  "vysledek_vysoky": {"poza": "trofej", "text": "Páni, {body} ze 100! Začínáš až na levelu {level}."},
+  "doma_prvni": {"poza": "mava", "text": "Tohle je tvoje páteř levelů. Teď na řadě: {nazev}."},
+  "doma_ceka": {"poza": "uci", "text": "Dneska ještě nemáš hotový level. Streak čeká!"},
+  "doma_ohrozeny": {"poza": "spi", "text": "Usnul jsem čekáním. Dokonči dnes level, ať nepřijdeš o streak ({streak})."},
+  "doma_hotovo": {"poza": "radost", "text": "Dnešek máš splněný. Další level je už jen bonus."},
+  "doma_konec": {"poza": "trofej", "text": "Jsi na úplném konci páteře! Levely si můžeš opakovat."},
+  "spravne": [
+    {"poza": "radost", "text": "Přesně tak!"},
+    {"poza": "ukazuje", "text": "Trefa do kosti!"},
+    {"poza": "radost", "text": "Tohle sedí jako kloub v jamce."}
+  ],
+  "spatne": [
+    {"poza": "smutek", "text": "Tohle těsně vedle."},
+    {"poza": "premysli", "text": "Nevadí, na konci si to dáme znovu."}
+  ],
+  "level_hotov": {"poza": "radost", "text": "Level {level} je za tebou!"},
+  "level_bez_chyby": {"poza": "trofej", "text": "Level {level} bez jediné chyby!"},
+  "soutez_pred": {"poza": "ukazuje", "text": "Tři testy, pět dní. Kdy je napíšeš, je jen na tobě."},
+  "soutez_bezi": {"poza": "uci", "text": "Každý test máš jen na jeden pokus. Tak si najdi klid."},
+  "soutez_ceka": {"poza": "spi", "text": "Máš hotovo! Probuď mě, až bude vyhodnocení."},
+  "soutez_vyhra": {"poza": "trofej", "text": "Jsi na {misto}. místě! Pohár je tvůj."},
+  "soutez_stupne": {"poza": "radost", "text": "{misto}. místo, stojíš na stupních vítězů!"},
+  "soutez_konec": {"poza": "ukazuje", "text": "{misto}. místo. Projdi si chyby a příště je dáš."},
+  "soutez_bez": {"poza": "smutek", "text": "Tohle kolo ti uteklo. Příště to klapne."},
+  "poznavacka": {"poza": "ukazuje", "text": "První klepnutí kost přiblíží, druhé ti ji představí."},
+  "profil": {"poza": "mava", "text": "Tady máš všechno, co se o tobě ví."}
+}
