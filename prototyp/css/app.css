@@ -165,6 +165,7 @@ body.kviz{--pole:var(--papir);--na:var(--text)}
 @media(hover:hover){.kviz-hlava button:hover{background:var(--plocha)}}
 .prubeh{flex:1;height:1rem;border-radius:.5625rem;background:var(--plocha);overflow:hidden}
 .prubeh i{display:block;height:100%;background:var(--teal3);border-radius:.5625rem}
+.cas span{line-height:1.15}.cas small{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cas .prubeh i{background:var(--cervena)}
 .cas b{font-size:1.625rem;font-weight:800;min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
 .otazka{max-width:51.25rem;width:100%;margin:0 auto;padding:.625rem calc(var(--kraj) + var(--vpravo)) 1.75rem calc(var(--kraj) + var(--vlevo));display:grid;grid-template-columns:minmax(0,1fr);gap:1.375rem;align-content:start}
@@ -287,13 +288,13 @@ body.poznavacka .sloupec{flex:1;align-content:start}
 /* soutěž */
 .dve{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
 .sloupec{display:grid;gap:1.5rem}
-@media(max-width:700px){.dve{grid-template-columns:1fr}}
+@media(max-width:700px){.dve{grid-template-columns:1fr}.dve.vyhodnoceni>*{grid-row:auto}}
 @media(orientation:landscape) and (max-height:500px){.obal{padding-block:1rem 1.5rem}.obal h1:not(.cislo){font-size:1.75rem}.sloupec{gap:1rem}
   .vysledek{max-width:67.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-auto-flow:dense;align-content:start;gap:.875rem 2rem}.vysledek>*{grid-column:2}.vysledek>:is(h1,.mluvi,.tl){grid-column:1}
   .vysledek .cislo{font-size:3.5rem}.vysledek .mluvi img{width:5rem}.vysledek .bublina{font-size:1.0625rem;padding:.625rem .875rem}
 }
 @media(min-width:701px) and (min-height:501px) and (max-height:760px){.vysledek{gap:1rem;padding-block:1.25rem}.vysledek .cislo{font-size:5rem}.vysledek .mluvi img{width:5.5rem}.vysledek .trojice{padding-block:.625rem}}
-.dny{display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem}
+.dny{display:grid;grid-template-columns:repeat(var(--dni,5),1fr);gap:.25rem}
 .dny li{padding:.625rem .25rem;text-align:center;background:var(--maso2);line-height:1.15;font-size:.875rem}
 .dny li b{display:block;font-size:1.375rem;font-weight:800}
 .dny li:first-child{border-radius:.875rem 0 0 .875rem}.dny li:last-child{border-radius:0 .875rem .875rem 0}
@@ -303,12 +304,11 @@ body.poznavacka .sloupec{flex:1;align-content:start}
 .testy li{display:flex;align-items:center;gap:1rem;background:var(--kost);color:var(--ink);border:3px solid var(--ink);border-radius:1.125rem;padding:.875rem 1rem}
 .testy li>div{flex:1;line-height:1.25}
 .testy li.hotov{background:transparent;color:inherit;border-color:rgba(255,243,238,.45)}
+.testy .chystam{flex-wrap:wrap}.testy .chystam>div{flex:1 1 100%}
+.testy li>b{font-size:1.25rem;font-weight:800;white-space:nowrap}
 .lide li{display:flex;align-items:center;gap:.75rem;padding:.625rem 0;border-bottom:2px solid rgba(255,243,238,.22)}
 .lide li>span:first-child{flex:1}
 .lide .ja{font-weight:800;color:var(--zluta)}
-.tecky{display:flex;gap:.375rem}
-.tecky i{width:1.625rem;height:.75rem;border-radius:.4375rem;border:2px solid currentColor}
-.tecky .ano{background:currentColor}
 .stupne{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:.375rem;text-align:center}
 .stupne li>div{border:3px solid var(--ink);border-bottom:0;border-radius:.875rem .875rem 0 0;background:var(--kost);color:var(--ink);padding-top:.625rem;font-size:2.125rem;font-weight:800;line-height:1}
 .stupne li:nth-child(1)>div{height:5.75rem}.stupne li:nth-child(2)>div{height:8.5rem;background:var(--zluta)}.stupne li:nth-child(3)>div{height:4.125rem}
@@ -320,14 +320,28 @@ td{padding:.5625rem .375rem;text-align:right;border-top:2px solid rgba(255,243,2
 th:nth-child(2),td:nth-child(2){text-align:left}
 td:last-child{font-weight:800}
 tr.ja td{background:var(--zluta);color:var(--ink);font-weight:800}
-@media(max-width:480px),(min-width:701px) and (max-width:940px){.pod{display:none}}
+.zebricek .pod{min-width:4.5rem}
+.zebricek td:nth-child(2){width:100%;overflow-wrap:anywhere}
+.vyhodnoceni{grid-template-rows:auto 1fr}.vyhodnoceni>:nth-child(2){grid-row:span 2}
+.zebricek small{display:none;font-weight:500;line-height:1.2}
+@media(max-width:480px),(min-width:701px) and (max-width:940px){.pod{display:none}.zebricek small{display:block}}
+.bez{padding-top:.625rem}
+.prihlaska{display:grid;gap:1rem;background:var(--kost);color:var(--ink);border:3px solid var(--ink);border-radius:1.25rem;padding:1.25rem}
+.prihlaska label{display:grid;gap:.375rem;font-weight:700}
+.prihlaska small{font-weight:500;line-height:1.3}
+.prihlaska input{font:500 1.125rem/1.2 Gabarito,"Trebuchet MS",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.75rem;padding:.625rem .875rem;min-height:2.875rem;width:100%}
+.prihlaska [name=kod]{text-transform:uppercase}
+.prihlaska .potiz{color:#a3201a}
+.potiz{font-weight:700;line-height:1.35}
+.potiz:empty{display:none}
+.skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rozbor{display:grid;gap:.875rem}
 .rozbor details{border:2px solid rgba(255,243,238,.4);border-radius:.875rem;padding:.25rem 1rem}
 .rozbor summary{min-height:2.75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;cursor:pointer;font-weight:700}
 .rozbor li{padding:.75rem 0;border-top:2px solid rgba(255,243,238,.2);line-height:1.35}
 
 .demo{border:2px dashed currentColor;border-radius:1rem;padding:.875rem 1rem;display:grid;gap:.625rem}
-.demo p{font-size:.9375rem;line-height:1.35}
+.demo p{font-size:.9375rem;line-height:1.35;overflow-wrap:anywhere}
 
 /* profil */
 #autori{display:grid;gap:.625rem}

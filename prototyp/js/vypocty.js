@@ -22,20 +22,28 @@ export const levelZBodu = (pasma, body) => pasma.filter(p => body >= p.od).at(-1
 export const bodyTestu = (p, odpovedi) => Math.max(0, odpovedi.reduce((a, x) => a + (x.ok ? p.spravne : x.volba === null ? 0 : p.spatne), 0));
 export const konciDriv = (p, odpovedi) => odpovedi.length === p.konecPo && bodyTestu(p, odpovedi) < p.konecPod;
 
-// Správná odpověď: hned bodyMax, na konci limitu bodyMin. Špatná nebo žádná: 0.
-export function bodyZaOdpoved(s, spravne, ms) {
-  if (!spravne) return 0;
-  const zbyva = Math.max(0, 1 - ms / (s.sekundNaOtazku * 1000));
-  return Math.round((s.bodyMin + (s.bodyMax - s.bodyMin) * zbyva) / 10) * 10;
-}
+// Soutěž: správná odpověď má body podle rychlosti (stupně jsou v soutez.json), špatná nebo žádná 0.
+export const bodyZaOdpoved = (s, spravne, ms) => spravne ? (s.body.find(b => ms <= b.doSekund * 1000) ?? s.body.at(-1)).body : 0;
+export const maxBodu = (s, t) => t.otazek * s.body[0].body;
+export const vysledekTestu = odpovedi => ({
+  body: odpovedi.reduce((a, x) => a + x.body, 0),
+  spravne: odpovedi.filter(x => x.ok).length,
+  cas: Math.round(odpovedi.reduce((a, x) => a + x.ms, 0) / 1000)
+});
 
-export function poradi(s, vysledky, ja = 'Ty') {
-  const moje = s.testy.map(t => vysledky[t.id]?.body ?? null);
-  const soucet = b => b.reduce((a, x) => a + (x ?? 0), 0);
-  return [...s.souperi.map(h => ({ jmeno: h.jmeno, body: h.body })), { jmeno: ja, body: moje, ja: true }]
-    .map(h => ({ ...h, celkem: soucet(h.body) }))
-    .sort((a, b) => b.celkem - a.celkem)
-    .map((h, i, v) => ({ ...h, misto: v.findIndex(x => x.celkem === h.celkem) + 1 }));
+/** Pořadí hráčů: součet bodů, při shodě víc správných odpovědí, pak kratší čas. Nenapsaný test je za 0 a plný čas. */
+export function poradi(s, hraci) {
+  const soucet = (h, f) => h.testy.reduce((a, x, i) => a + f(x, s.testy[i]), 0);
+  const klic = h => [h.celkem, h.spravne, -h.cas];
+  const porovnej = (a, b) => { const x = klic(a), y = klic(b), i = x.findIndex((c, j) => c !== y[j]); return i < 0 ? 0 : y[i] - x[i]; };
+  return hraci.map(h => ({
+    ...h,
+    hotovo: h.testy.filter(Boolean).length,
+    celkem: soucet(h, x => x?.body ?? 0),
+    spravne: soucet(h, x => x?.spravne ?? 0),
+    cas: soucet(h, (x, t) => x?.cas ?? t.otazek * s.sekundNaOtazku)
+  })).sort((a, b) => porovnej(a, b) || a.jmeno.localeCompare(b.jmeno, 'cs'))
+    .map((h, i, v) => ({ ...h, misto: v.findIndex(x => !porovnej(x, h)) + 1 }));
 }
 
 export const zamichej = pole => {

@@ -12,6 +12,7 @@ Stav k 23. 12. 2026: první verze všech částí. Obsah zatím neprošel odborn
 | `prototyp/` | Aplikace: vstupní test, cesta levelů, soutěž, avatar Kosťa |
 | `osnova/osnova.json` | Návrh 53 levelů, vstupní test a převod bodů na počáteční level |
 | `databaze/anatomie.json` | 324 kostí a svalů latinsky a česky s poznámkami |
+| `zebricek/` | Společný žebříček soutěže v tabulce Google, [návod na spuštění](zebricek/NAVOD.md) |
 | `poznavacka-3d/` | 3D model a poznávačka: první klik přiblíží, druhý ukáže název a poznámky |
 
 Všechno je propojené. Aplikace si při spuštění přečte osnovu a databázi, otázky do levelů a soutěže z nich sama složí a 3D model používá v záložce Poznávačka i v otázkách.
@@ -26,9 +27,9 @@ python3 -m http.server 8000
 
 Pak otevři <http://localhost:8000>. Na Windows může být místo `python3` příkaz `py`. Samotná poznávačka je na <http://localhost:8000/poznavacka-3d/web/>, přehled databáze na <http://localhost:8000/databaze/prehled/>.
 
-Testy tvorby otázek spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
+Testy otázek, bodování a žebříčku spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
 
-Postup se ukládá jen v prohlížeči. Soupeři v soutěži jsou smyšlení, skuteční budou potřebovat účty a server.
+Postup v levelech se ukládá jen v prohlížeči. Body ze soutěže jdou do tabulky Google, jejíž adresa je v `prototyp/data/soutez.json`, pole `server`. Dokud je prázdná, ukazuje se ukázka se smyšlenými soupeři. Bez Googlu jde žebříček zkoušet s `node zebricek/napodobenina.mjs`, postup je na začátku toho souboru.
 
 ## Velikosti obrazovky
 
@@ -49,7 +50,7 @@ Rozměry v `prototyp/css/app.css` a `poznavacka-3d/web/poznavacka.css` jsou v `r
 - **Otázky z databáze** tvoří `prototyp/js/otazky.js`. Umí deset druhů: latinský a český název, poznání a hledání na 3D modelu, útvary na kosti, začátek, úpon, funkci a inervaci svalu a spojování dvojic. Které druhy se v které fázi objeví, je v `prototyp/data/nastaveni.json`. Provázky u spojování dvojic kreslí `prototyp/js/provazky.js`.
 - **Ručně psané otázky** jsou v `prototyp/data/otazky.json`: vstupní test a to, co z databáze vytvořit nejde. První možnost je vždy ta správná, aplikace je při zobrazení zamíchá. Pole `levely` říká, kam otázka patří.
 - **Otázky ze zkouškového testu** jsou v `prototyp/data/otazky-zkouska.json`, mají stejný tvar a navíc číslo otázky v původním testu (`cislo`) a téma (`tema`). Jsou v levelech 1 až 45 podle učiva, levely 46 až 53 (orgány a soustavy) stojí jen na nich a jsou otevřené od začátku.
-- **Soutěž** je v `prototyp/data/soutez.json`. Střídají se v ní tři kola, každé má jiná témata. U testu je počet otázek ze zkouškového testu a jejich témata, zbytek se bere z databáze podle oblasti těla, obtížnosti a druhu. V jednom kole mají všichni stejné otázky.
+- **Soutěž** je v `prototyp/data/soutez.json`. Střídají se v ní tři kola, každé má jiná témata. U testu je počet otázek ze zkouškového testu a jejich témata, zbytek se bere z databáze podle oblasti těla, obtížnosti a druhu. V jednom kole mají všichni stejné otázky. Je tam i bodování a časový limit. Začátek kola, počet dní a kód skupiny se mění v tabulce, v listu Nastavení.
 - **Databáze** se upravuje jen v `databaze/anatomie.json`. Potom ve složce `databaze` spusť `python3 kontrola.py`, zkontroluje data a znovu vytvoří `anatomie.csv` i podklady přehledu. Aplikace změnu uvidí hned, data samostatné poznávačky obnoví příkaz v `poznavacka-3d/README.md`.
 - **Identifikátory** jako `femur` nebo `m_biceps_brachii` neměň, odkazuje na ně osnova, aplikace i 3D model.
 - **Pózy avatara** kreslí `prototyp/nastroje/kresli-avatara.mjs`.
