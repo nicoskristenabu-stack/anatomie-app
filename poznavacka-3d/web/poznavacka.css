@@ -1,60 +1,78 @@
 /* Barvy: operační rouška (tyrkys), kost, svalovina. Stejné ve světlém i tmavém režimu.
+   Rozložení se řídí velikostí samotné poznávačky (container query), ne okna, a rozměry jsou v rem podle stránky.
    Platí jen uvnitř .pz, aby šla poznávačka vložit do aplikace. Ta může proměnné přepsat; barvu pozadí modelu bere skript z CSS. */
 .pz{color-scheme:dark;--rouska:#0e4f52;--rouska2:#0a3b3e;--kost:#f4efe4;--ink:#12292b;--sval:#c8372d;--mlha:#b9d6d4;--pismo:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--latina:"Alegreya",Georgia,serif}
 .pz,.pz *{box-sizing:border-box;min-width:0}
-.pz{position:relative;overflow:hidden;background:var(--rouska);color:var(--kost);font:500 17px/1.45 var(--pismo);-webkit-tap-highlight-color:transparent}
+.pz{container:pz/size;position:relative;overflow:hidden;background:var(--rouska);color:var(--kost);font:500 1.0625rem/1.45 var(--pismo);-webkit-tap-highlight-color:transparent}
 .pz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}
 .pz canvas.nad{cursor:pointer}
 .pz button,.pz input{font:inherit;color:inherit}
-.pz button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;background:var(--rouska2);color:var(--kost);font-weight:700}
+.pz button{min-height:2.75rem;border:0;border-radius:.75rem;padding:.5rem 1rem;cursor:pointer;background:var(--rouska2);color:var(--kost);font-weight:700}
 .pz button:focus-visible,.pz input:focus-visible,.pz a:focus-visible,.pz canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pz button[aria-pressed=true]{background:var(--kost);color:var(--ink)}
 .pz [hidden]{display:none!important}
-.pz-hlava{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.pz-hlava{position:absolute;left:0;right:0;top:0;padding:calc(.75rem + env(safe-area-inset-top,0px)) calc(1rem + env(safe-area-inset-right,0px)) 0 calc(1rem + env(safe-area-inset-left,0px));display:flex;gap:.75rem;align-items:flex-start;justify-content:space-between;pointer-events:none}
 .pz-hlava>*{pointer-events:auto}
-.pz h1{margin:0;font-size:clamp(20px,3.4vw,34px);line-height:1.05;font-weight:800;white-space:nowrap;flex:none;pointer-events:none;padding-top:8px}
-.pz-hledat{position:relative;flex:0 1 300px}
-.pz-hledat input{width:100%;height:44px;border-radius:12px;border:0;padding:0 14px;background:var(--rouska2);font-size:16px}
+.pz h1{margin:0;font-size:clamp(1.25rem,3.4cqw,2.125rem);line-height:1.05;font-weight:800;white-space:nowrap;flex:none;pointer-events:none;padding-top:.5rem}
+.pz-hledat{position:relative;flex:0 1 18.75rem}
+.pz-hledat input{width:100%;height:2.75rem;border-radius:.75rem;border:0;padding:0 .875rem;background:var(--rouska2);font-size:1rem}
 .pz-hledat input::placeholder{color:var(--mlha);opacity:1}
-.pz-hledat ul{position:absolute;right:0;top:50px;width:min(360px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:var(--kost);color:var(--ink);border-radius:14px;max-height:min(50vh,420px);overflow:auto}
-.pz-hledat li button{width:100%;text-align:left;background:none;color:var(--ink);font-weight:500;padding:6px 10px;border-radius:9px;line-height:1.25}
+.pz-hledat ul{position:absolute;right:0;top:3.125rem;width:min(22.5rem,100cqw - 2rem);margin:0;padding:.375rem;list-style:none;background:var(--kost);color:var(--ink);border-radius:.875rem;max-height:min(50cqh,26.25rem);overflow:auto}
+.pz-hledat li button{width:100%;text-align:left;background:none;color:var(--ink);font-weight:500;padding:.375rem .625rem;border-radius:.5625rem;line-height:1.25}
 .pz-hledat li button:hover,.pz-hledat li button:focus-visible{background:#dfe9e4}
 .pz-hledat li b{display:block}
-.pz-hledat li p{margin:8px 10px}
-.pz-dole{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center;pointer-events:none}
+.pz-hledat li p{margin:.5rem .625rem}
+.pz-dole{position:absolute;left:0;right:0;bottom:0;padding:0 1rem calc(.875rem + env(safe-area-inset-bottom,0px));display:grid;gap:.625rem;justify-items:center;pointer-events:none}
 .pz-dole>*{pointer-events:auto}
-.pz-rec{display:flex;align-items:center;gap:22px;pointer-events:none}
-.pz-rec img{width:64px;height:auto;flex:none}
-.pz-napoveda{margin:0;padding:10px 18px;border-radius:16px;background:var(--kost);color:var(--ink);font-weight:700;text-align:center;pointer-events:none;text-wrap:balance}
-.pz-rada{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pz-karta{position:absolute;background:var(--kost);color:var(--ink);overflow:auto;right:20px;top:84px;width:min(400px,40vw);max-height:calc(100% - 190px);border-radius:22px;padding:22px 24px 20px}
-.pz-karta h2{margin:0;font:italic 600 clamp(26px,3vw,34px)/1.08 var(--latina);overflow-wrap:break-word;padding-right:44px}
-.pz-karta h2+p{margin:6px 0 0;font-size:22px;font-weight:800;line-height:1.2;color:#a82a21}
-.pz-karta .kde{margin:8px 0 0;color:#3d5759}
-.pz-karta .pozn{margin:14px 0 0}
-.pz-karta dl{margin:14px 0 0;display:grid;gap:10px}
+.pz-rec{display:flex;align-items:center;gap:1.375rem;pointer-events:none}
+.pz-rec img{width:4rem;height:auto;flex:none}
+.pz-napoveda{margin:0;padding:.625rem 1.125rem;border-radius:1rem;background:var(--kost);color:var(--ink);font-weight:700;text-align:center;pointer-events:none;text-wrap:balance}
+.pz-rada{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.pz-karta{position:absolute;background:var(--kost);color:var(--ink);overflow:auto;right:1.25rem;top:5.25rem;width:min(25rem,42cqw);max-height:calc(100% - 11.875rem);border-radius:1.375rem;padding:1.375rem 1.5rem 1.25rem}
+.pz-karta h2{margin:0;font:italic 600 clamp(1.625rem,3vw,2.125rem)/1.08 var(--latina);overflow-wrap:break-word;padding-right:2.75rem}
+.pz-karta h2+p{margin:.375rem 0 0;font-size:1.375rem;font-weight:800;line-height:1.2;color:#a82a21}
+.pz-karta .kde{margin:.5rem 0 0;color:#3d5759}
+.pz-karta .pozn{margin:.875rem 0 0}
+.pz-karta dl{margin:.875rem 0 0;display:grid;gap:.625rem}
 .pz-karta dt{font-weight:800}
 .pz-karta dd{margin:0}
-.pz-karta small{display:block;margin-top:16px;font-size:14px;color:#4b6365}
-.pz button.zavrit{position:absolute;right:12px;top:12px;width:44px;padding:0;background:none;color:var(--ink);font-size:26px;line-height:1}
-.pz-nacitani{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--rouska);padding:24px}
-.pz-nacitani progress{width:min(320px,70vw);height:12px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:var(--rouska2)}
+.pz-karta small{display:block;margin-top:1rem;font-size:.875rem;color:#4b6365}
+.pz button.zavrit{position:absolute;right:.75rem;top:.75rem;width:2.75rem;padding:0;background:none;color:var(--ink);font-size:1.625rem;line-height:1}
+.pz-nacitani{position:absolute;inset:0;display:grid;place-content:center;gap:.875rem;text-align:center;background:var(--rouska);padding:1.5rem}
+.pz-nacitani progress{width:min(20rem,70vw);height:.75rem;appearance:none;border:0;border-radius:.375rem;overflow:hidden;background:var(--rouska2)}
 .pz-nacitani progress::-webkit-progress-bar{background:var(--rouska2)}
 .pz-nacitani progress::-webkit-progress-value{background:var(--kost)}
 .pz-nacitani progress::-moz-progress-bar{background:var(--kost)}
-.pz dialog{border:0;border-radius:20px;background:var(--kost);color:var(--ink);max-width:min(560px,calc(100vw - 32px));padding:24px;font:inherit}
+.pz dialog{border:0;border-radius:1.25rem;background:var(--kost);color:var(--ink);max-width:min(35rem,calc(100vw - 2rem));padding:1.5rem;font:inherit}
 .pz dialog::backdrop{background:#06292bcc}
-.pz dialog h2{margin:0 0 10px;font-size:26px;line-height:1.1}
-.pz dialog p{margin:0 0 12px}
+.pz dialog h2{margin:0 0 .625rem;font-size:1.625rem;line-height:1.1}
+.pz dialog p{margin:0 0 .75rem}
 .pz dialog a{color:#a82a21}
-@media(max-width:760px){
-.pz-karta{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;border-radius:22px 22px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px))}
-.pz-karta h2{font-size:27px}.pz-karta h2+p{font-size:20px}
-.pz-dole{padding-inline:10px}.pz-dole button{padding:8px 13px;font-size:16px}
+@container pz (max-width:760px){
+.pz-karta{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;border-radius:1.375rem 1.375rem 0 0;padding:1.125rem 1.25rem calc(1.125rem + env(safe-area-inset-bottom,0px))}
+.pz-karta h2{font-size:1.6875rem}.pz-karta h2+p{font-size:1.25rem}
+.pz-dole{padding-inline:.625rem}.pz-dole button{padding:.5rem .8125rem;font-size:1rem}
 }
-@media(max-width:380px){.pz-dole button{padding:8px 10px;font-size:15px}.pz-rada{gap:6px}}
-@media(min-width:761px){.pz-dole{display:flex;flex-wrap:wrap;justify-content:center}.pz-dole::before{content:"";order:1;width:100%;height:0;margin-top:-10px}.pz-rec{order:0}.pz-rada{order:2}}
+@container pz (max-width:380px){.pz-dole button{padding:.5rem .625rem;font-size:.9375rem}.pz-rada{gap:.375rem}}
+@container pz (min-width:761px){
+.pz-dole{display:flex;flex-wrap:wrap;justify-content:center}.pz-dole::before{content:"";order:1;width:100%;height:0;margin-top:-.625rem}.pz-rec{order:0}.pz-rada{order:2}
+}
+/* mobil naležato: karta po celé výšce vpravo, nápověda nahoře, vrstvy u levého kraje */
+@container pz (min-width:440px) and (max-height:500px){
+.pz-hlava{padding-top:.5rem;justify-content:flex-end}.pz-hlava h1{display:none}
+.pz-hledat{flex-basis:38cqw}
+.pz-dole{display:grid;justify-items:start;justify-content:start;padding:0 .75rem calc(.5rem + env(safe-area-inset-bottom,0px))}.pz-dole::before{content:none}
+.pz-dole button{padding:.5rem .75rem;font-size:.9375rem}
+.pz-rada{justify-content:flex-start;gap:.375rem}
+.pz-rada:last-child{position:absolute;left:.75rem;bottom:calc(100% + .375rem);flex-direction:column;align-items:flex-start}
+.pz-rec{position:absolute;left:.75rem;bottom:calc(100cqh - 3.25rem);height:2.75rem;max-width:calc(62cqw - 2.5rem)}.pz-rec img,.pz .pz-rec .pz-napoveda::before,.pz .pz-rec .pz-napoveda::after{display:none}
+.pz-karta{left:auto;right:0;top:0;bottom:0;width:min(26rem,46cqw);max-height:none;border-radius:1.375rem 0 0 1.375rem;padding:1rem 1.125rem}
+.pz-karta h2{font-size:1.5rem}.pz-karta h2+p{font-size:1.1875rem}
+}
+/* notebook: karta až dolů, tlačítka vedle ní */
+@container pz (min-width:900px) and (min-height:501px) and (max-height:760px){.pz-karta{max-height:calc(100% - 6.25rem)}.pz[data-stav=nazev] .pz-dole{right:calc(min(25rem,42cqw) + 1.25rem)}}
+@container pz (min-width:440px) and (max-height:500px){.pz[data-stav=nazev] .pz-dole{right:min(26rem,46cqw)}.pz[data-stav=nazev] .pz-rada:last-child{display:none}}
 /* otázka v aplikaci: jen model a tlačítka na otočení a autory */
 .pz[data-rezim=otazka] :is(.pz-hlava,.pz-rec,.pz-karta,.pz-rada:last-child){display:none}
-.pz[data-rezim=otazka] .pz-dole{padding:0 10px 10px;justify-content:space-between}
-.pz[data-rezim=otazka] .pz-dole button{padding:8px 14px;font-size:15px}
+.pz[data-rezim=otazka] .pz-dole{display:flex;justify-content:flex-start;padding:0 .625rem .625rem}.pz[data-rezim=otazka] .pz-dole::before{content:none}
+.pz[data-rezim=otazka] .pz-dole button{padding:.5rem .875rem;font-size:.9375rem}

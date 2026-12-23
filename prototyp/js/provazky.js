@@ -14,9 +14,9 @@ export function klepnuti({ spoje, vybrano }, strana, i) {
   return { spoje: spoje[l] === p ? odpoj(spoje, 0, l) : spoj(spoje, l, p), vybrano: null };
 }
 
-/** Vloží do dlouhých slov měkká rozdělovníková znaménka (la|tis|si|mus), aby se vešla na úzkou kartu. */
+/** Vloží do slov od dané délky měkká rozdělovníková znaménka (la|tis|si|mus), aby se vešla na úzkou kartu nebo do bubliny. */
 const SAM = 'aeiouyáéěíóúůý', SLABIKA = new RegExp(`(?<=\\p{L}{2}[${SAM}])(?=[^${SAM}][lrhř]?[${SAM}]\\p{L})|(?<=\\p{L}[${SAM}][^${SAM}])(?=[^${SAM}lrhř][${SAM}]\\p{L})`, 'giu');
-export const delitelne = t => t.replace(/\p{L}{9,}/gu, slovo => slovo.replace(SLABIKA, '\u00ad'));
+export const delitelne = (t, od = 9) => t.replace(/\p{L}+/gu, slovo => slovo.length < od ? slovo : slovo.replace(SLABIKA, '\u00ad'));
 
 /* ---------- kreslení a ovládání ---------- */
 const BARVY = ['#ffc53d', '#4fc4cc', '#b79bf2', '#f79a56'], DOBRE = '#2fbf8f', SPATNE = '#e5483d', INK = '#0c2f34';

@@ -30,6 +30,19 @@ Testy tvorby otázek spustí `npm test` (potřebuje Node 22, nic se neinstaluje)
 
 Postup se ukládá jen v prohlížeči. Soupeři v soutěži jsou smyšlení, skuteční budou potřebovat účty a server.
 
+## Velikosti obrazovky
+
+Aplikace má čtyři rozložení. O přepnutí rozhoduje velikost okna, takže zareaguje i na otočení telefonu.
+
+| Rozložení | Kdy | Co je jinak |
+| --- | --- | --- |
+| Mobil na výšku | šířka do 700 px | záložky dole, vše pod sebou |
+| Mobil naležato | výška do 500 px | záložky v pruhu vlevo, otázka vedle odpovědí |
+| Tablet | šířka od 701 px | záložky nahoře, větší písmo |
+| Počítač | okno na šířku od 760 px | 3D model vedle odpovědí, na velkém monitoru všechno větší |
+
+Rozměry v `prototyp/css/app.css` a `poznavacka-3d/web/poznavacka.css` jsou v `rem`. Celou aplikaci zvětší nebo zmenší `font-size` u `html` na začátku `app.css`. Poznávačka se řídí velikostí svého rámečku, ne okna, protože se ukazuje i uvnitř otázek.
+
 ## Úpravy obsahu
 
 - **Levely** se upravují v `osnova/osnova.json`. Seznam `polozky` určuje, z čeho se level zkouší.

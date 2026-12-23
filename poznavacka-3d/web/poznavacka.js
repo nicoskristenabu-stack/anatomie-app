@@ -53,8 +53,8 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   bSkryt.title = 'Skrýt vybranou část, aby bylo vidět pod ni';
   const rec = el('div', { className: 'pz-rec' }, mluvci && el('img', { src: mluvci, alt: '' }), napoveda); // kdo nápovědu říká, třeba avatar aplikace
   const dole = el('div', { className: 'pz-dole' }, rec, el('div', { className: 'pz-rada' }, bZpet, bSkryt, bVratit, bOtocit, bModel), el('div', { className: 'pz-rada' }, ...bVrstvy));
-  koren.replaceChildren(platno,
-    el('header', { className: 'pz-hlava' }, el('h1', { textContent: 'Kosti a svaly' }), el('div', { className: 'pz-hledat' }, pole, vysledky)),
+  const hlava = el('header', { className: 'pz-hlava' }, el('h1', { textContent: 'Kosti a svaly' }), el('div', { className: 'pz-hledat' }, pole, vysledky));
+  koren.replaceChildren(platno, hlava,
     dole, karta, nacitani, oModelu);
 
   // ---------- scéna ----------
@@ -159,10 +159,9 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   const pomaly = matchMedia('(prefers-reduced-motion: reduce)');
   let prelet = null, posun = [0, 0], zaber = () => naTelo(); // zaber = co má být v obraze, zopakuje se po změně velikosti
   const cely = { stred: new THREE.Vector3(0, .87, 0), smer: new THREE.Vector3(0, .04, 1) };
-  const uzky = () => koren.clientWidth <= 760;
   function volno() { // střed volné plochy obrazovky vůči celé, v pixelech, a její rozměr
-    const w = koren.clientWidth, h = koren.clientHeight; let l = 0, r = w, t = otazka ? 10 : 64, b = h - dole.offsetHeight - 6;
-    if (odhaleno) { if (uzky()) b = Math.min(b, h - karta.offsetHeight - 8); else r = w - karta.offsetWidth - 20; }
+    const w = koren.clientWidth, h = koren.clientHeight; let l = 0, r = w, t = otazka ? 10 : hlava.offsetHeight + 8, b = h - dole.offsetHeight - 6;
+    if (odhaleno) { if (karta.offsetWidth >= w) b = Math.min(b, h - karta.offsetHeight - 8); else r = w - karta.offsetWidth - 20; } // karta je dole přes celou šířku, nebo vpravo
     return { dx: w / 2 - (l + r) / 2, dy: h / 2 - (t + b) / 2, w: r - l, h: Math.max(120, b - t) };
   }
   function vzdalenost(rozmer, smer) { // aby se kvádr vešel do volné plochy
