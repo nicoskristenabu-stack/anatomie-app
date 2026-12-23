@@ -1,4 +1,5 @@
-// Kreslí Kosťu, původního avatara aplikace, ve všech pózách do složky avatar/.
+// Kreslí Kosťu, původního avatara aplikace, ve všech pózách do složky avatar/ a jeho hlavu jako ikonu do ikony/ikona.svg.
+// Obrázky PNG v ikony/ jsou z ní převedené (512, 192 a 180 bodů), po změně ikony je převeď znovu.
 // Spuštění: node nastroje/kresli-avatara.mjs
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -100,4 +101,8 @@ for (const [nazev, p] of Object.entries(POZY)) {
   if (p.kniha) svg = svg.replace('</g>' + ruka('L', p.L), '</g>' + kniha + ruka('L', p.L));
   writeFileSync(cil + nazev + '.svg', svg);
 }
-console.log(Object.keys(POZY).join(', '));
+const ikona = postava({ pohled: [0, 2], pusa: 'smich' })
+  .replace('viewBox="0 0 300 364"', 'viewBox="0 -38 300 300"')
+  .replace('</defs>', '</defs>\n<path d="M0-38h300v300H0Z" fill="#0d6b70"/><circle cx="150" cy="112" r="134" fill="#2b8a8e"/>');
+writeFileSync(fileURLToPath(new URL('../ikony/ikona.svg', import.meta.url)), ikona);
+console.log(Object.keys(POZY).join(', '), 'a ikona');

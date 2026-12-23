@@ -9,6 +9,7 @@ Stav k 23. 12. 2026: první verze všech částí. Obsah zatím neprošel odborn
 | Složka | Obsah |
 | --- | --- |
 | `index.html` | Vstup do aplikace |
+| `sw.js`, `manifest.webmanifest` | Provoz bez internetu, aktualizace a přidání na plochu |
 | `prototyp/` | Aplikace: vstupní test, cesta levelů, testy, avatar Kosťa |
 | `osnova/osnova.json` | Návrh 53 levelů, vstupní test a převod bodů na počáteční level |
 | `databaze/anatomie.json` | 324 kostí a svalů latinsky a česky s poznámkami |
@@ -26,9 +27,20 @@ python3 -m http.server 8000
 
 Pak otevři <http://localhost:8000>. Na Windows může být místo `python3` příkaz `py`. Samotná poznávačka je na <http://localhost:8000/poznavacka-3d/web/>, přehled databáze na <http://localhost:8000/databaze/prehled/>.
 
-Kontrolu tvorby otázek a pravidel testů spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
+Kontrolu tvorby otázek, pravidel testů a provozu bez internetu spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
 
 Postup i výsledky testů se ukládají jen v prohlížeči.
+
+## Web a přidání na plochu
+
+Aplikace má běžet na <https://nicoskristenabu-stack.github.io/anatomie-app/> přes GitHub Pages. Zapíná se jednou v nastavení repozitáře: **Settings → Pages → Source: Deploy from a branch → větev `main`, složka `/ (root)` → Save**. Od té doby se na webu do pár minut objeví všechno, co se dostane do `main`.
+
+- **Přidání na plochu** nabízí aplikace na úvodní obrazovce a v profilu. Návody pro jednotlivá zařízení jsou v `prototyp/js/instalace.js`, název a ikona v `manifest.webmanifest`.
+- **Bez internetu** funguje celá, i s 3D modelem. Při první návštěvě se stáhne asi 6 MB.
+- **Aktualizace** se hledají při každém otevření. Změněné soubory se stáhnou na pozadí a aplikace nabídne tlačítko Načíst, jinak začnou platit s dalším otevřením. Číslo verze se nikde nepíše.
+- **Nový soubor** aplikace dopiš do seznamu na začátku `sw.js`. Když se na to zapomene, upozorní na to `npm test`.
+- Na `localhost` se nic neukládá, aby při vývoji byla každá úprava vidět hned.
+- Na iPhonu má aplikace na ploše vlastní úložiště, postup ze Safari se do ní nepřenese.
 
 ## Velikosti obrazovky
 
@@ -52,7 +64,7 @@ Rozměry v `prototyp/css/app.css` a `poznavacka-3d/web/poznavacka.css` jsou v `r
 - **Testy** jsou v `prototyp/data/testy.json`: čtyři kapitoly po deseti záložkách. Pravidla jsou níž.
 - **Databáze** se upravuje jen v `databaze/anatomie.json`. Potom ve složce `databaze` spusť `python3 kontrola.py`, zkontroluje data a znovu vytvoří `anatomie.csv` i podklady přehledu. Aplikace změnu uvidí hned, data samostatné poznávačky obnoví příkaz v `poznavacka-3d/README.md`.
 - **Identifikátory** jako `femur` nebo `m_biceps_brachii` neměň, odkazuje na ně osnova, aplikace i 3D model.
-- **Pózy avatara** kreslí `prototyp/nastroje/kresli-avatara.mjs`.
+- **Pózy avatara a ikonu aplikace** kreslí `prototyp/nastroje/kresli-avatara.mjs`.
 
 ## Testy ke kapitolám
 
