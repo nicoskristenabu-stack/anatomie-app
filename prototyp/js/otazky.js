@@ -217,16 +217,23 @@ function seradit(otazky, r) {
   return rada;
 }
 
-/** Soutěžní test: každá otázka o jiné položce, bez 3D, aby pomalejší telefon nebyl v nevýhodě. */
-export function otazkyTestu(t, { banka: b, r }) {
+/** Soutěžní test: t.zeZkousky otázek ze zkouškového testu podle témat, zbytek z databáze. Každá je o jiné položce,
+    bez 3D, aby pomalejší telefon nebyl v nevýhodě, a vždy se čtyřmi možnostmi, aby hádání mělo stejnou šanci. */
+export function otazkyTestu(t, { banka: b, zkouska = [], r }) {
+  const vybrane = zamichej(zkouska.filter(o => o.typ === 'volba' && t.temata?.includes(o.tema)), r).slice(0, t.zeZkousky ?? 0);
+  if (vybrane.length >= t.otazek) return vybrane;
   const ids = zamichej(Object.values(b.podleId).filter(p => p.quiz && (!t.typ || p.type === t.typ) && t.oblasti.includes(p.region) && p.difficulty <= t.obtiznost).map(p => p.id), r);
-  const vybrane = [], pouzito = Object.fromEntries(t.druhy.map(d => [d, 0]));
+  const pouzito = Object.fromEntries(t.druhy.map(d => [d, 0]));
   for (const id of ids) {
     if (vybrane.length === t.otazek) break;
+    if (vybrane.some(o => o.polozka === id)) continue;
     for (const d of zamichej(t.druhy, r).sort((x, y) => pouzito[x] - pouzito[y])) {
       const o = b.otazka(id, d, r);
       if (o) { vybrane.push(o); pouzito[d]++; break; }
     }
   }
-  return vybrane;
+  return t.zeZkousky ? zamichej(vybrane, r) : vybrane;
 }
+
+/** Nastavení soutěže pro dané kolo. Kola se střídají dokola, takže každé má jiná témata. */
+export const soutezKola = (soutez, kolo) => ({ ...soutez, ...soutez.kola[(kolo - 1) % soutez.kola.length] });

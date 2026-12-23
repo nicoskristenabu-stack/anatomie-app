@@ -2,12 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { nahoda, banka, otazkyLevelu, otazkyTestu, DRUHY } from '../js/otazky.js';
+import { nahoda, banka, otazkyLevelu, otazkyTestu, soutezKola, DRUHY } from '../js/otazky.js';
 
 const json = cesta => JSON.parse(fs.readFileSync(new URL('../../' + cesta, import.meta.url)));
 const databaze = json('databaze/anatomie.json'), osnova = json('osnova/osnova.json');
 const nastaveni = json('prototyp/data/nastaveni.json'), soutez = json('prototyp/data/soutez.json');
-const vlastni = json('prototyp/data/otazky.json').otazky, pohledy = json('poznavacka-3d/web/data/pohledy.json');
+const zkouska = json('prototyp/data/otazky-zkouska.json').otazky, vlastni = [...json('prototyp/data/otazky.json').otazky, ...zkouska], pohledy = json('poznavacka-3d/web/data/pohledy.json');
 
 const b = banka(databaze, pohledy);
 const polozka = Object.fromEntries(databaze.items.map(i => [i.id, i]));
@@ -121,6 +121,23 @@ test('level s konkrétními kostmi a svaly má plný počet otázek podle osnovy
   for (const l of osnova.levely.filter(x => x.polozky.length > 3 || x.tema === 'souhrn')) assert.equal(level(l.level).length, l.postup.otazek, `level ${l.level}`);
 });
 
+test('levely orgánů a soustav mají plný počet otázek a jen ze zkouškového testu', () => {
+  const faze = nastaveni.faze.find(f => f.volne), levely = osnova.levely.filter(l => l.faze === faze.id);
+  assert.ok(levely.length);
+  for (const l of levely) for (const s of ['1', '2', '3']) {
+    const o = level(l.level, s);
+    assert.equal(o.length, l.postup.otazek, `level ${l.level}`);
+    assert.ok(o.every(x => x.id.startsWith('zk_')), `level ${l.level}`);
+  }
+});
+
+test('v levelu se tatáž otázka nesejde z databáze i ze zkouškového testu', () => {
+  for (const s of ['1', '2', '3', '4', '5', '6']) for (const l of osnova.levely) {
+    const klice = level(l.level, s).filter(o => o.polozka).map(o => `${o.polozka}.${o.id.startsWith('zk_') || !o.id.includes('.utvar') ? o.druh : o.id}`);
+    assert.equal(new Set(klice).size, klice.length, `level ${l.level}: ${klice}`);
+  }
+});
+
 test('level se ptá jen na své učivo', () => {
   for (const l of osnova.levely.filter(x => x.polozky.length)) {
     const okruh = new Set(l.oblasti ? osnova.levely.filter(x => x.level < l.level).flatMap(x => x.polozky).concat(l.polozky) : l.polozky);
@@ -150,20 +167,41 @@ test('dvojice v přiřazování jsou navzájem zaměnitelné jen jedním způsob
   assert.ok(n > 20, `jen ${n}`);
 });
 
+const testKola = (t, kolo) => otazkyTestu(t, { banka: b, zkouska, r: nahoda(`${kolo}/${t.id}`) });
+const vsechnyTesty = soutez.kola.flatMap(k => k.testy);
+
 test('soutěžní test je pro všechny stejný a v dalším kole jiný', () => {
-  for (const t of soutez.testy) {
-    const ids = kolo => otazkyTestu(t, { banka: b, r: nahoda(`${kolo}/${t.id}`) }).map(o => o.id + o.moznosti);
+  for (const t of vsechnyTesty) {
+    const ids = kolo => testKola(t, kolo).map(o => o.id + o.moznosti);
     assert.deepEqual(ids(1), ids(1));
     assert.notDeepEqual(ids(1), ids(2));
   }
 });
 
+test('kola soutěže se střídají dokola a soupeři mají body za každý test', () => {
+  const n = soutez.kola.length;
+  assert.equal(soutezKola(soutez, 1).nazev, soutez.kola[0].nazev);
+  assert.equal(soutezKola(soutez, n + 1).nazev, soutez.kola[0].nazev);
+  assert.notEqual(soutezKola(soutez, 2).nazev, soutez.kola[0].nazev);
+  assert.equal(new Set(vsechnyTesty.map(t => t.id)).size, vsechnyTesty.length);
+  for (const k of soutez.kola) for (const h of soutez.souperi) { assert.equal(h.body.length, k.testy.length); assert.equal(h.dny.length, k.testy.length); }
+});
+
+test('každé kolo soutěže má otázky ze zkouškového testu', () => {
+  for (const k of soutez.kola) assert.ok(k.testy.some(t => testKola(t, 1).some(o => o.id.startsWith('zk_'))), k.nazev);
+  for (const t of vsechnyTesty) for (let kolo = 1; kolo < 10; kolo++) {
+    const o = testKola(t, kolo).filter(x => x.id.startsWith('zk_'));
+    assert.equal(o.length, t.zeZkousky ?? 0, t.id);
+    for (const x of o) assert.ok(t.temata.includes(x.tema), x.id);
+  }
+});
+
 test('soutěžní test má daný počet otázek, každou o něčem jiném a bez 3D', () => {
-  for (const t of soutez.testy) for (let kolo = 1; kolo < 20; kolo++) {
-    const o = otazkyTestu(t, { banka: b, r: nahoda(`${kolo}/${t.id}`) });
+  for (const t of vsechnyTesty) for (let kolo = 1; kolo < 20; kolo++) {
+    const o = testKola(t, kolo);
     assert.equal(o.length, t.otazek);
-    assert.equal(new Set(o.map(x => x.polozka)).size, t.otazek);
-    for (const x of o) { assert.equal(x.typ, 'volba'); assert.ok(t.oblasti.includes(polozka[x.polozka].region), x.id); }
+    assert.equal(new Set(o.map(x => x.polozka ?? x.id)).size, t.otazek);
+    for (const x of o) { assert.equal(x.typ, 'volba'); assert.equal(x.moznosti.length, 4, x.id); if (!x.id.startsWith('zk_')) assert.ok(t.oblasti.includes(polozka[x.polozka].region), x.id); }
   }
 });
 
@@ -172,6 +210,9 @@ test('ručně psané otázky mají platný level a správný tvar', () => {
   for (const o of vlastni) {
     assert.ok(!ids.has(o.id), o.id); ids.add(o.id);
     assert.ok(['volba', 'anone', 'pary'].includes(o.typ), o.id);
+    if (o.typ === 'volba') assert.equal(new Set(o.moznosti).size, 4, o.id);
+    if (o.typ === 'anone') assert.equal(typeof o.pravda, 'boolean', o.id);
+    if (o.polozka) assert.ok(polozka[o.polozka] && DRUHY.includes(o.druh), o.id);
     if (o.tema !== 'vstupni') { assert.ok(o.levely.length, `${o.id} nemá level`); assert.ok(o.levely.every(l => cisla.has(l)), o.id); }
   }
 });

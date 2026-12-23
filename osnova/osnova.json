@@ -244,7 +244,7 @@
    "faze": 1,
    "tema": "orientace",
    "nazev": "Jak číst názvy svalů",
-   "ucivo": "Začátek, úpon, bříško a šlacha. Slova v názvech: longus, brevis, major, minor, biceps, flexor, extensor.",
+   "ucivo": "Začátek, úpon, bříško a šlacha. Slova v názvech: longus, brevis, major, minor, biceps, flexor, extensor. Agonista, antagonista, synergista a druhy kontrakce.",
    "typy_otazek": [
     "přiřazování",
     "psaní"
@@ -1286,6 +1286,150 @@
    "podklad": [
     "L1–L7",
     "doplněno"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 46,
+   "faze": 4,
+   "tema": "tkáně",
+   "nazev": "Chrupavka, kost, vazivo a sval",
+   "ucivo": "Chrupavka hyalinní, elastická a vazivová. Kost hutná a houbovitá, kostní dřeň. Řídké a tuhé vazivo. Typy svalových vláken, kontrakce koncentrická, excentrická a izometrická.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 47,
+   "faze": 4,
+   "tema": "orgány",
+   "nazev": "Dýchací soustava",
+   "ucivo": "Hltan, hrtan, průdušnice, průdušky a průdušinky. Plíce, jejich laloky, plicní sklípky a pleura.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 48,
+   "faze": 4,
+   "tema": "orgány",
+   "nazev": "Trávicí soustava",
+   "ucivo": "Slinné žlázy, chrup, jícen, části žaludku, tenké a tlusté střevo, vývody jater a slinivky. Vrstvy trávicí trubice.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 49,
+   "faze": 4,
+   "tema": "cévy",
+   "nazev": "Srdce a krevní oběh",
+   "ucivo": "Síně, komory a chlopně. Systola a diastola, převodní systém. Malý a velký oběh, stavba stěny cévy.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 50,
+   "faze": 4,
+   "tema": "cévy",
+   "nazev": "Tepny a žíly",
+   "ucivo": "Tepny hlavy, horní a dolní končetiny a střeva. Povrchové a hluboké žíly končetin, vrátnicová žíla, žilní splavy mozku. Sinus caroticus.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 51,
+   "faze": 4,
+   "tema": "nervová soustava",
+   "nazev": "Mozek",
+   "ucivo": "Mozkový kmen, mezimozek, mozeček a limbický systém. Brocovo a Wernickeovo centrum. Řízení dýchání.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 52,
+   "faze": 4,
+   "tema": "nervová soustava",
+   "nazev": "Mícha a nervy",
+   "ucivo": "Míšní kořeny a větve míšních nervů. Nervus vagus a trigeminus. Hlavní nervy končetin. Vedení vzruchu axonem.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 12,
+    "spravne": 10
+   },
+   "podklad": [
+    "zkouškový test"
+   ],
+   "polozky": []
+  },
+  {
+   "level": 53,
+   "faze": 4,
+   "tema": "smysly",
+   "nazev": "Smysly a receptory",
+   "ucivo": "Sítnice, středouší, chuťové pohárky. Hmatová tělíska v kůži a svalová vřeténka.",
+   "typy_otazek": [
+    "výběr"
+   ],
+   "postup": {
+    "otazek": 10,
+    "spravne": 8
+   },
+   "podklad": [
+    "zkouškový test"
    ],
    "polozky": []
   }

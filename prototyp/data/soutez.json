@@ -1,14 +1,25 @@
 {
-  "popis": "Ukázkové kolo soutěže. Otázky tvoří js/otazky.js z databáze podle oblasti, typu a obtížnosti; semínko z čísla kola zaručí, že je mají všichni stejné. Soupeři jsou smyšlení: body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
-  "nazev": "Kosti a svaly na čas",
+  "popis": "Ukázková soutěž. Kola se střídají v pořadí podle seznamu kola a po posledním se začíná znovu, pokaždé s jinými otázkami. zeZkousky = kolik otázek testu je ze zkouškového testu (otazky-zkouska.json) podle témat v temata, zbytek tvoří js/otazky.js z databáze podle oblasti, typu a obtížnosti. Semínko z čísla kola zaručí, že je mají všichni stejné. Soupeři jsou smyšlení: body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
   "dni": 5,
   "sekundNaOtazku": 20,
   "bodyMax": 1000,
   "bodyMin": 500,
-  "testy": [
-    {"id": "s1", "nazev": "Lebka", "otazek": 5, "typ": "bone", "oblasti": ["hlava"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
-    {"id": "s2", "nazev": "Páteř a trup", "otazek": 5, "oblasti": ["pater", "hrudnik", "bricho", "zada"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar", "upon", "funkce"]},
-    {"id": "s3", "nazev": "Svaly", "otazek": 5, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce", "inervace"]}
+  "kola": [
+    {"nazev": "Od směrů po svaly", "testy": [
+      {"id": "smery", "nazev": "Směry a pohyby", "otazek": 5, "temata": ["smery"], "zeZkousky": 5},
+      {"id": "kosti", "nazev": "Kosti a tkáně", "otazek": 5, "temata": ["kosti", "tkane"], "zeZkousky": 2, "typ": "bone", "oblasti": ["hlava", "krk", "pater", "hrudnik", "bricho", "zada", "horni_koncetina", "panev", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
+      {"id": "svaly", "nazev": "Svaly", "otazek": 5, "temata": ["svaly"], "zeZkousky": 3, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce"]}
+    ]},
+    {"nazev": "Tělo zevnitř", "testy": [
+      {"id": "dech_traveni", "nazev": "Dýchání a trávení", "otazek": 5, "temata": ["dychani", "traveni"], "zeZkousky": 5},
+      {"id": "srdce_cevy", "nazev": "Srdce a cévy", "otazek": 5, "temata": ["srdce", "cevy"], "zeZkousky": 5},
+      {"id": "nervy_smysly", "nazev": "Nervy a smysly", "otazek": 5, "temata": ["mozek", "nervy", "smysly"], "zeZkousky": 5}
+    ]},
+    {"nazev": "Kosti a svaly na čas", "testy": [
+      {"id": "s1", "nazev": "Lebka", "otazek": 5, "typ": "bone", "oblasti": ["hlava"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
+      {"id": "s2", "nazev": "Páteř a trup", "otazek": 5, "oblasti": ["pater", "hrudnik", "bricho", "zada"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar", "upon", "funkce"]},
+      {"id": "s3", "nazev": "Svaly", "otazek": 5, "temata": ["svaly"], "zeZkousky": 2, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce", "inervace"]}
+    ]}
   ],
   "souperi": [
     {"jmeno": "Eliška", "body": [4630, 3710, 3580], "dny": [1, 2, 4]},

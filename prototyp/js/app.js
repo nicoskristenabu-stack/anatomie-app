@@ -1,15 +1,15 @@
 import * as v from './vypocty.js';
-import { nahoda, banka, otazkyLevelu, otazkyTestu } from './otazky.js';
+import { nahoda, banka, otazkyLevelu, otazkyTestu, soutezKola } from './otazky.js';
 import { PRAZDNE, dobre, delitelne, provazky } from './provazky.js';
 import { nacti3D, umisti3D, autoriModelu } from './model3d.js';
 
 const $ = (s, k = document) => k.querySelector(s);
 const main = $('#obsah'), lista = $('#lista'), menu = $('#menu'), staty = $('#staty');
 const KOREN = new URL('../../', import.meta.url); // soubory se načítají od kořene repozitáře
-const KLIC = 'anatomie-prototyp-1', VERZE = 2;
+const KLIC = 'anatomie-prototyp-1', VERZE = 3;
 const NOVY = () => ({ verze: VERZE, kolo: 1, level: 0, vstupni: null, hotove: {}, xp: 0, dny: [], posun: 0, soutez: null, kviz: null });
 
-let L, O, S, H, DB, B, stav, obrazovka = 'cesta', hodiny, levelKonec = null;
+let L, O, Z, SOUTEZ, S, H, DB, B, stav, obrazovka = 'cesta', hodiny, levelKonec = null;
 let bez3D = false, naModelu = null; // 3D nejde spustit; otázka, kterou model právě ukazuje
 
 /* ---------- drobnosti ---------- */
@@ -20,13 +20,15 @@ const dnes = () => v.den(stav.posun);
 const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch { /* soukromé okno: jen v paměti */ } };
 function nacti() {
   let u; try { u = JSON.parse(localStorage.getItem(KLIC)); } catch { /* nic uloženého */ }
-  if (u && u.verze !== VERZE) Object.assign(u, { verze: VERZE, kviz: null, soutez: null }); // první verze ukládala jen čísla otázek, které už neexistují; postup zůstává
+  if (u && u.verze !== VERZE) Object.assign(u, { verze: VERZE, soutez: null, kviz: u.verze === 2 && u.kviz?.druh !== 'soutez' ? u.kviz : null }); // verze 1 měla jiné otázky, verze 2 jiné soutěžní testy; postup zůstává
   const k = u?.kviz;
   if (k?.pary) { k.spoje = k.faze === 'zpetna' ? [0, 1, 2, 3] : PRAZDNE(); delete k.pary; } // rozdělané přiřazování ze starší verze
   return { ...NOVY(), ...u };
 }
 const aktivniDen = () => { if (!stav.dny.includes(dnes())) stav.dny.push(dnes()); };
 const maxLevel = () => L.levely.length;
+const volny = l => L.faze.find(f => f.id === l.faze).volne; // level otevřený od začátku, nečeká na předchozí
+const nastavKolo = () => { S = soutezKola(SOUTEZ, stav.kolo); };
 
 const PLAMEN = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 2-2 3-5 3-10Z" fill="#ffc53d" stroke="#0c2f34" stroke-width="1.5"/></svg>';
 const FAJFKA = '<svg class="fajfka" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 6L20 6"/></svg>';
@@ -78,24 +80,27 @@ const OBRATEL = ['M80 30C60 23 42 27 24 19C12 14 2 21 5 30C8 40 24 38 36 41C52 4
   .map(d => `<path d="${d}"/>`).join('');
 
 function obratle(levely) {
-  return `<ol>${levely.map(({ level: l, nazev }) => {
+  return `<ol>${levely.map(lev => {
+    const { level: l, nazev } = lev;
     const x = n => Math.round(Math.sin(n * .72) * 46), r = n => Math.round(Math.cos(n * .72) * -9);
-    const druh = l === stav.level ? 'ted' : stav.hotove[l] ? 'hotov' : l < stav.level ? 'preskocen' : 'zamek';
-    const popis = { ted: 'aktuální', hotov: 'hotový', preskocen: 'přeskočený vstupním testem', zamek: 'zamčený' }[druh];
+    const druh = l === stav.level ? 'ted' : stav.hotove[l] ? 'hotov' : l < stav.level ? 'preskocen' : volny(lev) ? 'volny' : 'zamek';
+    const popis = { ted: 'aktuální', hotov: 'hotový', preskocen: 'přeskočený vstupním testem', volny: 'otevřený', zamek: 'zamčený' }[druh];
     return `<li class="${x(l) > 0 ? 'vlevo' : 'vpravo'}" style="--x:${x(l)}px;--r:${r(l)}deg;--x2:${Math.round((x(l) + x(l + 1)) / 2)}px;--r2:${r(l + .5)}deg"><button class="obratel ${druh}" ${druh === 'zamek' ? 'aria-disabled="true"' : `data-level="${l}"`} aria-label="Level ${l}, ${esc(nazev)}, ${popis}" title="${popis}"><svg viewBox="0 0 160 84" aria-hidden="true">${OBRATEL}</svg><span>${l}${druh === 'hotov' ? FAJFKA : ''}</span></button><p aria-hidden="true">${esc(nazev)}</p></li>`;
   }).join('')}</ol>`;
 }
 const usek = levely => L.faze.map(f => [f, levely.filter(l => l.faze === f.id)]).filter(([, l]) => l.length)
-  .map(([f, l]) => { const c = L.levely.filter(x => x.faze === f.id); return `<h2>${esc(f.nazev)}<small>levely ${c[0].level} až ${c.at(-1).level}</small></h2>${obratle(l)}`; }).join('');
+  .map(([f, l]) => { const c = L.levely.filter(x => x.faze === f.id); return `<h2 id="faze-${f.id}" tabindex="-1">${esc(f.nazev)}<small>levely ${c[0].level} až ${c.at(-1).level}${f.volne ? ', otevřené hned' : ''}</small></h2>${obratle(l)}`; }).join('');
 
 function kresliCestu() {
   const konec = stav.level > maxLevel(), ted = L.levely[Math.min(stav.level, maxLevel()) - 1];
   const s = v.streak(stav.dny, dnes());
   const hlaska = konec ? 'doma_konec' : stav.dny.includes(dnes()) ? 'doma_hotovo' : !stav.dny.length ? 'doma_prvni' : s > 1 ? 'doma_ohrozeny' : 'doma_ceka';
+  const volna = L.faze.find(f => f.volne && !volny(ted)); // odkaz dolů na levely, které nečekají na ostatní
   const pred = L.levely[ted.level - 2], od = pred?.faze === ted.faze ? pred.level : ted.level; // nad aktuálním levelem je vidět nejvýš ten předchozí
   main.innerHTML = `<div class="domov"><aside class="panel">
 ${mluv(hlaska, { nazev: ted.nazev, streak: v.tvar(s, 'den', 'dny', 'dní') }, 'nad')}
 ${konec ? '' : `<button class="tl" data-level="${stav.level}">Spustit level ${stav.level}</button>`}
+${volna && !konec ? `<button class="odkaz" data-akce="volne" data-faze="${volna.id}">${esc(volna.nazev)}: otevřené hned</button>` : ''}
 <div><h3>${s ? `Streak: ${v.tvar(s, 'den', 'dny', 'dní')} v řadě` : 'Streak začne prvním hotovým levelem'}</h3>${tyden()}</div></aside>
 <section class="pater" aria-label="Cesta levelů">
 ${od > 1 ? `<details class="drive"><summary>${od === 2 ? 'Předchozí level 1' : `Předchozí levely 1 až ${od - 1}`}</summary>${usek(L.levely.slice(0, od - 1))}</details>` : ''}
@@ -118,7 +123,7 @@ function pripravOtazku() {
 }
 const spustLevel = l => spustKviz('level', l, otazkyLevelu(l, { osnova: L.osnova, nastaveni: L, banka: B, vlastni: O, r: Math.random, bez3D }));
 const spustVstupni = () => spustKviz('vstupni', null, O.filter(o => o.tema === 'vstupni'));
-const spustTest = id => spustKviz('soutez', id, otazkyTestu(S.testy.find(t => t.id === id), { banka: B, r: nahoda(`${S.nazev}/${stav.kolo}/${id}`) })); // v jednom kole mají všichni stejné otázky
+const spustTest = id => spustKviz('soutez', id, otazkyTestu(S.testy.find(t => t.id === id), { banka: B, zkouska: Z, r: nahoda(`${S.nazev}/${stav.kolo}/${id}`) })); // v jednom kole mají všichni stejné otázky
 
 function kresliKviz() {
   const k = stav.kviz, o = otazkaTed(), zpetna = k.faze === 'zpetna', posl = zpetna ? k.odpovedi.at(-1) : null;
@@ -220,7 +225,7 @@ function dalsi() {
     k.odpovedi.forEach(x => prvni.has(x.id) || prvni.set(x.id, x.ok));
     const napoprve = [...prvni.values()].filter(Boolean).length, xp = napoprve * L.xpZaOtazku;
     stav.xp += xp; stav.hotove[k.klic] = { chyby: k.celkem - napoprve };
-    if (k.klic === stav.level) stav.level++;
+    while (stav.hotove[stav.level] && stav.level <= maxLevel()) stav.level++; // přeskočí i volné levely hotové dřív
     aktivniDen();
     levelKonec = { druh: 'level', level: k.klic, xp, napoprve, celkem: k.celkem };
   } else {
@@ -284,7 +289,7 @@ function kresliVyhodnoceni() {
 <div class="sloupec"><div><h2>Celkové pořadí</h2><table><thead><tr><th></th><th>Jméno</th>${S.testy.map(t => `<th class="pod">${esc(t.nazev)}</th>`).join('')}<th>Celkem</th></tr></thead><tbody>
 ${p.map(h => `<tr class="${h.ja ? 'ja' : ''}"><td>${h.misto}.</td><td>${esc(h.jmeno)}</td>${h.body.map(b => `<td class="pod">${b === null ? '0' : cislo(b)}</td>`).join('')}<td>${cislo(h.celkem)}</td></tr>`).join('')}</tbody></table><p><small>Soupeři i jejich body jsou smyšlení.</small></p></div></div></div>
 <div class="dve" style="margin-top:36px"><div class="rozbor"><h2>Tvoje odpovědi</h2>${S.testy.map(t => { const r = z.vysledky[t.id]; return !r ? `<p>${esc(t.nazev)}: test nemáš odevzdaný.</p>` : `<details><summary><span>${esc(t.nazev)}: ${r.odpovedi.filter(x => x.ok).length} z ${r.odpovedi.length}</span><span>${cislo(r.body)} bodů</span></summary><ul>${r.odpovedi.map(x => { const o = r.otazky[x.id]; return `<li><strong>${text(o.otazka)}</strong><br>${x.ok ? `Správně: ${text(o.moznosti[x.volba])}, ${cislo(x.body)} bodů.` : `${x.volba === null ? 'Čas vypršel.' : `Tvoje odpověď: ${text(o.moznosti[x.volba])}.`} Správně je ${text(o.moznosti[0])}.`} ${text(o.vysvetleni || '')}</li>`; }).join('')}</ul></details>`; }).join('')}</div>
-${DEMO('<button class="tl svetle mala" data-akce="nove-kolo">Začít nové kolo</button>', 'Nové kolo bude mít jiné otázky z databáze, soupeři zůstanou stejní.')}</div></section>`;
+${DEMO('<button class="tl svetle mala" data-akce="nove-kolo">Začít nové kolo</button>', 'Nové kolo bude mít jiná témata i otázky, soupeři zůstanou stejní.')}</div></section>`;
 }
 
 /* ---------- poznávačka ---------- */
@@ -304,7 +309,7 @@ function kresliProfil() {
 <dl class="trojice"><div><dt>aktuální level</dt><dd>${Math.min(stav.level, maxLevel())}</dd></div><div><dt>streak</dt><dd>${v.tvar(s, 'den', 'dny', 'dní')}</dd></div><div><dt>zkušenosti</dt><dd>${cislo(stav.xp)} XP</dd></div></dl>
 ${tyden()}<p>${stav.vstupni ? `Vstupní test: ${stav.vstupni.body} ze 100 bodů, start na levelu ${stav.vstupni.level}.` : 'Vstupní test jsi vynechal/a, start na levelu 1.'} Hotové levely: ${Object.keys(stav.hotove).length}.</p>
 ${DEMO(POSUN + '<button class="tl svetle mala" data-akce="znovu">Začít úplně od začátku</button>', `Dnes je v aplikaci ${denMesic(dnes())}. Posunem o den si ověříš, jak roste nebo padá streak. Začátek smaže celý postup.`)}</div>
-<div class="sloupec"><div><h2>Co je zatím jen ukázka</h2><ul class="odrazky"><li>Soupeři v soutěži a jejich body jsou smyšlení.</li><li>Otázky se skládají z databáze ${DB.items.length} kostí a svalů. Tu ani ručně psané otázky ještě nikdo odborně nezkontroloval.</li><li>Osnova 45 levelů, bodování testu i soutěže a pásma kromě levelů 1, 15 a 35 jsou návrh.</li><li>Postup se ukládá jen v tomto prohlížeči.</li></ul></div><div id="autori"><h2>Autoři 3D modelu</h2></div></div></div>
+<div class="sloupec"><div><h2>Co je zatím jen ukázka</h2><ul class="odrazky"><li>Soupeři v soutěži a jejich body jsou smyšlení.</li><li>Otázky vznikají z databáze ${DB.items.length} kostí a svalů, dalších ${Z.length} vychází ze zkouškového testu. Nic z toho ještě nikdo odborně nezkontroloval.</li><li>Osnova ${maxLevel()} levelů, bodování testu i soutěže a pásma kromě levelů 1, 15 a 35 jsou návrh.</li><li>Postup se ukládá jen v tomto prohlížeči.</li></ul></div><div id="autori"><h2>Autoři 3D modelu</h2></div></div></div>
 <div style="margin-top:36px" class="sloupec"><h2>Kosťa ve všech pózách</h2><div class="pozy">${POZY.map(avatar).join('')}</div></div></section>`;
   $('#autori').append(...autoriModelu());
 }
@@ -323,10 +328,11 @@ const AKCE = {
   prihlasit() { stav.soutez = { start: dnes(), vysledky: {} }; },
   posun() { stav.posun++; },
   'konec-kola'() { stav.posun += S.dni - v.rozdil(stav.soutez.start, dnes()); },
-  'nove-kolo'() { stav.soutez = null; stav.kolo++; },
-  znovu() { stav = NOVY(); levelKonec = null; obrazovka = 'cesta'; history.replaceState(null, '', '#cesta'); }
+  'nove-kolo'() { stav.soutez = null; stav.kolo++; nastavKolo(); },
+  volne() { const h = $('#faze-' + $('[data-akce=volne]').dataset.faze); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); },
+  znovu() { stav = NOVY(); nastavKolo(); levelKonec = null; obrazovka = 'cesta'; history.replaceState(null, '', '#cesta'); }
 };
-const BEZ_PREKRESLENI = new Set(['vstupni', 'nevim', 'dal', 'potvrdit', 'vyhodnotit']);
+const BEZ_PREKRESLENI = new Set(['vstupni', 'nevim', 'dal', 'potvrdit', 'vyhodnotit', 'volne']);
 
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-akce],[data-level],[data-volba],[data-test]');
@@ -353,12 +359,12 @@ addEventListener('hashchange', jdi);
 /* ---------- start ---------- */
 try {
   const json = async n => { const r = await fetch(new URL(n + '.json', KOREN)); if (!r.ok) throw new Error(n); return r.json(); };
-  let nastaveni, osnova, ot, pohledy;
-  [nastaveni, osnova, ot, S, H, DB, pohledy] = await Promise.all(['prototyp/data/nastaveni', 'osnova/osnova', 'prototyp/data/otazky', 'prototyp/data/soutez', 'prototyp/data/hlasky', 'databaze/anatomie', 'poznavacka-3d/web/data/pohledy'].map(json));
+  let nastaveni, osnova, ot, zk, pohledy;
+  [nastaveni, osnova, ot, zk, SOUTEZ, H, DB, pohledy] = await Promise.all(['prototyp/data/nastaveni', 'osnova/osnova', 'prototyp/data/otazky', 'prototyp/data/otazky-zkouska', 'prototyp/data/soutez', 'prototyp/data/hlasky', 'databaze/anatomie', 'poznavacka-3d/web/data/pohledy'].map(json));
   const { bodovani, predcasny_konec: konec, pasma } = osnova.vstupni_test;
   L = { ...nastaveni, osnova, levely: osnova.levely, pasma, vstupni: { ...bodovani, konecPo: konec.po_otazce, konecPod: konec.pod_bodu } };
-  O = ot.otazky; B = banka(DB, pohledy);
-  stav = nacti();
+  Z = zk.otazky; O = [...ot.otazky, ...Z]; B = banka(DB, pohledy);
+  stav = nacti(); nastavKolo();
   if (ZALOZKY[location.hash.slice(1)]) obrazovka = location.hash.slice(1);
   vykresli();
 } catch (e) {
