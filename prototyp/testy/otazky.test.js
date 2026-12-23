@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { nahoda, banka, otazkyLevelu, otazkyTestu, soutezKola, DRUHY } from '../js/otazky.js';
+import { nahoda, banka, otazkyLevelu, otazkyTestu, DRUHY } from '../js/otazky.js';
 
 const json = cesta => JSON.parse(fs.readFileSync(new URL('../../' + cesta, import.meta.url)));
 const databaze = json('databaze/anatomie.json'), osnova = json('osnova/osnova.json');
-const nastaveni = json('prototyp/data/nastaveni.json'), soutez = json('prototyp/data/soutez.json');
+const nastaveni = json('prototyp/data/nastaveni.json'), testy = json('prototyp/data/testy.json');
 const zkouska = json('prototyp/data/otazky-zkouska.json').otazky, vlastni = [...json('prototyp/data/otazky.json').otazky, ...zkouska], pohledy = json('poznavacka-3d/web/data/pohledy.json');
 
 const b = banka(databaze, pohledy);
@@ -121,13 +121,13 @@ test('level s konkrétními kostmi a svaly má plný počet otázek podle osnovy
   for (const l of osnova.levely.filter(x => x.polozky.length > 3 || x.tema === 'souhrn')) assert.equal(level(l.level).length, l.postup.otazek, `level ${l.level}`);
 });
 
-test('levely orgánů a soustav mají plný počet otázek a jen ze zkouškového testu', () => {
+test('levely orgánů a soustav mají plný počet otázek a jen ručně psané', () => {
   const faze = nastaveni.faze.find(f => f.volne), levely = osnova.levely.filter(l => l.faze === faze.id);
   assert.ok(levely.length);
   for (const l of levely) for (const s of ['1', '2', '3']) {
     const o = level(l.level, s);
     assert.equal(o.length, l.postup.otazek, `level ${l.level}`);
-    assert.ok(o.every(x => x.id.startsWith('zk_')), `level ${l.level}`);
+    assert.ok(o.every(x => vlastni.some(y => y.id === x.id)), `level ${l.level}`);
   }
 });
 
@@ -167,41 +167,60 @@ test('dvojice v přiřazování jsou navzájem zaměnitelné jen jedním způsob
   assert.ok(n > 20, `jen ${n}`);
 });
 
-const testKola = (t, kolo) => otazkyTestu(t, { banka: b, zkouska, r: nahoda(`${kolo}/${t.id}`) });
-const vsechnyTesty = soutez.kola.flatMap(k => k.testy);
+/** Testy v pořadí, jak jdou za sebou, i s učivem a počtem otázek. */
+const castiKapitoly = k => k.zalozky.flatMap(z => z.casti.map((c, i) => ({ klic: `${z.id}/${i}`, zaver: !(c.levely ?? z.levely), levely: c.levely ?? z.levely ?? osnova.levely.filter(l => l.faze === k.faze).map(l => l.level), otazek: c.bodu / testy.bodyZaOtazku })));
+const slozTest = (c, { seminko = '1', videne = {}, bez3D = false } = {}) => otazkyTestu(c.levely, c.otazek, { osnova, nastaveni, banka: b, vlastni, r: nahoda(`${c.klic}/${seminko}`), videne, bez3D });
+const kazdyTest = testy.kapitoly.flatMap(castiKapitoly);
 
-test('soutěžní test je pro všechny stejný a v dalším kole jiný', () => {
-  for (const t of vsechnyTesty) {
-    const ids = kolo => testKola(t, kolo).map(o => o.id + o.moznosti);
-    assert.deepEqual(ids(1), ids(1));
-    assert.notDeepEqual(ids(1), ids(2));
+test('každá kapitola má 10 záložek a každá záložka 100 bodů', () => {
+  assert.deepEqual(testy.kapitoly.map(k => k.faze), nastaveni.faze.map(f => f.id));
+  const ids = testy.kapitoly.flatMap(k => k.zalozky.map(z => z.id));
+  assert.equal(new Set(ids).size, 40);
+  for (const k of testy.kapitoly) {
+    assert.equal(k.zalozky.length, 10);
+    for (const z of k.zalozky) {
+      assert.equal(z.casti.reduce((a, c) => a + c.bodu, 0), 100, z.id);
+      for (const c of z.casti) assert.equal(c.bodu % testy.bodyZaOtazku, 0, z.id);
+    }
   }
 });
 
-test('kola soutěže se střídají dokola a soupeři mají body za každý test', () => {
-  const n = soutez.kola.length;
-  assert.equal(soutezKola(soutez, 1).nazev, soutez.kola[0].nazev);
-  assert.equal(soutezKola(soutez, n + 1).nazev, soutez.kola[0].nazev);
-  assert.notEqual(soutezKola(soutez, 2).nazev, soutez.kola[0].nazev);
-  assert.equal(new Set(vsechnyTesty.map(t => t.id)).size, vsechnyTesty.length);
-  for (const k of soutez.kola) for (const h of soutez.souperi) { assert.equal(h.body.length, k.testy.length); assert.equal(h.dny.length, k.testy.length); }
-});
-
-test('každé kolo soutěže má otázky ze zkouškového testu', () => {
-  for (const k of soutez.kola) assert.ok(k.testy.some(t => testKola(t, 1).some(o => o.id.startsWith('zk_'))), k.nazev);
-  for (const t of vsechnyTesty) for (let kolo = 1; kolo < 10; kolo++) {
-    const o = testKola(t, kolo).filter(x => x.id.startsWith('zk_'));
-    assert.equal(o.length, t.zeZkousky ?? 0, t.id);
-    for (const x of o) assert.ok(t.temata.includes(x.tema), x.id);
+test('testy kapitoly zkoušejí všechny její levely a žádné jiné', () => {
+  for (const k of testy.kapitoly) {
+    const casti = castiKapitoly(k), levely = osnova.levely.filter(l => l.faze === k.faze).map(l => l.level), souhrny = osnova.levely.filter(l => l.tema === 'souhrn').map(l => l.level);
+    assert.deepEqual([...new Set(casti.flatMap(c => c.levely))].sort((x, y) => x - y), levely);
+    const bezZaveru = casti.filter(c => !c.zaver).flatMap(c => c.levely);
+    for (const l of levely) assert.ok(bezZaveru.includes(l) || souhrny.includes(l), `level ${l} zkouší jen závěrečný test`);
   }
 });
 
-test('soutěžní test má daný počet otázek, každou o něčem jiném a bez 3D', () => {
-  for (const t of vsechnyTesty) for (let kolo = 1; kolo < 20; kolo++) {
-    const o = testKola(t, kolo);
-    assert.equal(o.length, t.otazek);
-    assert.equal(new Set(o.map(x => x.polozka ?? x.id)).size, t.otazek);
-    for (const x of o) { assert.equal(x.typ, 'volba'); assert.equal(x.moznosti.length, 4, x.id); if (!x.id.startsWith('zk_')) assert.ok(t.oblasti.includes(polozka[x.polozka].region), x.id); }
+test('test má plný počet otázek, nejde u něj hádat a otázky si nenapovídají', () => {
+  for (const c of kazdyTest) for (const bez3D of [false, true]) for (const seminko of ['1', '2', '3']) {
+    const o = slozTest(c, { seminko, bez3D }), modelu = o.filter(x => x.typ === 'model');
+    assert.equal(o.length, c.otazek, c.klic);
+    assert.equal(new Set(o.map(x => x.id)).size, c.otazek, c.klic);
+    for (const x of o) { assert.ok(['volba', 'model'].includes(x.typ), x.id); assert.equal(x.moznosti.length, 4, x.id); }
+    assert.ok(modelu.length <= (bez3D ? 0 : c.otazek / 3), `${c.klic}: ${modelu.length} otázek na modelu`);
+    assert.ok(!o.slice(0, 2).some(x => x.typ === 'model'), `${c.klic}: model hned na začátku`);
+    const nazvy = o.filter(x => x.polozka && ['latinsky', 'cesky'].includes(x.druh)).map(x => x.polozka);
+    if (!bez3D) assert.equal(new Set(nazvy).size, nazvy.length, `${c.klic}: tentýž název latinsky i česky`);
+  }
+});
+
+test('když se testy kapitoly píšou popořadě, žádná otázka se neopakuje', () => {
+  for (const k of testy.kapitoly) {
+    const videne = {};
+    for (const c of castiKapitoly(k)) for (const o of slozTest(c, { videne })) {
+      assert.ok(!videne[o.id], `${c.klic}: ${o.id}`);
+      videne[o.id] = 1;
+    }
+  }
+});
+
+test('opakovaný test bere nejdřív otázky, které ještě nebyly', () => {
+  for (const c of kazdyTest) {
+    const prvni = slozTest(c), videne = Object.fromEntries(prvni.map(o => [o.id, 1])), druhy = slozTest(c, { seminko: '2', videne });
+    assert.ok(druhy.filter(o => !videne[o.id]).length >= Math.min(5, c.otazek), c.klic);
   }
 });
 

@@ -1,4 +1,4 @@
-// Pravidla aplikace bez vazby na obrazovku: dny, streak, vstupní test, levely, soutěž.
+// Pravidla aplikace bez vazby na obrazovku: dny, streak, vstupní test, levely, testy.
 
 export const den = (posun = 0, ted = new Date()) => {
   const d = new Date(ted.getFullYear(), ted.getMonth(), ted.getDate() + posun, 12);
@@ -22,21 +22,13 @@ export const levelZBodu = (pasma, body) => pasma.filter(p => body >= p.od).at(-1
 export const bodyTestu = (p, odpovedi) => Math.max(0, odpovedi.reduce((a, x) => a + (x.ok ? p.spravne : x.volba === null ? 0 : p.spatne), 0));
 export const konciDriv = (p, odpovedi) => odpovedi.length === p.konecPo && bodyTestu(p, odpovedi) < p.konecPod;
 
-// Správná odpověď: hned bodyMax, na konci limitu bodyMin. Špatná nebo žádná: 0.
-export function bodyZaOdpoved(s, spravne, ms) {
-  if (!spravne) return 0;
-  const zbyva = Math.max(0, 1 - ms / (s.sekundNaOtazku * 1000));
-  return Math.round((s.bodyMin + (s.bodyMax - s.bodyMin) * zbyva) / 10) * 10;
-}
-
-export function poradi(s, vysledky, ja = 'Ty') {
-  const moje = s.testy.map(t => vysledky[t.id]?.body ?? null);
-  const soucet = b => b.reduce((a, x) => a + (x ?? 0), 0);
-  return [...s.souperi.map(h => ({ jmeno: h.jmeno, body: h.body })), { jmeno: ja, body: moje, ja: true }]
-    .map(h => ({ ...h, celkem: soucet(h.body) }))
-    .sort((a, b) => b.celkem - a.celkem)
-    .map((h, i, v) => ({ ...h, misto: v.findIndex(x => x.celkem === h.celkem) + 1 }));
-}
+/** Kapitola je hotová, když je každý její level splněný nebo přeskočený vstupním testem. Tím se odemknou její testy. */
+export const levelHotov = (l, stav) => !!stav.hotove[l.level] || l.level < stav.level;
+export const kapitolaHotova = (levely, stav) => levely.every(l => levelHotov(l, stav));
+/** Limit testu v minutách podle počtu otázek. */
+export const minutTestu = (otazek, sekundNaOtazku) => Math.ceil(otazek * sekundNaOtazku / 60);
+/** Body záložky: nejlepší výsledky jejích testů dohromady. Nenapsaný test je null nebo chybí. */
+export const bodyZalozky = (vysledky = []) => vysledky.reduce((a, x) => a + (x?.nej ?? 0), 0);
 
 export const zamichej = pole => {
   const p = [...pole];

@@ -1,7 +1,7 @@
 // Tvorba otázek z databáze kostí a svalů. Bez vazby na obrazovku; stejné semínko dá stejné otázky.
 // Otázka: { id, polozka, druh, typ: 'volba' | 'model' | 'pary', otazka, moznosti: [správná, …], spatne: [id položek], vysvetleni }
 
-/** Náhodná čísla 0 až 1 ze semínka, aby měli v soutěži všichni stejné otázky (mulberry32). */
+/** Náhodná čísla 0 až 1 ze semínka, aby šly otázky při zkoušení zopakovat (mulberry32). */
 export function nahoda(seminko) {
   let h = 2166136261;
   for (const z of String(seminko)) h = Math.imul(h ^ z.codePointAt(0), 16777619);
@@ -217,23 +217,39 @@ function seradit(otazky, r) {
   return rada;
 }
 
-/** Soutěžní test: t.zeZkousky otázek ze zkouškového testu podle témat, zbytek z databáze. Každá je o jiné položce,
-    bez 3D, aby pomalejší telefon nebyl v nevýhodě, a vždy se čtyřmi možnostmi, aby hádání mělo stejnou šanci. */
-export function otazkyTestu(t, { banka: b, zkouska = [], r }) {
-  const vybrane = zamichej(zkouska.filter(o => o.typ === 'volba' && t.temata?.includes(o.tema)), r).slice(0, t.zeZkousky ?? 0);
-  if (vybrane.length >= t.otazek) return vybrane;
-  const ids = zamichej(Object.values(b.podleId).filter(p => p.quiz && (!t.typ || p.type === t.typ) && t.oblasti.includes(p.region) && p.difficulty <= t.obtiznost).map(p => p.id), r);
-  const pouzito = Object.fromEntries(t.druhy.map(d => [d, 0]));
-  for (const id of ids) {
-    if (vybrane.length === t.otazek) break;
-    if (vybrane.some(o => o.polozka === id)) continue;
-    for (const d of zamichej(t.druhy, r).sort((x, y) => pouzito[x] - pouzito[y])) {
-      const o = b.otazka(id, d, r);
-      if (o) { vybrane.push(o); pouzito[d]++; break; }
+const TRI_D = ['poznej', 'najdi'], NAZEV = ['latinsky', 'cesky'];
+/** Dvě otázky, které by si v jednom testu napovídaly: stejné znění, stejný údaj, název tam a zpátky, dvakrát tatáž část na modelu. */
+const napovida = (a, b) => a.otazka === b.otazka && a.typ !== 'model' || !!a.polozka && a.polozka === b.polozka &&
+  ([NAZEV, TRI_D].some(d => d.includes(a.druh) && d.includes(b.druh)) || a.druh === b.druh && (a.druh !== 'utvar' || a.id.startsWith('zk_') || b.id.startsWith('zk_')));
+
+/** Test: daný počet otázek z učiva daných levelů, vždy se čtyřmi možnostmi nebo na 3D modelu, aby hádání nestačilo.
+    videne = kolikrát už otázka v testech byla; přednost mají ty nové, takže se testy ani opakované pokusy neopakují, dokud je z čeho brát. */
+export function otazkyTestu(levely, pocet, { osnova, nastaveni, banka: b, vlastni, r, videne = {}, bez3D = false }) {
+  const kandidati = new Map();
+  const pridej = (o, druh) => { if (o && !kandidati.has(o.id)) kandidati.set(o.id, { o, druh, los: r() }); };
+  for (const o of vlastni) if (o.typ === 'volba' && o.levely?.some(l => levely.includes(l))) pridej(o, 'rucni');
+  for (const l of osnova.levely.filter(x => levely.includes(x.level))) {
+    const druhy = (l.druhy ?? nastaveni.faze.find(f => f.id === l.faze).druhy).filter(d => !bez3D || !TRI_D.includes(d));
+    for (const id of polozkyLevelu(l, osnova, b)) for (const d of druhy) {
+      if (kandidati.has(`${id}.${d}`)) continue;
+      for (let i = 0; i < (d === 'utvar' ? 3 : 1); i++) pridej(b.otazka(id, d, r, { nejmensiPlocha: nastaveni.nejmensiPlocha3D }), d); // útvarů má kost víc
     }
   }
-  return t.zeZkousky ? zamichej(vybrane, r) : vybrane;
+  const zbyva = [...kandidati.values()], vybrane = [], polozek = {}, druhu = {};
+  while (vybrane.length < pocet) {
+    const model = vybrane.filter(o => o.typ === 'model').length < Math.floor(pocet / 3); // nejvýš třetina na modelu, ať test nestojí na rychlosti telefonu
+    let nej = null, skore;
+    for (const k of zbyva) {
+      if (k.o.typ === 'model' && !model) continue;
+      const s = [vybrane.some(o => napovida(o, k.o)) ? 1 : 0, videne[k.o.id] ?? 0, polozek[k.o.polozka] ?? 0, druhu[k.druh] ?? 0, k.los];
+      const i = nej ? s.findIndex((x, n) => x !== skore[n]) : 0;
+      if (!nej || s[i] < skore[i]) { nej = k; skore = s; }
+    }
+    if (!nej) break;
+    zbyva.splice(zbyva.indexOf(nej), 1);
+    vybrane.push(nej.o);
+    if (nej.o.polozka) polozek[nej.o.polozka] = (polozek[nej.o.polozka] ?? 0) + 1;
+    druhu[nej.druh] = (druhu[nej.druh] ?? 0) + 1;
+  }
+  return seradit(vybrane, r);
 }
-
-/** Nastavení soutěže pro dané kolo. Kola se střídají dokola, takže každé má jiná témata. */
-export const soutezKola = (soutez, kolo) => ({ ...soutez, ...soutez.kola[(kolo - 1) % soutez.kola.length] });

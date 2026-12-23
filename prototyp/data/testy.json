@@ -1,0 +1,55 @@
+{
+  "popis": "Testy ke kapitolám. Kapitola se odemkne, když jsou hotové všechny levely její fáze (faze podle nastaveni.json). Každá záložka má dohromady 100 bodů, buď v jednom testu, nebo rozdělených do několika kratších (casti). hranice = kolik bodů stačí na projití záložky; bodyZaOtazku určuje i počet otázek, test za 30 bodů jich má 6; sekundNaOtazku = z čeho se počítá časový limit celého testu, zaokrouhlený na celé minuty nahoru. levely = z jakého učiva se test skládá, může být u části i u celé záložky, bez něj platí celá kapitola. Podle id se ukládají výsledky, proto je neměň.",
+  "hranice": 51,
+  "bodyZaOtazku": 5,
+  "kapitoly": [
+    {"faze": 1, "sekundNaOtazku": 30, "zalozky": [
+      {"id": "z1_smery", "nazev": "Tělo, roviny a směry", "casti": [{"nazev": "Části těla a roviny", "bodu": 50, "levely": [1]}, {"nazev": "Směry na těle", "bodu": 50, "levely": [2]}]},
+      {"id": "z1_pohyby", "nazev": "Pohyby v kloubech", "levely": [3], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z1_kost", "nazev": "Stavba kosti a kostra", "levely": [4], "casti": [{"bodu": 100}]},
+      {"id": "z1_lebka", "nazev": "Kosti lebky", "levely": [5], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z1_pater", "nazev": "Páteř a hrudník", "casti": [{"nazev": "Páteř", "bodu": 50, "levely": [6]}, {"nazev": "Kostra hrudníku", "bodu": 50, "levely": [7]}]},
+      {"id": "z1_horni", "nazev": "Kosti horní končetiny", "levely": [8], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z1_dolni", "nazev": "Pánev a kosti dolní končetiny", "levely": [9], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z1_nazvy", "nazev": "Názvy a práce svalů", "levely": [10], "casti": [{"bodu": 100}]},
+      {"id": "z1_svaly", "nazev": "Hlavní svaly těla", "casti": [{"nazev": "Hlava a krk", "bodu": 30, "levely": [11]}, {"nazev": "Trup", "bodu": 30, "levely": [12]}, {"nazev": "Končetiny", "bodu": 40, "levely": [13]}]},
+      {"id": "z1_zaver", "nazev": "Závěrečný test základů", "casti": [{"bodu": 100}]}
+    ]},
+    {"faze": 2, "sekundNaOtazku": 45, "zalozky": [
+      {"id": "z2_lebka", "nazev": "Lebka podrobně", "casti": [{"nazev": "Mozková část", "bodu": 30, "levely": [15]}, {"nazev": "Obličejová část", "bodu": 30, "levely": [16]}, {"nazev": "Báze a otvory", "bodu": 40, "levely": [17]}]},
+      {"id": "z2_hlava", "nazev": "Svaly hlavy", "casti": [{"nazev": "Mimické svaly", "bodu": 60, "levely": [18]}, {"nazev": "Žvýkací svaly a čelistní kloub", "bodu": 40, "levely": [19]}]},
+      {"id": "z2_krk", "nazev": "Svaly krku", "levely": [20], "casti": [{"bodu": 100}]},
+      {"id": "z2_pater", "nazev": "Obratle a spojení páteře", "casti": [{"nazev": "Obratle", "bodu": 50, "levely": [21]}, {"nazev": "Spojení páteře a hrudníku", "bodu": 50, "levely": [22]}]},
+      {"id": "z2_trup", "nazev": "Svaly hrudníku a břicha", "casti": [{"nazev": "Hrudník a bránice", "bodu": 50, "levely": [23]}, {"nazev": "Břicho", "bodu": 50, "levely": [24]}]},
+      {"id": "z2_zada", "nazev": "Zádové svaly", "casti": [{"nazev": "Povrchové", "bodu": 50, "levely": [25]}, {"nazev": "Hluboké", "bodu": 50, "levely": [26]}]},
+      {"id": "z2_kosti_hk", "nazev": "Kosti horní končetiny podrobně", "casti": [{"nazev": "Lopatka, klíční kost a kost pažní", "bodu": 40, "levely": [27]}, {"nazev": "Předloktí a ruka", "bodu": 60, "levely": [28]}]},
+      {"id": "z2_svaly_hk", "nazev": "Svaly horní končetiny", "casti": [{"nazev": "Rameno a paže", "bodu": 40, "levely": [29]}, {"nazev": "Předloktí a ruka", "bodu": 60, "levely": [30]}]},
+      {"id": "z2_dolni", "nazev": "Pánev a dolní končetina", "casti": [{"nazev": "Kosti", "bodu": 30, "levely": [31, 32]}, {"nazev": "Svaly kyčle a stehna", "bodu": 40, "levely": [33]}, {"nazev": "Svaly bérce a nohy", "bodu": 30, "levely": [34]}]},
+      {"id": "z2_zaver", "nazev": "Závěrečný test podrobné stavby", "casti": [{"bodu": 100}]}
+    ]},
+    {"faze": 3, "sekundNaOtazku": 45, "zalozky": [
+      {"id": "z3_drzeni", "nazev": "Páteř a držení těla", "levely": [35], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z3_dech", "nazev": "Dýchání a břišní stěna", "levely": [36], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z3_lopatka", "nazev": "Lopatka v pohybu", "levely": [37], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z3_rameno", "nazev": "Rameno a loket v pohybu", "levely": [38], "casti": [{"bodu": 100}]},
+      {"id": "z3_ruka", "nazev": "Zápěstí a ruka v pohybu", "levely": [39], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z3_kycel", "nazev": "Kyčel a koleno v pohybu", "levely": [40], "casti": [{"bodu": 100}]},
+      {"id": "z3_noha", "nazev": "Hlezno a noha v pohybu", "levely": [41], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z3_nervy_nahore", "nazev": "Inervace hlavy, trupu a horní končetiny", "casti": [{"nazev": "Hlava, krk a trup", "bodu": 50, "levely": [42]}, {"nazev": "Horní končetina", "bodu": 50, "levely": [43]}]},
+      {"id": "z3_nervy_dole", "nazev": "Inervace dolní končetiny", "levely": [44], "casti": [{"bodu": 100}]},
+      {"id": "z3_zaver", "nazev": "Závěrečná zkouška", "casti": [{"bodu": 100}]}
+    ]},
+    {"faze": 4, "sekundNaOtazku": 30, "zalozky": [
+      {"id": "z4_tkane", "nazev": "Chrupavka, kost, vazivo a sval", "levely": [46], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z4_dychani", "nazev": "Dýchací soustava", "levely": [47], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z4_traveni", "nazev": "Trávicí soustava", "levely": [48], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z4_srdce", "nazev": "Srdce a krevní oběh", "levely": [49], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z4_cevy", "nazev": "Tepny a žíly", "levely": [50], "casti": [{"bodu": 100}]},
+      {"id": "z4_mozek", "nazev": "Mozek", "levely": [51], "casti": [{"bodu": 50}, {"bodu": 50}]},
+      {"id": "z4_nervy", "nazev": "Mícha a nervy", "levely": [52], "casti": [{"bodu": 100}]},
+      {"id": "z4_smysly", "nazev": "Smysly a receptory", "levely": [53], "casti": [{"bodu": 30}, {"bodu": 30}, {"bodu": 40}]},
+      {"id": "z4_spolu", "nazev": "Orgány dohromady", "casti": [{"nazev": "Dýchání a trávení", "bodu": 30, "levely": [47, 48]}, {"nazev": "Srdce a cévy", "bodu": 30, "levely": [49, 50]}, {"nazev": "Nervy a smysly", "bodu": 40, "levely": [51, 52, 53]}]},
+      {"id": "z4_zaver", "nazev": "Závěrečný test orgánů a soustav", "casti": [{"bodu": 100}]}
+    ]}
+  ]
+}

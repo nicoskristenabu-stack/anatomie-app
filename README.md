@@ -1,6 +1,6 @@
 # anatomie-app
 
-Anatomie pro tělovýchovu: aplikace na učení anatomie pro vysoké školy. Má levely a streaky, soutěžní testy, které každý plní ve svém čase, a poznávačku kostí a svalů.
+Anatomie pro tělovýchovu: aplikace na učení anatomie pro vysoké školy. Má levely a streaky, testy na body, které se odemknou po každé kapitole, a poznávačku kostí a svalů.
 
 Stav k 23. 12. 2026: první verze všech částí. Obsah zatím neprošel odbornou kontrolou.
 
@@ -9,12 +9,12 @@ Stav k 23. 12. 2026: první verze všech částí. Obsah zatím neprošel odborn
 | Složka | Obsah |
 | --- | --- |
 | `index.html` | Vstup do aplikace |
-| `prototyp/` | Aplikace: vstupní test, cesta levelů, soutěž, avatar Kosťa |
+| `prototyp/` | Aplikace: vstupní test, cesta levelů, testy, avatar Kosťa |
 | `osnova/osnova.json` | Návrh 53 levelů, vstupní test a převod bodů na počáteční level |
 | `databaze/anatomie.json` | 324 kostí a svalů latinsky a česky s poznámkami |
 | `poznavacka-3d/` | 3D model a poznávačka: první klik přiblíží, druhý ukáže název a poznámky |
 
-Všechno je propojené. Aplikace si při spuštění přečte osnovu a databázi, otázky do levelů a soutěže z nich sama složí a 3D model používá v záložce Poznávačka i v otázkách.
+Všechno je propojené. Aplikace si při spuštění přečte osnovu a databázi, otázky do levelů a testů z nich sama složí a 3D model používá v záložce Poznávačka i v otázkách.
 
 ## Spuštění
 
@@ -26,9 +26,9 @@ python3 -m http.server 8000
 
 Pak otevři <http://localhost:8000>. Na Windows může být místo `python3` příkaz `py`. Samotná poznávačka je na <http://localhost:8000/poznavacka-3d/web/>, přehled databáze na <http://localhost:8000/databaze/prehled/>.
 
-Testy tvorby otázek spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
+Kontrolu tvorby otázek a pravidel testů spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
 
-Postup se ukládá jen v prohlížeči. Soupeři v soutěži jsou smyšlení, skuteční budou potřebovat účty a server.
+Postup i výsledky testů se ukládají jen v prohlížeči.
 
 ## Velikosti obrazovky
 
@@ -47,16 +47,25 @@ Rozměry v `prototyp/css/app.css` a `poznavacka-3d/web/poznavacka.css` jsou v `r
 
 - **Levely** se upravují v `osnova/osnova.json`. Seznam `polozky` určuje, z čeho se level zkouší.
 - **Otázky z databáze** tvoří `prototyp/js/otazky.js`. Umí deset druhů: latinský a český název, poznání a hledání na 3D modelu, útvary na kosti, začátek, úpon, funkci a inervaci svalu a spojování dvojic. Které druhy se v které fázi objeví, je v `prototyp/data/nastaveni.json`. Provázky u spojování dvojic kreslí `prototyp/js/provazky.js`.
-- **Ručně psané otázky** jsou v `prototyp/data/otazky.json`: vstupní test a to, co z databáze vytvořit nejde. První možnost je vždy ta správná, aplikace je při zobrazení zamíchá. Pole `levely` říká, kam otázka patří.
-- **Otázky ze zkouškového testu** jsou v `prototyp/data/otazky-zkouska.json`, mají stejný tvar a navíc číslo otázky v původním testu (`cislo`) a téma (`tema`). Jsou v levelech 1 až 45 podle učiva, levely 46 až 53 (orgány a soustavy) stojí jen na nich a jsou otevřené od začátku.
-- **Soutěž** je v `prototyp/data/soutez.json`. Střídají se v ní tři kola, každé má jiná témata. U testu je počet otázek ze zkouškového testu a jejich témata, zbytek se bere z databáze podle oblasti těla, obtížnosti a druhu. V jednom kole mají všichni stejné otázky.
+- **Ručně psané otázky** jsou v `prototyp/data/otazky.json`: vstupní test a to, co z databáze vytvořit nejde. Berou je levely i testy. První možnost je vždy ta správná, aplikace je při zobrazení zamíchá. Pole `levely` říká, kam otázka patří.
+- **Otázky ze zkouškového testu** jsou v `prototyp/data/otazky-zkouska.json`, mají stejný tvar a navíc číslo otázky v původním testu (`cislo`) a téma (`tema`). Jsou v levelech 1 až 45 podle učiva, levely 46 až 53 (orgány a soustavy) stojí na nich a na ručně psaných a jsou otevřené od začátku.
+- **Testy** jsou v `prototyp/data/testy.json`: čtyři kapitoly po deseti záložkách. Pravidla jsou níž.
 - **Databáze** se upravuje jen v `databaze/anatomie.json`. Potom ve složce `databaze` spusť `python3 kontrola.py`, zkontroluje data a znovu vytvoří `anatomie.csv` i podklady přehledu. Aplikace změnu uvidí hned, data samostatné poznávačky obnoví příkaz v `poznavacka-3d/README.md`.
 - **Identifikátory** jako `femur` nebo `m_biceps_brachii` neměň, odkazuje na ně osnova, aplikace i 3D model.
 - **Pózy avatara** kreslí `prototyp/nastroje/kresli-avatara.mjs`.
 
+## Testy ke kapitolám
+
+- Kapitola je jedna fáze levelů: 1 až 14, 15 až 34, 35 až 45 a 46 až 53. Její testy se odemknou, když jsou všechny její levely hotové. Levely přeskočené vstupním testem se počítají jako hotové.
+- Každá záložka má dohromady 100 bodů, buď v jednom testu, nebo rozdělených do dvou či tří kratších (`casti`). Na projití stačí 51 (`hranice`).
+- Otázka je za 5 bodů, test za 30 bodů jich má tedy 6. Limit platí na celý test: 30 sekund na otázku v první a čtvrté kapitole, 45 sekund ve druhé a třetí, zaokrouhleno na celé minuty nahoru.
+- Čas běží i se zavřenou stránkou. Stojí jen tehdy, když se načítá 3D model.
+- Test jde opakovat a počítá se nejlepší výsledek. Přednost mají otázky, které v testech ještě nebyly. Kdo píše testy kapitoly popořadě, nedostane napoprvé žádnou otázku dvakrát.
+- Správné odpovědi se ukážou až po odevzdání.
+
 ## Co je potřeba ověřit
 
-- Otázky a klinické poznámky má před zveřejněním projít vyučující.
+- Otázky a klinické poznámky má před zveřejněním projít vyučující. Platí to i pro 307 otázek s `id` začínajícím na `n`, které přibyly 23. 12. 2026 kvůli testům.
 - Zkouškový test měl 233 otázek, na snímcích jich 60 chybí nebo jsou useknuté (celé strany 4, 6, 10, 16, 18, 22, 24 a část 26). Chybné a sporné odpovědi z předlohy jsou v aplikaci opravené.
 - 62 českých názvů v databázi je vlastní překlad (`verification.czech_name` je `preklad`).
 - U 21 položek se zdroje liší, rozdíly jsou v `verification.differences`. Na sporný údaj se aplikace neptá, stejně jako na přeložené české názvy.
