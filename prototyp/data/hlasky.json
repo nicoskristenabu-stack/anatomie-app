@@ -27,6 +27,6 @@
   "soutez_stupne": {"poza": "radost", "text": "{misto}. místo, stojíš na stupních vítězů!"},
   "soutez_konec": {"poza": "ukazuje", "text": "{misto}. místo. Projdi si chyby a příště je dáš."},
   "soutez_bez": {"poza": "smutek", "text": "Tohle kolo ti uteklo. Příště to klapne."},
-  "poznavacka": {"poza": "ukazuje", "text": "První klepnutí kost přiblíží, druhé ti ji představí."},
+  "model_chybi": {"poza": "smutek", "text": "Zkontroluj připojení. Starší zařízení 3D bohužel neukáže vůbec, otázky ale fungují i bez něj."},
   "profil": {"poza": "mava", "text": "Tady máš všechno, co se o tobě ví."}
 }

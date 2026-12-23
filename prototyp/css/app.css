@@ -22,6 +22,7 @@ h2{font-size:23px;line-height:1.15;font-weight:800}
 h3{font-size:18px;line-height:1.2;font-weight:700}
 i[lang=la]{font-family:Literata,Georgia,serif;font-weight:500;font-style:italic}
 small{font-size:14px}
+a{color:inherit;text-underline-offset:3px}
 img{max-width:100%;height:auto;display:block}
 [hidden]{display:none!important}
 main{flex:1 0 auto;outline:0;width:100%}
@@ -152,30 +153,39 @@ body.kviz{--pole:var(--papir);--na:var(--text)}
 .moznosti .ano,.pary .ano{background:var(--ano);color:var(--ano-t);border-color:currentColor}
 .moznosti .ne,.pary .ne{background:var(--ne);color:var(--ne-t);border-color:currentColor}
 .moznosti .ano b{background:#0b7a5c}.moznosti .ne b{background:var(--cervena)}
-.pary{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.pary .vybrano{background:var(--zluta);color:var(--ink);border-color:var(--ink)}
+/* spojování provázky: karty na krajích, mezi nimi místo pro lana */
+.rada{color:var(--tlum);font-size:16px;line-height:1.35}
+.pary{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(84px,24vw,230px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pary button{position:relative;line-height:1.2;overflow-wrap:break-word;touch-action:none;cursor:grab}
+.pary button::after{content:"";position:absolute;inset:-9px -37px -9px 100%;touch-action:none} /* za háček jde taky vzít */
+.pary button[data-strana="1"]::after{inset:-9px 100% -9px -37px}
+.pary.posuvne button{touch-action:pan-y}
+.pary .vybrano,.pary .vybrano:hover:not(:disabled){background:var(--zluta);color:var(--ink);border-color:var(--ink)}
+.pary .cil{outline:4px solid var(--zluta);outline-offset:2px}
 .pary button:disabled{cursor:default}
+.lana{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.zpetna ul{margin:2px 0 6px}
 .nevim{justify-self:center}
-@media(max-width:560px){.moznosti{grid-template-columns:1fr;gap:10px}.moznosti button{min-height:58px}.pary button{padding:8px 10px;font-size:16px}.otazka{gap:18px}}
-.zpetna{padding:16px max(4vw,16px);position:sticky;bottom:0}
+@media(max-width:560px){.moznosti{grid-template-columns:1fr;gap:10px}.moznosti button{min-height:58px}.pary{row-gap:12px}.pary button{padding:7px 9px;font-size:16px;min-height:60px}.rada{min-height:2.7em}.otazka{gap:18px}}
+.zpetna{padding:16px max(4vw,16px);position:sticky;bottom:0;z-index:2}
 .zpetna>div{max-width:788px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .zpetna>div>div{flex:1 1 300px}
 .zpetna strong{font-size:22px;font-weight:800;line-height:1.2}
 .zpetna.ano{background:var(--ano);color:var(--ano-t)}
 .zpetna.ne{background:var(--ne);color:var(--ne-t)}
 
-/* lebka */
-.lebka{background:var(--teal);border-radius:24px;padding:12px}
-.lebka svg{display:block;width:100%;max-height:min(46vh,430px)}
-.lebka .kost{stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
-.lebka g[role=button]{cursor:pointer;outline:0}
-.lebka g[role=button]:hover .kost{fill:var(--zluta)}
-.lebka g:focus-visible .kost{stroke:var(--zluta);stroke-width:8}
-.lebka .zv .kost{fill:var(--zluta)}
-.lebka .ano .kost{fill:#48c79f!important}
-.lebka .ne .kost{fill:#f0695f!important}
-.lebka.velka{background:var(--teal2)}
-.lebka.velka svg{max-height:min(62vh,560px)}
+/* 3D model: barvy a písmo aplikace, v záložce přes celou plochu, v otázce v rámečku */
+.pz{color-scheme:inherit;--rouska:var(--teal);--rouska2:var(--teal2);--kost:#fff6e0;--ink:#0c2f34;--pismo:Gabarito,"Trebuchet MS",system-ui,sans-serif;--latina:Literata,Georgia,serif}
+body.poznavacka main{flex:1 1 0;min-height:420px;display:flex}
+body.poznavacka .pz{flex:1}
+body.poznavacka .sloupec{flex:1;align-content:start}
+.pz .pz-rec .pz-napoveda{position:relative;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:9px 16px;line-height:1.25}
+.pz-rec .pz-napoveda::before,.pz-rec .pz-napoveda::after{content:"";position:absolute;border:solid transparent}
+.pz-rec .pz-napoveda::before{left:-20px;top:calc(50% - 11px);border-width:8px 20px 13px 0;border-right-color:var(--ink)}
+.pz-rec .pz-napoveda::after{left:-12px;top:calc(50% - 7px);border-width:5px 14px 8px 0;border-right-color:#fff}
+.model .pz{height:clamp(260px,46vh,440px);border-radius:24px}
+.otazka>.tl{justify-self:center}
+.tl:disabled{background:var(--plocha);color:var(--tlum);border-color:var(--linka);cursor:default}
 
 /* výsledky */
 .vysledek{display:grid;gap:26px;justify-items:start}
@@ -232,9 +242,8 @@ tr.ja td{background:var(--zluta);color:var(--ink);font-weight:800}
 .demo{border:2px dashed currentColor;border-radius:16px;padding:14px 16px;display:grid;gap:10px}
 .demo p{font-size:15px;line-height:1.35}
 
-/* poznávačka, profil */
-.karta{background:var(--kost);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;display:grid;gap:6px}
-.karta h2{font-size:30px}
+/* profil */
+#autori{display:grid;gap:10px}
 .pozy{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:var(--teal);border-radius:24px;padding:16px}
 .odrazky li{padding:10px 0;border-top:2px solid var(--plocha)}
 .stitek{color:var(--tlum)}

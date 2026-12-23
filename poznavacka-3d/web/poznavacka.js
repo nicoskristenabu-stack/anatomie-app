@@ -1,10 +1,14 @@
 // 3D poznávačka kostí a svalů.
 // První klik přiblíží, druhý klik na totéž ukáže název a poznámky.
-// Data: data/dily.json (uzel modelu -> položka), data/nazvy-zaklad.json (názvy) a data/anatomie.json (výběr z databáze projektu, má přednost).
+// V otázkách aplikace: kviz({ typ: 'poznej' | 'najdi', id, pri }) a potom vyhodnot(správně, zvolené id); volne() vrátí běžné prohlížení.
+// Data: data/dily.json (uzel modelu -> položka), data/pohledy.json (odkud je položka vidět), data/nazvy-zaklad.json (názvy) a databáze projektu,
+// kterou předá aplikace volbou databaze, jinak její výběr data/anatomie.json. Databáze má přednost.
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+import { vyberPole } from './vyber.js';
+import { autoriModelu } from './licence.js';
 
 const VRSTVY = [['kosti', 'Kosti'], ['hluboke', 'Hluboké svaly'], ['povrchove', 'Povrchové svaly']];
 const TYP = { bone: 'Kost', muscle: 'Sval', cartilage: 'Chrupavka', tooth: 'Zub', connective: 'Vazivo' };
@@ -17,16 +21,18 @@ async function nactiJson(url, nutne) {
   catch (e) { if (nutne) throw e; return null; }
 }
 async function nactiModel(url, hlas) {
-  const r = await fetch(url); if (!r.ok) throw Error('model ' + r.status);
+  let r = await fetch(url).catch(() => null);
+  if ((!r?.ok || /html/.test(r.headers.get('content-type'))) && url.endsWith('.glb')) r = await fetch(url = url.replace(/\.glb$/, '.json')); // server .glb neposílá, zkusí se model zabalený v JSON
+  if (!r?.ok) throw Error('model ' + r?.status);
   if (!r.body) return r.arrayBuffer();
   const c = r.body.getReader(), kusy = []; let n = 0;
   for (;;) { const { done, value } = await c.read(); if (done) break; kusy.push(value); n += value.length; hlas(n); }
   const b = new Blob(kusy); if (!url.endsWith('.json')) return b.arrayBuffer();
-  const t = atob(JSON.parse(await b.text()).glb), o = new Uint8Array(t.length); for (let i = 0; i < o.length; i++) o[i] = t.charCodeAt(i); // model zabalený v JSON pro servery, které .glb neposílají
+  const t = atob(JSON.parse(await b.text()).glb), o = new Uint8Array(t.length); for (let i = 0; i < o.length; i++) o[i] = t.charCodeAt(i);
   return o.buffer;
 }
 
-export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb', velikostModelu = 5.25e6 } = {}) {
+export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb', velikostModelu = 5.25e6, databaze: celaDatabaze = null, mluvci = null } = {}) {
   koren.classList.add('pz');
   // ---------- rozhraní ----------
   const platno = el('canvas', { tabIndex: 0 }); platno.setAttribute('aria-label', '3D model kostry a svalů. Tažením otáčíš, klikem vybíráš.');
@@ -39,15 +45,14 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   const karta = el('section', { className: 'pz-karta', hidden: true }); karta.setAttribute('aria-live', 'polite');
   const pruh = el('progress', { max: 1, value: 0 }), stav = el('p', { textContent: 'Načítám 3D model…' }); stav.style.margin = 0;
   const nacitani = el('div', { className: 'pz-nacitani' }, stav, pruh);
-  const odkaz = (t, href) => el('a', { textContent: t, href, target: '_blank', rel: 'noopener' });
   const oModelu = el('dialog', {},
     el('h2', { textContent: 'O modelu' }),
-    el('p', {}, 'Vychází z modelu ', odkaz('Écorché', 'https://github.com/Charleeh/ecorche'), ' (CC BY-SA 4.0), který spojuje ', odkaz('BodyParts3D', 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html'), ', © The Database Center for Life Science, CC BY 4.0, a ', odkaz('Z-Anatomy', 'https://github.com/Z-Anatomy/The-blend'), ', Gauthier Kervyn, CC BY-SA 4.0.'),
-    el('p', {}, 'Úpravy: výběr částí, doplnění jazylky, bránice a dalších svalů z BodyParts3D, zjednodušení sítí a přejmenování. Upravený model je dál pod licencí ', odkaz('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.cs'), '.'),
+    ...autoriModelu(),
     el('p', { textContent: 'Model ukazuje jedno dospělé mužské tělo a slouží jen k výuce. Chybí v něm kostrč, sluchové kůstky a několik drobných svalů.' }),
     el('form', { method: 'dialog' }, el('button', { textContent: 'Zavřít' })));
   bSkryt.title = 'Skrýt vybranou část, aby bylo vidět pod ni';
-  const dole = el('div', { className: 'pz-dole' }, napoveda, el('div', { className: 'pz-rada' }, bZpet, bSkryt, bVratit, bOtocit, bModel), el('div', { className: 'pz-rada' }, ...bVrstvy));
+  const rec = el('div', { className: 'pz-rec' }, mluvci && el('img', { src: mluvci, alt: '' }), napoveda); // kdo nápovědu říká, třeba avatar aplikace
+  const dole = el('div', { className: 'pz-dole' }, rec, el('div', { className: 'pz-rada' }, bZpet, bSkryt, bVratit, bOtocit, bModel), el('div', { className: 'pz-rada' }, ...bVrstvy));
   koren.replaceChildren(platno,
     el('header', { className: 'pz-hlava' }, el('h1', { textContent: 'Kosti a svaly' }), el('div', { className: 'pz-hledat' }, pole, vysledky)),
     dole, karta, nacitani, oModelu);
@@ -56,20 +61,21 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   let kreslic;
   try { kreslic = new THREE.WebGLRenderer({ canvas: platno, antialias: true, powerPreference: 'high-performance' }); }
   catch { stav.textContent = 'Tento prohlížeč nebo zařízení neumí zobrazit 3D (WebGL). Zkus jiný prohlížeč.'; pruh.hidden = true; return null; }
-  kreslic.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); kreslic.setClearColor(0x0e4f52); kreslic.autoClear = false;
+  kreslic.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); kreslic.autoClear = false;
   const scena = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 1, .02, 20);
   const svetlo = new THREE.DirectionalLight(0xfff4e6, 3.1), protisvetlo = new THREE.DirectionalLight(0x9fe0e0, 1.1);
   svetlo.position.set(-.5, .8, 1); protisvetlo.position.set(.9, .3, -.8); kamera.add(svetlo, svetlo.target, protisvetlo, protisvetlo.target);
   svetlo.target.position.set(0, 0, -1); protisvetlo.target.position.set(0, 0, -1);
   const obloha = new THREE.HemisphereLight(0xe9f5f2, 0x3a5a58, 1.7); for (const s of [svetlo, protisvetlo, obloha]) s.layers.enableAll();
   scena.add(kamera, obloha);
-  const podstava = new THREE.Mesh(new THREE.CircleGeometry(.42, 64), new THREE.MeshBasicMaterial({ color: 0x0a3b3e })); podstava.rotation.x = -Math.PI / 2; podstava.position.y = -.004; scena.add(podstava);
+  const podstava = new THREE.Mesh(new THREE.CircleGeometry(.42, 64), new THREE.MeshBasicMaterial()); podstava.rotation.x = -Math.PI / 2; podstava.position.y = -.004; scena.add(podstava);
   const ovl = new OrbitControls(kamera, platno); Object.assign(ovl, { enableDamping: true, dampingFactor: .12, rotateSpeed: .8, minDistance: .06, maxDistance: 6, zoomToCursor: true });
 
-  const [buf, dily, zakladni, databaze] = await Promise.all([
+  const [buf, dily, pohledy, zakladni, zeSouboru] = await Promise.all([
     nactiModel(zaklad + model, n => { pruh.value = Math.min(1, n / velikostModelu); stav.textContent = `Načítám 3D model… ${(n / 1e6).toFixed(1).replace('.', ',')} MB`; }),
-    nactiJson(zaklad + 'data/dily.json', true), nactiJson(zaklad + 'data/nazvy-zaklad.json', true), nactiJson(zaklad + 'data/anatomie.json', false),
+    nactiJson(zaklad + 'data/dily.json', true), nactiJson(zaklad + 'data/pohledy.json', true), nactiJson(zaklad + 'data/nazvy-zaklad.json', true), celaDatabaze ? null : nactiJson(zaklad + 'data/anatomie.json', false),
   ]).catch(e => { stav.textContent = 'Model se nepodařilo načíst. Zkus stránku obnovit.'; pruh.hidden = true; throw e; });
+  const databaze = celaDatabaze ? { regions: celaDatabaze.regions, items: vyberPole(celaDatabaze) } : zeSouboru;
   const polozky = new Map(zakladni.items.map(i => [i.id, i]));
   for (const i of databaze?.items ?? []) polozky.set(i.id, { ...polozky.get(i.id), ...i, zDatabaze: true });
   const oblast = r => (databaze?.regions?.[r] ?? r)?.toLowerCase();
@@ -81,6 +87,7 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
     vybrana: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, emissive: 0x3a2a12, emissiveIntensity: .8 }),
     // okolí vybrané části: nejdřív jen hloubka, pak jedna průsvitná vrstva, takže se svaly přes sebe nesčítají do mlhy
     hloubka: new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+    zvolena: new THREE.MeshStandardMaterial({ color: 0xffc53d, roughness: .5, emissive: 0x4a3000 }), spravna: new THREE.MeshStandardMaterial({ color: 0x48c79f, roughness: .5, emissive: 0x0b4a36 }), spatna: new THREE.MeshStandardMaterial({ color: 0xf0695f, roughness: .5, emissive: 0x4d120d }),
     duch: new THREE.MeshStandardMaterial({ vertexColors: true, color: 0xeef6f4, roughness: 1, transparent: true, opacity: .4, depthWrite: false }),
   };
   const site = [], celky = new Map(); // klíč celku -> {klic, item, strana, site[]}
@@ -96,19 +103,36 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   // ---------- stav ----------
   const zapnuto = new Set(VRSTVY.map(v => v[0])), skryte = new Set();
   let vybrany = null, cast = null, odhaleno = false;
-  const videt = s => zapnuto.has(s.userData.layer) && !skryte.has(s.userData.klic);
+  let otazka = null; // { typ, id, cil, okoli, pri, volba, spravne, hotovo }: běží otázka z aplikace
+  const videt = s => otazka ? otazka.vrstvy.has(s.userData.layer) : zapnuto.has(s.userData.layer) && !skryte.has(s.userData.klic);
   const viditelneSite = c => c.site.filter(videt);
 
+  /** Které díly jsou zvýrazněné, jakým materiálem, a jestli je zbytek průsvitný. */
+  let pruhledne = false;
+  function zvyraznene() {
+    const m = new Map(), pridej = (c, material) => c?.site.forEach(s => m.set(s, material));
+    pruhledne = otazka ? otazka.typ === 'poznej' || otazka.hotovo : !!vybrany;
+    if (!otazka) pridej(vybrany, M.vybrana);
+    else if (otazka.hotovo) { if (otazka.volba && !otazka.spravne) pridej(dilyPolozky(otazka.volba, otazka.stranaVolby), M.spatna); pridej(otazka.cil, M.spravna); }
+    else if (otazka.typ === 'poznej') pridej(otazka.cil, M.vybrana);
+    else if (otazka.volba) pridej(dilyPolozky(otazka.volba, otazka.stranaVolby), M.zvolena);
+    return m;
+  }
+  function barvy() { // určuje je CSS, aplikace je může změnit
+    if (!koren.isConnected) return;
+    kreslic.setClearColor(new THREE.Color(getComputedStyle(koren).backgroundColor)); podstava.material.color.setStyle(getComputedStyle(bModel).backgroundColor);
+  }
   function obnov() {
+    const z = zvyraznene(); barvy();
     for (const s of site) {
-      s.visible = videt(s);
-      const v = vybrany && s.userData.klic === vybrany.klic;
-      s.material = vybrany ? (v ? M.vybrana : M.duch) : s.userData.layer === 'kosti' ? M.kost : M.sval;
-      s.layers.set(v ? 1 : 0);
+      s.visible = videt(s) || z.has(s) && !!otazka;
+      s.material = z.get(s) ?? (pruhledne ? M.duch : s.userData.layer === 'kosti' ? M.kost : M.sval);
+      s.layers.set(pruhledne && z.has(s) ? 1 : 0);
     }
+    if (otazka) { koren.dataset.stav = 'otazka'; karta.hidden = bZpet.hidden = bSkryt.hidden = bVratit.hidden = true; kresli(); return; }
     bVrstvy.forEach(b => b.setAttribute('aria-pressed', String(zapnuto.has(b.dataset.vrstva))));
     napoveda.textContent = !vybrany ? (zapnuto.size ? 'Klikni na kost nebo sval a přiblíží se.' : 'Zapni aspoň jednu vrstvu.') : 'Víš, co to je? Klikni znovu a ukáže se název.';
-    napoveda.hidden = odhaleno; bZpet.hidden = bSkryt.hidden = !vybrany;
+    rec.hidden = odhaleno; bZpet.hidden = bSkryt.hidden = !vybrany;
     bVratit.hidden = !skryte.size; bVratit.textContent = `Vrátit skryté (${skryte.size})`;
     karta.hidden = !odhaleno; koren.dataset.stav = odhaleno ? 'nazev' : vybrany ? 'priblizeno' : 'cele';
     if (odhaleno) vyplnKartu();
@@ -133,11 +157,11 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
 
   // ---------- kamera ----------
   const pomaly = matchMedia('(prefers-reduced-motion: reduce)');
-  let prelet = null, posun = [0, 0];
+  let prelet = null, posun = [0, 0], zaber = () => naTelo(); // zaber = co má být v obraze, zopakuje se po změně velikosti
   const cely = { stred: new THREE.Vector3(0, .87, 0), smer: new THREE.Vector3(0, .04, 1) };
   const uzky = () => koren.clientWidth <= 760;
   function volno() { // střed volné plochy obrazovky vůči celé, v pixelech, a její rozměr
-    const w = koren.clientWidth, h = koren.clientHeight; let l = 0, r = w, t = 64, b = h - dole.offsetHeight - 6;
+    const w = koren.clientWidth, h = koren.clientHeight; let l = 0, r = w, t = otazka ? 10 : 64, b = h - dole.offsetHeight - 6;
     if (odhaleno) { if (uzky()) b = Math.min(b, h - karta.offsetHeight - 8); else r = w - karta.offsetWidth - 20; }
     return { dx: w / 2 - (l + r) / 2, dy: h / 2 - (t + b) / 2, w: r - l, h: Math.max(120, b - t) };
   }
@@ -154,11 +178,16 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
     kresli();
   }
   const smerTed = () => kamera.position.clone().sub(ovl.target).normalize();
+  const maMisto = () => koren.clientWidth > 0 && koren.clientHeight > 0; // model se může načítat i mimo obrazovku
   function naCelek(c, smer = smerTed()) {
+    zaber = () => naCelek(c); if (!maMisto()) { zaber = () => naCelek(c, smer); return; }
     const k = new THREE.Box3(); for (const s of viditelneSite(c)) k.expandByObject(s); if (k.isEmpty()) return;
-    const r = k.getSize(new THREE.Vector3()); preletNa(k.getCenter(new THREE.Vector3()), smer, Math.max(.2, vzdalenost(r, smer) * 1.25));
+    const r = k.getSize(new THREE.Vector3()); preletNa(k.getCenter(new THREE.Vector3()), smer, Math.max(.2, vzdalenost(r, smer) * (c.okraj ?? 1.25)));
   }
-  function naTelo(smer = new THREE.Vector3(smerTed().x, .04, smerTed().z)) { preletNa(cely.stred, smer, vzdalenost(new THREE.Vector3(.72, 1.76, .3), smer) * 1.04); }
+  function naTelo(smer = new THREE.Vector3(smerTed().x, .04, smerTed().z)) {
+    zaber = maMisto() ? () => naTelo() : () => naTelo(smer); if (!maMisto()) return;
+    preletNa(cely.stred, smer, vzdalenost(new THREE.Vector3(.72, 1.76, .3), smer) * 1.04);
+  }
 
   let bezi = false;
   function kresli() { if (!bezi) { bezi = true; requestAnimationFrame(snimek); } }
@@ -173,20 +202,20 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
     } else dal = ovl.update();
     const w = koren.clientWidth, h = koren.clientHeight; kamera.setViewOffset(w, h, posun[0], posun[1], w, h);
     kreslic.clear(); kamera.layers.set(0);
-    if (vybrany) { scena.overrideMaterial = M.hloubka; kreslic.render(scena, kamera); scena.overrideMaterial = null; }
+    if (pruhledne) { scena.overrideMaterial = M.hloubka; kreslic.render(scena, kamera); scena.overrideMaterial = null; }
     kreslic.render(scena, kamera);
-    if (vybrany) { kreslic.clearDepth(); kamera.layers.set(1); kreslic.render(scena, kamera); }
+    if (pruhledne) { kreslic.clearDepth(); kamera.layers.set(1); kreslic.render(scena, kamera); }
     if (dal) kresli();
   }
   ovl.addEventListener('change', kresli); ovl.addEventListener('start', () => { prelet = null; kresli(); });
-  function velikost() { const w = koren.clientWidth, h = koren.clientHeight; if (!w || !h) return; kreslic.setSize(w, h, false); kamera.aspect = w / h; kamera.updateProjectionMatrix(); if (vybrany) naCelek(vybrany); else naTelo(); }
+  function velikost() { const w = koren.clientWidth, h = koren.clientHeight; if (!w || !h) return; barvy(); kreslic.setSize(w, h, false); kamera.aspect = w / h; kamera.updateProjectionMatrix(); zaber(); }
   const hlidac = new ResizeObserver(velikost);
 
   // ---------- výběr ----------
   const paprsek = new THREE.Raycaster(); paprsek.layers.enableAll(); const bod = new THREE.Vector2();
   function zasah(x, y) {
     const r = platno.getBoundingClientRect(); bod.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1); paprsek.setFromCamera(bod, kamera);
-    const z = paprsek.intersectObjects(site.filter(s => s.visible), false); if (!z.length) return null;
+    const z = paprsek.intersectObjects(site.filter(s => s.visible && (!otazka || polozky.get(s.userData.item)?.zDatabaze)), false); if (!z.length) return null; // v otázce chrupavky, zuby a vazivo nepřekážejí
     return (vybrany && z.find(q => q.object.userData.klic === vybrany.klic) || z[0]).object; // vybraná část je vidět skrz ostatní, proto má přednost
   }
   function zasahPrstem(x, y, dotyk) { // malé kosti: když prst mine, zkus okolí
@@ -199,7 +228,9 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   function zpet() { if (odhaleno) { odhaleno = false; obnov(); naCelek(vybrany); } else if (vybrany) celeTelo(); }
   function celeTelo() { vybrany = cast = null; odhaleno = false; obnov(); naTelo(); }
   let posledni = { t: -1e9, x: 0, y: 0 };
-  function klik(x, y, dotyk, ted) { // ted = čas doteku z události, ne čas zpracování: na pomalém telefonu se liší
+  function klik(x, y, dotyk, ted) {
+    if (otazka) { const s = otazka.typ === 'najdi' && !otazka.hotovo && zasahPrstem(x, y, dotyk); if (s) { otazka.volba = s.userData.item; otazka.stranaVolby = s.userData.side; obnov(); otazka.pri(otazka.volba); } return; }
+    // ted = čas doteku z události, ne čas zpracování: na pomalém telefonu se liší
     const dvojklik = vybrany && !odhaleno && ted - posledni.t < 500 && Math.hypot(x - posledni.x, y - posledni.y) < 24;
     posledni = { t: ted, x, y };
     if (dvojklik) return odhal(); // rychlý druhý klik během přibližování platí pro stejnou část
@@ -212,14 +243,14 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   addEventListener('pointercancel', e => prsty.delete(e.pointerId));
   let cekaPohyb = null;
   platno.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; if (!cekaPohyb) requestAnimationFrame(() => { platno.classList.toggle('nad', !!zasah(cekaPohyb.clientX, cekaPohyb.clientY)); cekaPohyb = null; }); cekaPohyb = e; });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !oModelu.open) { if (!vysledky.hidden) { vysledky.hidden = true; pole.value = ''; } else zpet(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !oModelu.open && !otazka && maMisto()) { if (!vysledky.hidden) { vysledky.hidden = true; pole.value = ''; } else zpet(); } });
 
   // ---------- ovládání ----------
   bZpet.onclick = celeTelo;
   bSkryt.onclick = () => { skryte.add(vybrany.klic); celeTelo(); };
   bVratit.onclick = () => { skryte.clear(); obnov(); if (!vybrany) naTelo(); };
   bVrstvy.forEach(b => b.onclick = () => { const v = b.dataset.vrstva; zapnuto.has(v) ? zapnuto.delete(v) : zapnuto.add(v); if (vybrany && !viditelneSite(vybrany).length) celeTelo(); else obnov(); });
-  bOtocit.onclick = () => { const d = smerTed(); d.x *= -1; d.z *= -1; vybrany ? naCelek(vybrany, d) : naTelo(new THREE.Vector3(0, .04, zepredu() ? -1 : 1)); };
+  bOtocit.onclick = () => { const d = smerTed(); d.x *= -1; d.z *= -1; otazka ? naCelek(otazka.okoli, d) : vybrany ? naCelek(vybrany, d) : naTelo(new THREE.Vector3(0, .04, zepredu() ? -1 : 1)); };
   const zepredu = () => smerTed().z >= 0; ovl.addEventListener('change', () => { bOtocit.textContent = zepredu() ? 'Zezadu' : 'Zepředu'; });
   bModel.onclick = () => oModelu.showModal();
   const rejstrik = [...polozky.values()].filter(p => [...celky.values()].some(c => c.item === p.id)).map(p => ({ p, h: bez([p, polozky.get(p.parent)].filter(Boolean).flatMap(q => [q.latin, q.czech, ...(q.synonyms ?? [])]).join(' ')) }));
@@ -237,8 +268,22 @@ export async function spustPoznavacku(koren, { zaklad = './', model = 'model.glb
   pole.addEventListener('input', hledej); pole.addEventListener('keydown', e => { if (e.key === 'Enter') vysledky.querySelector('button')?.click(); });
   platno.addEventListener('pointerdown', () => { vysledky.hidden = true; });
 
+  // ---------- otázky z aplikace ----------
+  const predci = id => { const v = []; for (let p = polozky.get(id); p; p = polozky.get(p.parent)) v.push(p.id); return v; };
+  /** Díly položky i jejích částí, u párových jen na jedné straně. Bez strany bere levou. */
+  const dilyPolozky = (id, strana) => ({ site: site.filter(s => (!s.userData.side || s.userData.side === (strana || 'l')) && predci(s.userData.item).includes(id)) });
+  function kviz({ typ, id, okoli = [id], pri = () => {} }) {
+    vybrany = cast = null; odhaleno = false;
+    const cil = dilyPolozky(id), poradi = VRSTVY.map(v => v[0]), nejvys = Math.max(...cil.site.map(s => poradi.indexOf(s.userData.layer)));
+    otazka = { typ, id, cil, pri, volba: null, hotovo: false, vrstvy: new Set(poradi.slice(0, nejvys + 1)) }; // svaly nad hledaným se schovají
+    otazka.okoli = typ === 'najdi' ? { site: okoli.flatMap(x => dilyPolozky(x).site), okraj: 1.06 } : cil;
+    koren.dataset.rezim = 'otazka'; obnov(); naCelek(otazka.okoli, new THREE.Vector3(...(pohledy[id]?.smer ?? [0, .12, 1])));
+  }
+  function vyhodnot(spravne, volba = null) { if (!otazka) return; Object.assign(otazka, { hotovo: true, spravne, volba }); obnov(); }
+  function volne() { if (!otazka) return; otazka = null; delete koren.dataset.rezim; celeTelo(); }
+
   // ---------- start ----------
   kamera.position.set(-1.6, 1.1, 4); ovl.target.copy(cely.stred); obnov(); velikost(); if (prelet) { prelet.od -= 1e4; }
   naTelo(new THREE.Vector3(-.35, .05, 1)); hlidac.observe(koren); nacitani.remove();
-  return { celky, polozky, vyber: id => najdi(id), celeTelo, kamera, get stav() { return koren.dataset.stav; }, get vybrany() { return vybrany?.klic ?? null; }, zasah };
+  return { celky, polozky, vyber: id => najdi(id), celeTelo, kviz, vyhodnot, volne, kamera, get stav() { return koren.dataset.stav; }, get vybrany() { return vybrany?.klic ?? null; }, zasah };
 }

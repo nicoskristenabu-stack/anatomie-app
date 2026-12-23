@@ -1,0 +1,13 @@
+{
+  "popis": "Pravidla levelů. Levely, body vstupního testu a pásma jsou v /osnova/osnova.json. druhy = na co se fáze ptá z databáze; nejvicNaPolozku = kolik otázek smí být v levelu o jedné kosti nebo svalu; podilVlastnich = největší podíl ručně psaných otázek, když databáze stačí; nejmensiPlocha3D = kolik cm² musí být na modelu vidět, aby se část dala hledat; volne = levely fáze jsou otevřené od začátku, nečekají na předchozí.",
+  "xpZaOtazku": 10,
+  "nejvicNaPolozku": 4,
+  "podilVlastnich": 0.35,
+  "nejmensiPlocha3D": 1.5,
+  "faze": [
+    {"id": 1, "nazev": "Základy", "druhy": ["latinsky", "cesky", "poznej", "najdi"], "pary": "cesky"},
+    {"id": 2, "nazev": "Podrobná stavba", "druhy": ["latinsky", "cesky", "poznej", "najdi", "utvar", "zacatek", "upon", "funkce"], "pary": "cesky"},
+    {"id": 3, "nazev": "Souvislosti", "druhy": ["funkce", "zacatek", "upon", "inervace", "utvar", "poznej", "najdi"], "pary": "inervace"},
+    {"id": 4, "nazev": "Orgány a soustavy", "volne": true, "druhy": []}
+  ]
+}
