@@ -33,7 +33,7 @@ Postup se ukládá jen v prohlížeči. Soupeři v soutěži jsou smyšlení, sk
 ## Úpravy obsahu
 
 - **Levely** se upravují v `osnova/osnova.json`. Seznam `polozky` určuje, z čeho se level zkouší.
-- **Otázky z databáze** tvoří `prototyp/js/otazky.js`. Umí deset druhů: latinský a český název, poznání a hledání na 3D modelu, útvary na kosti, začátek, úpon, funkci a inervaci svalu a spojování dvojic. Které druhy se v které fázi objeví, je v `prototyp/data/nastaveni.json`.
+- **Otázky z databáze** tvoří `prototyp/js/otazky.js`. Umí deset druhů: latinský a český název, poznání a hledání na 3D modelu, útvary na kosti, začátek, úpon, funkci a inervaci svalu a spojování dvojic. Které druhy se v které fázi objeví, je v `prototyp/data/nastaveni.json`. Provázky u spojování dvojic kreslí `prototyp/js/provazky.js`.
 - **Ručně psané otázky** jsou v `prototyp/data/otazky.json`: vstupní test a to, co z databáze vytvořit nejde. První možnost je vždy ta správná, aplikace je při zobrazení zamíchá. Pole `levely` říká, kam otázka patří.
 - **Soutěž** je v `prototyp/data/soutez.json`. U každého testu je oblast těla, obtížnost a druhy otázek. V jednom kole mají všichni stejné otázky.
 - **Databáze** se upravuje jen v `databaze/anatomie.json`. Potom ve složce `databaze` spusť `python3 kontrola.py`, zkontroluje data a znovu vytvoří `anatomie.csv` i podklady přehledu. Aplikace změnu uvidí hned, data samostatné poznávačky obnoví příkaz v `poznavacka-3d/README.md`.

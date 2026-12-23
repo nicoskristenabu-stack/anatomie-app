@@ -1,5 +1,6 @@
 import * as v from './vypocty.js';
 import { nahoda, banka, otazkyLevelu, otazkyTestu } from './otazky.js';
+import { PRAZDNE, dobre, delitelne, provazky } from './provazky.js';
 import { nacti3D, umisti3D, autoriModelu } from './model3d.js';
 
 const $ = (s, k = document) => k.querySelector(s);
@@ -20,6 +21,8 @@ const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } c
 function nacti() {
   let u; try { u = JSON.parse(localStorage.getItem(KLIC)); } catch { /* nic uloženého */ }
   if (u && u.verze !== VERZE) Object.assign(u, { verze: VERZE, kviz: null, soutez: null }); // první verze ukládala jen čísla otázek, které už neexistují; postup zůstává
+  const k = u?.kviz;
+  if (k?.pary) { k.spoje = k.faze === 'zpetna' ? [0, 1, 2, 3] : PRAZDNE(); delete k.pary; } // rozdělané přiřazování ze starší verze
   return { ...NOVY(), ...u };
 }
 const aktivniDen = () => { if (!stav.dny.includes(dnes())) stav.dny.push(dnes()); };
@@ -111,7 +114,7 @@ function pripravOtazku() {
   const k = stav.kviz, o = otazkaTed();
   k.faze = 'otazka'; k.zacatek = Date.now(); k.volba = null;
   k.michani = o.moznosti ? v.zamichej([0, 1, 2, 3]) : o.typ === 'pary' ? [v.zamichej([0, 1, 2, 3]), v.zamichej([0, 1, 2, 3])] : null;
-  k.pary = o.typ === 'pary' ? { hotove: [], chyby: 0, vybrano: null, spatne: null } : null;
+  k.spoje = o.typ === 'pary' ? PRAZDNE() : null;
 }
 const spustLevel = l => spustKviz('level', l, otazkyLevelu(l, { osnova: L.osnova, nastaveni: L, banka: B, vlastni: O, r: Math.random, bez3D }));
 const spustVstupni = () => spustKviz('vstupni', null, O.filter(o => o.tema === 'vstupni'));
@@ -127,8 +130,9 @@ function kresliKviz() {
     const vol = o.typ === 'anone' ? [['Pravda', o.pravda], ['Nepravda', !o.pravda]].map(([t, ok], i) => ({ t, ok, i })) : k.michani.map(i => ({ t: o.moznosti[i], ok: i === 0, i }));
     telo += `<div class="moznosti">${vol.map((m, n) => `<button data-volba="${m.i}" ${zpetna || o.typ === 'model' ? 'disabled' : ''} class="${!zpetna ? '' : m.ok ? 'ano' : k.volba === m.i ? 'ne' : 'mimo'}"><b aria-hidden="true">${'ABCD'[n]}</b><span>${text(m.t)}</span></button>`).join('')}</div>`;
   } else {
-    const p = k.pary, tl = (sl, i) => `<button data-par="${sl}${i}" ${p.hotove.includes(i) ? 'disabled' : ''} class="${p.hotove.includes(i) ? 'ano' : p.vybrano === sl + i ? 'vybrano' : p.spatne?.includes(sl + i) ? 'ne' : ''}"><span>${text(o.pary[i][sl])}</span></button>`;
-    telo += `<div class="pary">${k.michani[0].map((i, n) => tl(0, i) + tl(1, k.michani[1][n])).join('')}</div>`;
+    const karta = (strana, i) => `<button data-strana="${strana}" data-i="${i}"><span>${text(delitelne(o.pary[i][strana]))}</span></button>`;
+    telo += `<p class="rada">${!zpetna ? 'Klepni na pojem a pak na ten, ke kterému patří. Provázek můžeš i natáhnout.' : posl.ok ? 'Všechny provázky drží.' : 'Zelené provázky sedí, červené ne.'}</p>
+<div class="pary"><svg class="lana" aria-hidden="true"></svg>${k.michani[0].map((i, n) => karta(0, i) + karta(1, k.michani[1][n])).join('')}</div>${zpetna ? '' : '<button class="tl" data-akce="vyhodnotit">Vyhodnotit</button>'}`;
   }
   const poza = zpetna ? k.hlaska.poza : o.typ === 'model' ? 'ukazuje' : k.i % 2 ? 'premysli' : 'uci';
   const limit = S.sekundNaOtazku * 1000;
@@ -137,9 +141,14 @@ function kresliKviz() {
     : `<div class="kviz-hlava"><button data-akce="zavrit" aria-label="Ukončit">×</button><div class="prubeh" role="progressbar" aria-valuenow="${splneno}" aria-valuemax="${k.celkem}"><i style="width:${splneno / k.celkem * 100}%"></i></div><span>${k.druh === 'level' ? 'Level ' + k.klic : `${k.i + 1} z ${k.celkem}`}</span></div>`;
   main.innerHTML = `<div class="kviz-obal">${hlava}<section class="otazka"><div class="mluvi">${avatar(poza)}<div class="bublina"><h1>${text(o.otazka)}</h1></div></div>${telo}
 ${k.druh === 'vstupni' ? '<button class="odkaz nevim" data-akce="nevim">Nevím</button>' : ''}</section>
-${zpetna ? `<div class="zpetna ${posl.ok ? 'ano' : 'ne'}" role="status"><div><div><strong>${text(k.hlaska.text)}</strong><p>${omyl(o, posl)}${text(o.vysvetleni || '')}</p></div><button class="tl" data-akce="dal">Pokračovat</button></div></div>` : '<div></div>'}</div>`;
+${zpetna ? `<div class="zpetna ${posl.ok ? 'ano' : 'ne'}" role="status"><div><div><strong>${text(k.hlaska.text)}</strong>${o.typ === 'pary' ? opravaPar(o, k.spoje) : ''}<p>${omyl(o, posl)}${text(o.vysvetleni || '')}</p></div><button class="tl" data-akce="dal">Pokračovat</button></div></div>` : '<div></div>'}</div>`;
   if (zpetna) $('[data-akce=dal]').focus({ preventScroll: true });
   if (o.typ === 'model') ukazModel(o, k, zpetna);
+  if (o.typ === 'pary') {
+    const hotovo = spoje => { const b = $('[data-akce=vyhodnotit]'); if (b) b.disabled = spoje.includes(null); };
+    provazky($('.pary'), { spoje: k.spoje, hotovo: zpetna, zmena(spoje) { k.spoje = spoje; hotovo(spoje); uloz(); } });
+    hotovo(k.spoje);
+  }
   if (k.druh === 'soutez') {
     const tik = () => {
       const zb = Math.max(0, limit - (Date.now() - k.zacatek));
@@ -151,6 +160,11 @@ ${zpetna ? `<div class="zpetna ${posl.ok ? 'ano' : 'ne'}" role="status"><div><di
   }
 }
 
+/** Po vyhodnocení provázků řekne, kolik jich sedělo a kam patřily ty špatné. */
+function opravaPar(o, spoje) {
+  const ok = dobre(spoje), spatne = o.pary.filter((_, i) => !ok[i]);
+  return spatne.length ? `<p>Správně ${ok.length - spatne.length} ze ${ok.length}. Patří k sobě:</p><ul>${spatne.map(([a, b]) => `<li>${text(a)}: ${text(b)}</li>`).join('')}</ul>` : '';
+}
 /** Po špatném klepnutí na model řekne, co to bylo. */
 function omyl(o, odpoved) {
   const p = o.druh === 'najdi' && !odpoved.ok && B.podleId[odpoved.volba];
@@ -183,11 +197,10 @@ function odpovez(ok, volba) {
   k.volba = volba;
   k.odpovedi.push({ id: o.id, ok, volba, ...(k.druh === 'soutez' ? { body: v.bodyZaOdpoved(S, ok, ms) } : {}) });
   if (k.druh === 'level') {
-    if (!ok && o.typ !== 'pary') k.fronta.push(o.id); // chyba se vrátí na konci levelu
+    if (!ok) k.fronta.push(o.id); // chyba se vrátí na konci levelu
     k.faze = 'zpetna';
     const h = ok ? H.spravne : H.spatne;
     k.hlaska = h[k.i % h.length];
-    if (o.typ === 'pary') k.odpovedi.at(-1).ok = true, k.odpovedi.at(-1).chyba = !ok, k.hlaska = ok ? h[k.i % h.length] : { poza: 'premysli', text: 'Spojeno, ale ne napoprvé.' };
     uloz(); vykresli();
   } else dalsi();
 }
@@ -204,7 +217,7 @@ function dalsi() {
     levelKonec = { druh: 'vstupni' };
   } else if (k.druh === 'level') {
     const prvni = new Map();
-    k.odpovedi.forEach(x => prvni.has(x.id) || prvni.set(x.id, x.ok && !x.chyba));
+    k.odpovedi.forEach(x => prvni.has(x.id) || prvni.set(x.id, x.ok));
     const napoprve = [...prvni.values()].filter(Boolean).length, xp = napoprve * L.xpZaOtazku;
     stav.xp += xp; stav.hotove[k.klic] = { chyby: k.celkem - napoprve };
     if (k.klic === stav.level) stav.level++;
@@ -215,19 +228,6 @@ function dalsi() {
     aktivniDen(); obrazovka = 'soutez';
   }
   uloz(); vykresli(true);
-}
-
-function klikPar(kod) {
-  const k = stav.kviz, p = k.pary, sl = kod[0], i = +kod.slice(1);
-  p.spatne = null;
-  if (!p.vybrano || p.vybrano[0] === sl) p.vybrano = p.vybrano === kod ? null : kod;
-  else {
-    if (+p.vybrano.slice(1) === i) p.hotove.push(i); else { p.chyby++; p.spatne = [p.vybrano, kod]; }
-    p.vybrano = null;
-  }
-  if (p.hotove.length === 4) return odpovez(!p.chyby, null);
-  uloz(); vykresli();
-  $(`[data-par="${kod}"]:not(:disabled)`)?.focus({ preventScroll: true });
 }
 
 /* ---------- výsledky testu a levelu ---------- */
@@ -317,6 +317,7 @@ const AKCE = {
   dal: dalsi,
   domodelu() { bez3D = false; },
   potvrdit() { const o = otazkaTed(), id = $('[data-akce=potvrdit]').dataset.zvoleno; odpovez(B.odpovida(id, o.polozka), id); },
+  vyhodnotit() { odpovez(dobre(stav.kviz.spoje).every(Boolean), null); },
   zavrit() { stav.kviz = null; },
   domu() { levelKonec = null; obrazovka = 'cesta'; },
   prihlasit() { stav.soutez = { start: dnes(), vysledky: {} }; },
@@ -325,16 +326,15 @@ const AKCE = {
   'nove-kolo'() { stav.soutez = null; stav.kolo++; },
   znovu() { stav = NOVY(); levelKonec = null; obrazovka = 'cesta'; history.replaceState(null, '', '#cesta'); }
 };
-const BEZ_PREKRESLENI = new Set(['vstupni', 'nevim', 'dal', 'potvrdit']);
+const BEZ_PREKRESLENI = new Set(['vstupni', 'nevim', 'dal', 'potvrdit', 'vyhodnotit']);
 
 main.addEventListener('click', e => {
-  const b = e.target.closest('[data-akce],[data-level],[data-volba],[data-par],[data-test]');
+  const b = e.target.closest('[data-akce],[data-level],[data-volba],[data-test]');
   if (!b || b.disabled) return;
   const d = b.dataset;
   if (d.akce) { AKCE[d.akce](); if (!BEZ_PREKRESLENI.has(d.akce)) { uloz(); vykresli(d.akce !== 'posun'); } }
   else if (d.level) spustLevel(+d.level);
   else if (d.test) spustTest(d.test);
-  else if (d.par) klikPar(d.par);
   else if (d.volba) { const o = otazkaTed(), i = +d.volba; odpovez(o.typ === 'anone' ? (i === 0) === o.pravda : i === 0, i); }
 });
 menu.addEventListener('click', e => { const k = e.target.closest('[data-jdi]')?.dataset.jdi; if (k) { if (location.hash === '#' + k) jdi(); else location.hash = k; } });
