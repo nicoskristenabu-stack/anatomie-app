@@ -12,7 +12,7 @@ const SOUBORY = [
   ...['mava', 'premysli', 'radost', 'smutek', 'spi', 'trofej', 'uci', 'ukazuje'].map(s => `prototyp/avatar/${s}.svg`),
   ...['app', 'pisma'].map(s => `prototyp/css/${s}.css`),
   ...['hlasky', 'nastaveni', 'otazky', 'otazky-zkouska', 'testy'].map(s => `prototyp/data/${s}.json`),
-  ...['app', 'instalace', 'model3d', 'otazky', 'provazky', 'vypocty'].map(s => `prototyp/js/${s}.js`),
+  ...['app', 'instalace', 'model3d', 'otazky', 'provazky', 'uloziste', 'vypocty'].map(s => `prototyp/js/${s}.js`),
   ...['gabarito-latin', 'gabarito-latin-ext', 'literata-latin', 'literata-latin-ext'].map(s => `prototyp/pisma/${s}.woff2`)
 ];
 

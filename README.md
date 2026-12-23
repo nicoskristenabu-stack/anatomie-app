@@ -27,9 +27,9 @@ python3 -m http.server 8000
 
 Pak otevři <http://localhost:8000>. Na Windows může být místo `python3` příkaz `py`. Samotná poznávačka je na <http://localhost:8000/poznavacka-3d/web/>, přehled databáze na <http://localhost:8000/databaze/prehled/>.
 
-Kontrolu tvorby otázek, pravidel testů a provozu bez internetu spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
+Kontrolu tvorby otázek, pravidel testů, ukládání postupu a provozu bez internetu spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
 
-Postup i výsledky testů se ukládají jen v prohlížeči.
+Postup i výsledky testů se ukládají jen v prohlížeči, do `localStorage`. Vydrží to jen tam, kde aplikace běží na vlastní adrese. Když je vložená v cizí stránce, jako na claude.ai, Safari a každý prohlížeč na iPhonu postup po zavření smaže a Chrome se zakázanými cookies třetích stran ho neuloží vůbec. Aplikace to pozná, upozorní na to žlutou lištou a nabídne kód postupu, kterým se dá pokračovat příště nebo jinde. Rozhoduje o tom `prototyp/js/uloziste.js`.
 
 ## Web a přidání na plochu
 

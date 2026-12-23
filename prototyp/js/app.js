@@ -3,6 +3,7 @@ import { banka, otazkyLevelu, otazkyTestu } from './otazky.js';
 import { PRAZDNE, dobre, delitelne, provazky } from './provazky.js';
 import { nacti3D, umisti3D, autoriModelu } from './model3d.js';
 import { hlidej, pridat, jdePridat, nejdrivPridat, popisStavu, jeNovaVerze } from './instalace.js';
+import { jakUklada, doKodu, zKodu } from './uloziste.js';
 
 const $ = (s, k = document) => k.querySelector(s);
 const main = $('#obsah'), lista = $('#lista'), menu = $('#menu'), staty = $('#staty');
@@ -12,6 +13,7 @@ const NOVY = () => ({ verze: VERZE, level: 0, vstupni: null, hotove: {}, xp: 0, 
 
 let L, O, Z, T, H, DB, B, stav, obrazovka = 'cesta', hodiny, levelKonec = null;
 let otevrena = null, stojiOd = null; // otevřená záložka testů; od kdy čas testu stojí, protože se načítá 3D model
+let uklada = jakUklada(); // natrvalo, dozavreni nebo vubec
 let bez3D = false, naModelu = null; // 3D nejde spustit; otázka, kterou model právě ukazuje
 
 /* ---------- drobnosti ---------- */
@@ -20,7 +22,7 @@ const text = t => esc(t).replace(/\b(mm?|n|nn)\. (?=\S)/g, '$1.\u00a0').replace(
 const cislo = n => n.toLocaleString('cs-CZ');
 const ze = n => `${/^([2-467]|1[3467]|[3467]\d|1\d\d)$/.test(n) ? 'ze' : 'z'} ${n}`; // z 8, ze 100
 const dnes = () => v.den(stav.posun);
-const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch { /* soukromé okno: jen v paměti */ } };
+const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch { uklada = 'vubec'; } }; // postup zůstane jen v paměti a aplikace na to upozorní
 function nacti() {
   let u; try { u = JSON.parse(localStorage.getItem(KLIC)); } catch { /* nic uloženého */ }
   if (u && u.verze !== VERZE) { // verze 1 měla jiné otázky, do verze 4 byla místo testů soutěž; postup zůstává
@@ -73,13 +75,50 @@ function vykresli(fokus = false) {
     staty.innerHTML = `<span title="Streak: ${v.tvar(s, 'den', 'dny', 'dní')} v řadě">${PLAMEN}${s}</span><span title="Zkušenosti">${cislo(stav.xp)} XP</span>`;
   }
   ({ kviz: kresliKviz, konec: kresliKonec, vitej: kresliVitej, cesta: kresliCestu, testy: kresliTesty, poznavacka: kresliPoznavacku, profil: kresliProfil })[faze]();
-  ukazNovouVerzi();
+  ukazListy();
   if (fokus) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
-/** Nabídne načtení nové verze. V kvízu ne, aby nikoho nevyrušila, a u 3D modelu na ni není místo. */
-function ukazNovouVerzi() {
-  if (!jeNovaVerze() || $('.nova-verze') || !['cesta', 'testy', 'profil'].includes(document.body.className)) return;
-  main.insertAdjacentHTML('afterbegin', '<p class="nova-verze" role="status"><span>Je tu nová verze aplikace.</span><button class="tl svetle mala" data-akce="nacist">Načíst</button></p>');
+/** Lišty nahoře: postup tu nevydrží, je tu nová verze. V kvízu ne, aby nikoho nevyrušily, a u 3D modelu na ně není místo. */
+function ukazListy() {
+  const kde = document.body.className, lista = (trida, co, akce, tlacitko) => main.insertAdjacentHTML('afterbegin', `<p class="oznameni ${trida}" role="status"><span>${co}</span><button class="tl svetle mala" data-akce="${akce}">${tlacitko}</button></p>`);
+  if (uklada !== 'natrvalo' && !$('.neuklada') && ['cesta', 'testy', 'profil'].includes(kde)) lista('neuklada', NEUKLADA[uklada], 'kod', 'Kód postupu');
+  if (jeNovaVerze() && !$('.nova-verze') && ['cesta', 'testy', 'profil'].includes(kde)) lista('nova-verze', 'Je tu nová verze aplikace.', 'nacist', 'Načíst');
+}
+const NEUKLADA = {
+  dozavreni: 'Tady postup zmizí, jakmile prohlížeč zavřeš. Ulož si kód postupu.',
+  vubec: 'Prohlížeč tu nedovolí ukládat, postup po zavření zmizí. Ulož si kód postupu.'
+};
+
+/* ---------- přenos postupu kódem ---------- */
+function dialog(nadpis, obsah) {
+  const okno = document.createElement('dialog');
+  okno.className = 'okno'; okno.setAttribute('aria-labelledby', 'okno-nadpis');
+  okno.innerHTML = `<h2 id="okno-nadpis">${nadpis}</h2>${obsah}`;
+  okno.addEventListener('close', () => okno.remove());
+  okno.addEventListener('click', e => { if (e.target.closest('[data-zavri]')) okno.close(); });
+  document.body.append(okno); okno.showModal();
+  return okno;
+}
+function ukazKod() {
+  const okno = dialog('Kód postupu', `<p>Zkopíruj si ho třeba do poznámek. Příště ho vlož přes „Mám kód postupu“ a budeš pokračovat odsud, i na jiném telefonu nebo počítači.</p>
+<textarea class="kod" readonly rows="4" aria-label="Kód postupu">${doKodu(stav)}</textarea><p class="hlaska" role="status"></p>
+<div class="radek"><button class="tl mala" data-kopiruj>Zkopírovat</button><button class="tl svetle mala" data-zavri>Zavřít</button></div>`);
+  const pole = $('textarea', okno), hlaska = $('.hlaska', okno);
+  $('[data-kopiruj]', okno).addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pole.value); hlaska.textContent = 'Zkopírováno. Kód platí pro dnešní postup, po dalším učení si vezmi nový.'; }
+    catch { pole.focus(); pole.select(); hlaska.textContent = 'Zkopírovat se nepodařilo. Kód je označený, zkopíruj ho ručně.'; }
+  });
+}
+function vlozKod() {
+  const okno = dialog('Mám kód postupu', `<p>Vlož kód, který máš uložený.${stav.level ? ` Nahradí postup, který tu máš teď (level ${Math.min(stav.level, maxLevel())}, ${cislo(stav.xp)} XP).` : ''}</p>
+<textarea class="kod" rows="4" aria-label="Kód postupu" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ANATOMIE1."></textarea><p class="hlaska" role="alert"></p>
+<div class="radek"><button class="tl mala" data-obnov>Obnovit postup</button><button class="tl svetle mala" data-zavri>Zrušit</button></div>`);
+  $('[data-obnov]', okno).addEventListener('click', () => {
+    const z = zKodu($('textarea', okno).value, { levelu: maxLevel(), zalozky: Object.fromEntries(T.kapitoly.flatMap(k => k.zalozky.map(x => [x.id, x.casti.length]))) });
+    if (!z) { $('.hlaska', okno).textContent = 'Tohle není celý kód. Zkopíruj ho znovu od „ANATOMIE1.“ až do konce.'; return; }
+    stav = { ...NOVY(), ...z }; levelKonec = null; obrazovka = 'cesta'; otevrena = null;
+    uloz(); okno.close(); vykresli(true);
+  });
 }
 
 /* ---------- první spuštění ---------- */
@@ -90,6 +129,7 @@ function kresliVitej() {
 ${nejdrivPridat() ? '<button class="tl svetle mala" data-akce="naplochu">Nejdřív přidat na plochu</button>' : ''}
 <button class="tl" data-akce="vstupni">Začít vstupní test</button>
 <button class="odkaz" data-akce="odnuly">Začínám od nuly, chci level 1</button>
+<button class="odkaz" data-akce="vlozkod">Mám kód postupu</button>
 ${jdePridat() && !nejdrivPridat() ? '<button class="odkaz" data-akce="naplochu">Přidat aplikaci na plochu</button>' : ''}</div></section>`;
 }
 
@@ -332,7 +372,7 @@ function kapitola(k) {
 
 function kresliZalozku(k, z) {
   const vysledky = stav.testy[z.id] ?? [], b = bodyZ(z), psano = vysledky.some(Boolean);
-  const rozbor = z.casti.map((c, i) => vysledky[i] ? rozborTestu(nazevCasti(z, i), c, vysledky[i]) : '').join('');
+  const rozbor = z.casti.map((c, i) => vysledky[i]?.odpovedi ? rozborTestu(nazevCasti(z, i), c, vysledky[i]) : '').join('');
   main.innerHTML = `<section class="obal"><button class="odkaz zpet" data-jdi="testy">← Všechny testy</button>
 <div class="dve"><div class="sloupec"><h1>${esc(z.nazev)}</h1>
 <div><p class="soucet"><b>${b}</b> ze 100 bodů</p>${stupnice(z)}<p>${b >= T.hranice ? `Splněno, na projití stačí ${T.hranice}.` : `Na projití potřebuješ ${T.hranice}${psano ? `, chybí ti ${chybi(z)}` : ''}.`}</p></div>
@@ -381,7 +421,9 @@ function kresliProfil() {
 ${tyden()}<p>${stav.vstupni ? `Vstupní test: ${stav.vstupni.body} ze 100 bodů, start na levelu ${stav.vstupni.level}.` : 'Vstupní test jsi vynechal/a, start na levelu 1.'} Hotové levely: ${Object.keys(stav.hotove).length}. Splněné záložky testů: ${T.kapitoly.reduce((a, k) => a + splnenych(k), 0)} ${ze(T.kapitoly.reduce((a, k) => a + k.zalozky.length, 0))}.</p>
 ${DEMO(POSUN + '<button class="tl svetle mala" data-akce="znovu">Začít úplně od začátku</button>', `Dnes je v aplikaci ${denMesic(dnes())}. Posunem o den si ověříš, jak roste nebo padá streak. Začátek smaže celý postup.`)}</div>
 <div class="sloupec">${popisStavu() ? `<div class="na-plose"><h2>Aplikace na ploše</h2><p>${popisStavu()}</p>${jdePridat() ? '<button class="tl svetle mala" data-akce="naplochu">Přidat na plochu</button>' : ''}</div>` : ''}
-<div><h2>Co je zatím jen ukázka</h2><ul class="odrazky"><li>Otázky vznikají z databáze ${DB.items.length} kostí a svalů, dalších ${Z.length} vychází ze zkouškového testu. Nic z toho ještě nikdo odborně nezkontroloval.</li><li>Osnova ${maxLevel()} levelů, bodování, časy testů a pásma kromě levelů 1, 15 a 35 jsou návrh.</li><li>Postup se ukládá jen v tomto prohlížeči.</li></ul></div><div id="autori"><h2>Autoři 3D modelu</h2></div></div></div>
+<div><h2>Co je zatím jen ukázka</h2><ul class="odrazky"><li>Otázky vznikají z databáze ${DB.items.length} kostí a svalů, dalších ${Z.length} vychází ze zkouškového testu. Nic z toho ještě nikdo odborně nezkontroloval.</li><li>Osnova ${maxLevel()} levelů, bodování, časy testů a pásma kromě levelů 1, 15 a 35 jsou návrh.</li></ul></div>
+<div class="prenos"><h2>Přenos postupu</h2><p>${{ natrvalo: 'Postup se ukládá jen v tomhle prohlížeči.', dozavreni: 'Aplikace je tu vložená v jiné stránce a prohlížeč její postup po zavření smaže.', vubec: 'Prohlížeč tu ukládání nedovolí. Bývá to v anonymním okně nebo se zakázanými cookies třetích stran.' }[uklada]} Kódem ho přeneseš na jiný telefon, počítač nebo adresu.</p>
+<div class="radek"><button class="tl svetle mala" data-akce="kod">Kód postupu</button><button class="tl svetle mala" data-akce="vlozkod">Mám kód postupu</button></div></div><div id="autori"><h2>Autoři 3D modelu</h2></div></div></div>
 <div style="margin-top:36px" class="sloupec"><h2>Kosťa ve všech pózách</h2><div class="pozy">${POZY.map(avatar).join('')}</div></div></section>`;
   $('#autori').append(...autoriModelu());
 }
@@ -391,6 +433,8 @@ const AKCE = {
   vstupni: spustVstupni,
   odnuly() { stav.level = 1; obrazovka = 'cesta'; },
   naplochu: pridat,
+  kod: ukazKod,
+  vlozkod: vlozKod,
   nacist: () => location.reload(),
   nevim: () => odpovez(false, null),
   dal: dalsi,
@@ -405,7 +449,7 @@ const AKCE = {
   volne() { const h = $('#faze-' + $('[data-akce=volne]').dataset.faze); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); },
   znovu() { stav = NOVY(); otevrena = null; levelKonec = null; obrazovka = 'cesta'; history.replaceState(null, '', '#cesta'); }
 };
-const BEZ_PREKRESLENI = new Set(['vstupni', 'naplochu', 'nacist', 'nevim', 'dal', 'potvrdit', 'vyhodnotit', 'volne', 'ukoncit', 'nechat']);
+const BEZ_PREKRESLENI = new Set(['vstupni', 'naplochu', 'kod', 'vlozkod', 'nacist', 'nevim', 'dal', 'potvrdit', 'vyhodnotit', 'volne', 'ukoncit', 'nechat']);
 
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-akce],[data-level],[data-volba],[data-test],[data-jdi]');
@@ -439,7 +483,7 @@ addEventListener('hashchange', jdi);
 /* ---------- start ---------- */
 hlidej(() => {
   if (!stav) return; // ještě se načítá
-  if (['vitej', 'profil'].includes(document.body.className)) vykresli(); else ukazNovouVerzi();
+  if (['vitej', 'profil'].includes(document.body.className)) vykresli(); else ukazListy();
 });
 try {
   const json = async n => { const r = await fetch(new URL(n + '.json', KOREN)); if (!r.ok) throw new Error(n); return r.json(); };

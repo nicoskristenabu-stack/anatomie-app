@@ -98,7 +98,7 @@ body.vitej{background:linear-gradient(var(--teal) 0 72%,var(--teal2) 72%)}
 .fakta{display:grid;gap:.375rem}
 .fakta li{text-wrap:pretty;padding-left:1.625rem;position:relative}
 .fakta li::before{content:"";position:absolute;left:0;top:.4375rem;width:.8125rem;height:.5625rem;border-radius:.3125rem;background:var(--zluta)}
-@media(max-width:620px){body.vitej{background:var(--teal)}.uvod{grid-template-columns:1fr;padding-top:1.375rem;align-content:center;gap:1.125rem}.uvod .mluvi.nad img{height:clamp(7rem,100svh - 36.75rem,12.875rem)}.uvod .bublina{font-size:1.125rem}}
+@media(max-width:620px){body.vitej{background:var(--teal)}.uvod{grid-template-columns:1fr;padding-top:1.375rem;align-content:center;gap:1.125rem}.uvod .mluvi.nad img{height:clamp(7rem,100svh - 39.25rem,12.875rem)}.uvod .bublina{font-size:1.125rem}}
 @media(orientation:landscape) and (max-height:500px){.uvod{padding-block:.75rem;gap:1.5rem}.uvod>div:last-child{gap:.5rem}.uvod .mluvi.nad{gap:1.125rem}.uvod .bublina{font-size:1rem;padding:.625rem 1rem}.uvod h1{font-size:1.75rem}}
 
 /* cesta levelů */
@@ -306,7 +306,9 @@ body.poznavacka .sloupec{flex:1;align-content:start}
 .kroky{display:grid;gap:.5rem;counter-reset:krok}
 .kroky li{counter-increment:krok;position:relative;padding-left:2.25rem;line-height:1.4}
 .kroky li::before{content:counter(krok);position:absolute;left:0;top:0;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--zluta);color:var(--ink);font-weight:800;font-size:.9375rem;line-height:1.5rem;text-align:center}
-.nova-verze{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:.625rem calc(var(--kraj) + var(--vpravo)) .625rem calc(var(--kraj) + var(--vlevo));background:var(--zluta);color:var(--ink);font-weight:700}
+.oznameni{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:.625rem calc(var(--kraj) + var(--vpravo)) .625rem calc(var(--kraj) + var(--vlevo));background:var(--zluta);color:var(--ink);font-weight:700}
+.kod{width:100%;padding:.625rem .75rem;border:2px solid var(--ink);border-radius:.75rem;background:#fff;color:var(--ink);font:1rem/1.35 ui-monospace,monospace;overflow-wrap:anywhere;resize:vertical}
+.hlaska:empty{display:none}
 .okno::backdrop{background:rgba(6,26,29,.66)}
 
 /* testy ke kapitolám */
@@ -357,7 +359,7 @@ body.poznavacka .sloupec{flex:1;align-content:start}
 .demo p{font-size:.9375rem;line-height:1.35}
 
 /* profil */
-.na-plose{display:grid;gap:.625rem;justify-items:start}
+.na-plose,.prenos{display:grid;gap:.625rem;justify-items:start}
 #autori{display:grid;gap:.625rem}
 .pozy{display:grid;grid-template-columns:repeat(4,1fr);gap:.625rem;background:var(--teal);border-radius:1.5rem;padding:1rem}
 .odrazky li{padding:.625rem 0;border-top:2px solid var(--plocha)}
