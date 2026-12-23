@@ -21,6 +21,13 @@ Ve složce `poznavacka-3d/web/vendor/`:
 - [three.js](https://github.com/mrdoob/three.js), licence MIT, text v `LICENSE.txt`. `GLTFLoader.js` má upravenou jednu cestu importu.
 - [meshoptimizer](https://github.com/zeux/meshoptimizer), © Arseny Kapoulkine, licence MIT, uvedená v hlavičce souboru.
 
+## Písma
+
+Ve složce `prototyp/pisma/`, obě pod licencí SIL Open Font License 1.1, stažená z Google Fonts:
+
+- [Gabarito](https://github.com/naipefoundry/gabarito), © The Gabarito Project Authors, text licence v `OFL-gabarito.txt`.
+- [Literata](https://github.com/googlefonts/literata), © The Literata Project Authors, text licence v `OFL-literata.txt`.
+
 ## Ostatní obsah
 
 Kód aplikace, texty, databáze, otázky a avatar Kosťa zatím nemají zvolenou licenci.
