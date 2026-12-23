@@ -1,6 +1,8 @@
 {
   "popis": "Co říká Kosťa v komiksové bublině a v jaké póze. {level}, {body}, {streak}, {nazev}, {kapitola}, {hranice} a {chybi} se doplní.",
   "vitej": {"poza": "mava", "text": "Ahoj, já jsem Kosťa! Zjistím, co už umíš, ať nezačínáš zbytečně od nuly."},
+  "prihlaseni": {"poza": "mava", "text": "Ahoj, já jsem Kosťa! Jak ti mám říkat? Podle jména ti schovám postup."},
+  "prihlasen": {"poza": "mava", "text": "Vítej, {jmeno}! Zjistím, co už umíš, ať nezačínáš zbytečně od nuly."},
   "vysledek_nizky": {"poza": "ukazuje", "text": "Každý kostlivec začínal první kostí. Jdeme na level {level}!"},
   "vysledek_stredni": {"poza": "radost", "text": "Základy držíš. Přeskakuješ rovnou na level {level}!"},
   "vysledek_vysoky": {"poza": "trofej", "text": "Páni, {body} ze 100! Začínáš až na levelu {level}."},

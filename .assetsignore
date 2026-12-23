@@ -1,0 +1,18 @@
+# Co Cloudflare nemá dávat na web. Zapisuje se stejně jako .gitignore.
+.*
+/*.md
+!/LICENCE.md
+/package*.json
+/wrangler.jsonc
+/server/
+/osnova/*.md
+node_modules/
+/databaze/anatomie.csv
+/databaze/kontrola.py
+/databaze/prehled/
+/poznavacka-3d/README.md
+/poznavacka-3d/nastroje/
+/poznavacka-3d/web/index.html
+/poznavacka-3d/web/data/anatomie.json
+/prototyp/nastroje/
+/prototyp/testy/

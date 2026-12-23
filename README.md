@@ -11,6 +11,7 @@ Stav k 23. 12. 2026: první verze všech částí. Obsah zatím neprošel odborn
 | `index.html` | Vstup do aplikace |
 | `sw.js`, `manifest.webmanifest` | Provoz bez internetu, aktualizace a přidání na plochu |
 | `prototyp/` | Aplikace: vstupní test, cesta levelů, testy, avatar Kosťa |
+| `server/`, `wrangler.jsonc` | Účty a ukládání postupu na Cloudflare |
 | `osnova/osnova.json` | Návrh 53 levelů, vstupní test a převod bodů na počáteční level |
 | `databaze/anatomie.json` | 324 kostí a svalů latinsky a česky s poznámkami |
 | `poznavacka-3d/` | 3D model a poznávačka: první klik přiblíží, druhý ukáže název a poznámky |
@@ -27,20 +28,31 @@ python3 -m http.server 8000
 
 Pak otevři <http://localhost:8000>. Na Windows může být místo `python3` příkaz `py`. Samotná poznávačka je na <http://localhost:8000/poznavacka-3d/web/>, přehled databáze na <http://localhost:8000/databaze/prehled/>.
 
-Kontrolu tvorby otázek, pravidel testů, ukládání postupu a provozu bez internetu spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
+Kontrolu tvorby otázek, pravidel testů, ukládání postupu, účtů a provozu bez internetu spustí `npm test` (potřebuje Node 22, nic se neinstaluje).
 
-Postup i výsledky testů se ukládají jen v prohlížeči, do `localStorage`. Vydrží to jen tam, kde aplikace běží na vlastní adrese. Když je vložená v cizí stránce, jako na claude.ai, Safari a každý prohlížeč na iPhonu postup po zavření smaže a Chrome se zakázanými cookies třetích stran ho neuloží vůbec. Aplikace to pozná, upozorní na to žlutou lištou a nabídne kód postupu, kterým se dá pokračovat příště nebo jinde. Rozhoduje o tom `prototyp/js/uloziste.js`.
+Postup i výsledky testů se ukládají v prohlížeči, do `localStorage`, a kdo se přihlásí, má je i na serveru. V prohlížeči vydrží jen tam, kde aplikace běží na vlastní adrese. Když je vložená v cizí stránce, jako na claude.ai, Safari a každý prohlížeč na iPhonu postup po zavření smaže a Chrome se zakázanými cookies třetích stran ho neuloží vůbec. Aplikace to pozná, upozorní na to žlutou lištou a nabídne kód postupu, kterým se dá pokračovat příště nebo jinde. Rozhoduje o tom `prototyp/js/uloziste.js`.
+
+## Účty
+
+Na vlastní adrese se jde přihlásit jménem a PINem. Postup se pak ukládá i na server a na jiném zařízení se po přihlášení načte. E-mail ani nic dalšího se nechce.
+
+- Hlavní kopie postupu je pořád v zařízení, takže aplikace jede i bez internetu a změny se nahrají po připojení. Postup ze dvou zařízení se spojí, nic se nepřepíše (`prototyp/js/postup.js`).
+- Na server jdou jen čísla: levely, XP, dny a body z testů. Rozdělaný kvíz a rozbor odpovědí zůstávají v zařízení.
+- PIN se ukládá jen jako otisk. Po pěti špatných pokusech se přihlašování k účtu zamkne na 15 minut, pak pokaždé na dvojnásobek. Zapomenutý PIN nejde obnovit, ale kdo je někde ještě přihlášený, přenese postup do nového účtu kódem.
+- PIN se vypíná v `wrangler.jsonc`: `"PIN": "ne"`. Pak stačí jméno a kdo ho zná, dostane se k postupu.
+- Server je ve složce `server/`, pravidla účtu v `ucet.js`, adresy v `api.js`. Kde server není (claude.ai, `python3 -m http.server`), aplikace přihlášení nenabízí.
+- Vyzkoušení i s účty: `npx wrangler dev` a <http://localhost:8787>.
 
 ## Web a přidání na plochu
 
-Aplikace má běžet na <https://nicoskristenabu-stack.github.io/anatomie-app/> přes GitHub Pages. Zapíná se jednou v nastavení repozitáře: **Settings → Pages → Source: Deploy from a branch → větev `main`, složka `/ (root)` → Save**. Od té doby se na webu do pár minut objeví všechno, co se dostane do `main`.
+Web i účty běží na Cloudflare Workers, zdarma. Nastavení je ve `wrangler.jsonc`, co se na web nedává, v `.assetsignore`. Propojí se jednou v Cloudflare: **Workers & Pages → Create application → GitHub →** repozitář `anatomie-app` **→ Save and Deploy**, název nechat `anatomie-app`. Od té doby se do pár minut nasadí všechno, co se dostane do `main`.
 
 - **Přidání na plochu** nabízí aplikace na úvodní obrazovce a v profilu. Návody pro jednotlivá zařízení jsou v `prototyp/js/instalace.js`, název a ikona v `manifest.webmanifest`.
 - **Bez internetu** funguje celá, i s 3D modelem. Při první návštěvě se stáhne asi 6 MB.
 - **Aktualizace** se hledají při každém otevření. Změněné soubory se stáhnou na pozadí a aplikace nabídne tlačítko Načíst, jinak začnou platit s dalším otevřením. Číslo verze se nikde nepíše.
 - **Nový soubor** aplikace dopiš do seznamu na začátku `sw.js`. Když se na to zapomene, upozorní na to `npm test`.
 - Na `localhost` se nic neukládá, aby při vývoji byla každá úprava vidět hned.
-- Na iPhonu má aplikace na ploše vlastní úložiště, postup ze Safari se do ní nepřenese.
+- Na iPhonu má aplikace na ploše vlastní úložiště, postup ze Safari se do ní přenese jen přihlášením nebo kódem postupu.
 
 ## Velikosti obrazovky
 

@@ -191,3 +191,8 @@ test('ostatní stránky repozitáře jdou vždycky ze sítě', async () => {
   t.nahraj('databaze/anatomie.json', 'v2 databáze');
   assert.equal((await t.pozadavek('databaze/anatomie.json', { clientId: 'nastroj' })).text, 'v2 databáze');
 });
+
+test('odpovědi o účtech se nikdy neukládají', async () => {
+  const t = await nainstalovany(); t.nahraj('api/postup', 'tajne');
+  assert.equal(await t.pozadavek('api/postup'), undefined, 'sw.js se do nich neplete, vyřídí je prohlížeč');
+});
