@@ -1,32 +1,34 @@
 {
-  "popis": "Ukázková soutěž. Kola se střídají v pořadí podle seznamu kola a po posledním se začíná znovu, pokaždé s jinými otázkami. zeZkousky = kolik otázek testu je ze zkouškového testu (otazky-zkouska.json) podle témat v temata, zbytek tvoří js/otazky.js z databáze podle oblasti, typu a obtížnosti. Semínko z čísla kola zaručí, že je mají všichni stejné. Soupeři jsou smyšlení: body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
+  "popis": "Soutěž. server = adresa společného žebříčku (zebricek/NAVOD.md); dokud je prázdná, běží jen ukázka se smyšlenými soupeři. web = kde aplikaci otevírají kamarádi, jinde se místo žebříčku ukáže ukázka. Kola se střídají v pořadí podle seznamu kola a po posledním se začíná znovu, pokaždé s jinými otázkami. body = kolik je za správnou odpověď podle rychlosti; 10 otázek po 5 bodech je 50 bodů za test. minutNaTest = limit na celý test, běží i se zavřenou stránkou. zeZkousky = kolik otázek testu je ze zkouškového testu (otazky-zkouska.json) podle témat v temata, zbytek tvoří js/otazky.js z databáze podle oblasti, typu a obtížnosti. Semínko z čísla kola zaručí, že je mají všichni stejné. dni a souperi platí jen pro ukázku: body = body za jednotlivé testy (null = nestihl), dny = den kola, kdy test dokončili.",
+  "server": "",
+  "web": "https://nicoskristenabu-stack.github.io/anatomie-app/",
   "dni": 5,
-  "sekundNaOtazku": 20,
-  "bodyMax": 1000,
-  "bodyMin": 500,
+  "sekundNaOtazku": 30,
+  "minutNaTest": 5,
+  "body": [{"doSekund": 10, "body": 5}, {"doSekund": 20, "body": 4}, {"doSekund": 30, "body": 3}],
   "kola": [
     {"nazev": "Od směrů po svaly", "testy": [
-      {"id": "smery", "nazev": "Směry a pohyby", "otazek": 5, "temata": ["smery"], "zeZkousky": 5},
-      {"id": "kosti", "nazev": "Kosti a tkáně", "otazek": 5, "temata": ["kosti", "tkane"], "zeZkousky": 2, "typ": "bone", "oblasti": ["hlava", "krk", "pater", "hrudnik", "bricho", "zada", "horni_koncetina", "panev", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
-      {"id": "svaly", "nazev": "Svaly", "otazek": 5, "temata": ["svaly"], "zeZkousky": 3, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce"]}
+      {"id": "smery", "nazev": "Směry a pohyby", "otazek": 10, "temata": ["smery"], "zeZkousky": 10},
+      {"id": "kosti", "nazev": "Kosti a tkáně", "otazek": 10, "temata": ["kosti", "tkane"], "zeZkousky": 4, "typ": "bone", "oblasti": ["hlava", "krk", "pater", "hrudnik", "bricho", "zada", "horni_koncetina", "panev", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
+      {"id": "svaly", "nazev": "Svaly", "otazek": 10, "temata": ["svaly"], "zeZkousky": 5, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce"]}
     ]},
     {"nazev": "Tělo zevnitř", "testy": [
-      {"id": "dech_traveni", "nazev": "Dýchání a trávení", "otazek": 5, "temata": ["dychani", "traveni"], "zeZkousky": 5},
-      {"id": "srdce_cevy", "nazev": "Srdce a cévy", "otazek": 5, "temata": ["srdce", "cevy"], "zeZkousky": 5},
-      {"id": "nervy_smysly", "nazev": "Nervy a smysly", "otazek": 5, "temata": ["mozek", "nervy", "smysly"], "zeZkousky": 5}
+      {"id": "dech_traveni", "nazev": "Dýchání a trávení", "otazek": 10, "temata": ["dychani", "traveni"], "zeZkousky": 10},
+      {"id": "srdce_cevy", "nazev": "Srdce a cévy", "otazek": 10, "temata": ["srdce", "cevy"], "zeZkousky": 10},
+      {"id": "nervy_smysly", "nazev": "Nervy a smysly", "otazek": 10, "temata": ["mozek", "nervy", "smysly"], "zeZkousky": 10}
     ]},
     {"nazev": "Kosti a svaly na čas", "testy": [
-      {"id": "s1", "nazev": "Lebka", "otazek": 5, "typ": "bone", "oblasti": ["hlava"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
-      {"id": "s2", "nazev": "Páteř a trup", "otazek": 5, "oblasti": ["pater", "hrudnik", "bricho", "zada"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar", "upon", "funkce"]},
-      {"id": "s3", "nazev": "Svaly", "otazek": 5, "temata": ["svaly"], "zeZkousky": 2, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce", "inervace"]}
+      {"id": "s1", "nazev": "Lebka", "otazek": 10, "typ": "bone", "oblasti": ["hlava"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar"]},
+      {"id": "s2", "nazev": "Páteř a trup", "otazek": 10, "oblasti": ["pater", "hrudnik", "bricho", "zada"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "utvar", "upon", "funkce"]},
+      {"id": "s3", "nazev": "Svaly", "otazek": 10, "temata": ["svaly"], "zeZkousky": 4, "typ": "muscle", "oblasti": ["hlava", "krk", "hrudnik", "bricho", "zada", "horni_koncetina", "dolni_koncetina"], "obtiznost": 2, "druhy": ["latinsky", "cesky", "upon", "funkce", "inervace"]}
     ]}
   ],
   "souperi": [
-    {"jmeno": "Eliška", "body": [4630, 3710, 3580], "dny": [1, 2, 4]},
-    {"jmeno": "Matěj", "body": [3790, 3640, 2820], "dny": [1, 3, 5]},
-    {"jmeno": "Tereza", "body": [2850, 4420, 1760], "dny": [2, 2, 3]},
-    {"jmeno": "Vojta", "body": [3560, 1840, 2690], "dny": [2, 4, 5]},
-    {"jmeno": "Klára", "body": [1890, 2710, 1720], "dny": [3, 4, 4]},
-    {"jmeno": "Ondra", "body": [2640, 950, null], "dny": [1, 5, null]}
+    {"jmeno": "Eliška", "body": [46, 37, 36], "dny": [1, 2, 4]},
+    {"jmeno": "Matěj", "body": [38, 36, 28], "dny": [1, 3, 5]},
+    {"jmeno": "Tereza", "body": [28, 44, 18], "dny": [2, 2, 3]},
+    {"jmeno": "Vojta", "body": [36, 18, 27], "dny": [2, 4, 5]},
+    {"jmeno": "Klára", "body": [19, 27, 17], "dny": [3, 4, 4]},
+    {"jmeno": "Ondra", "body": [26, 10, null], "dny": [1, 5, null]}
   ]
 }
