@@ -12,7 +12,7 @@ const SOUBORY = [
   ...['mava', 'premysli', 'radost', 'smutek', 'spi', 'trofej', 'uci', 'ukazuje'].map(s => `prototyp/avatar/${s}.svg`),
   ...['app', 'pisma'].map(s => `prototyp/css/${s}.css`),
   ...['hlasky', 'nastaveni', 'otazky', 'otazky-zkouska', 'testy'].map(s => `prototyp/data/${s}.json`),
-  ...['app', 'instalace', 'model3d', 'otazky', 'provazky', 'vypocty'].map(s => `prototyp/js/${s}.js`),
+  ...['app', 'instalace', 'model3d', 'otazky', 'postup', 'provazky', 'ucet', 'uloziste', 'vypocty'].map(s => `prototyp/js/${s}.js`),
   ...['gabarito-latin', 'gabarito-latin-ext', 'literata-latin', 'literata-latin-ext'].map(s => `prototyp/pisma/${s}.woff2`)
 ];
 
@@ -84,7 +84,7 @@ const zkus = () => aktualizuj().catch(() => { /* bez připojení, zkusí se to p
 self.addEventListener('message', e => { if (e.data === 'zkontroluj') e.waitUntil(zkus()); });
 self.addEventListener('fetch', e => {
   const { url, method, mode } = e.request;
-  if (method !== 'GET' || !url.startsWith(UVOD)) return;
+  if (method !== 'GET' || !url.startsWith(UVOD) || url.startsWith(UVOD + 'api/')) return; // účty se nikdy neukládají, vždycky jen ze serveru
   if (mode !== 'navigate') return e.respondWith(soubor(e));
   if (cista(url) !== UVOD) return;
   const hotovo = prepni();

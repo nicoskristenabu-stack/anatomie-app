@@ -1,0 +1,12 @@
+// Nastavení pro Cloudflare: aplikace i účty běží pod jedním jménem na jedné adrese. Nasazuje se samo po každé změně v main.
+{
+  "name": "anatomie-app", // stejně jako repozitář, Cloudflare to při propojení vyžaduje
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": { "PIN": "ano" }, // "ne" = k přihlášení stačí jméno
+  "assets": { "directory": ".", "run_worker_first": ["/api/*"] }, // co se na web nedává, je v .assetsignore
+  "durable_objects": { "bindings": [{ "name": "UCTY", "class_name": "UcetObjekt" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UcetObjekt"] }],
+  "observability": { "enabled": false } // žádné záznamy o tom, kdo kdy co dělal
+}
