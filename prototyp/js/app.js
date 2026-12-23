@@ -85,7 +85,7 @@ function obratle(levely) {
     const x = n => Math.round(Math.sin(n * .72) * 46), r = n => Math.round(Math.cos(n * .72) * -9);
     const druh = l === stav.level ? 'ted' : stav.hotove[l] ? 'hotov' : l < stav.level ? 'preskocen' : volny(lev) ? 'volny' : 'zamek';
     const popis = { ted: 'aktuální', hotov: 'hotový', preskocen: 'přeskočený vstupním testem', volny: 'otevřený', zamek: 'zamčený' }[druh];
-    return `<li class="${x(l) > 0 ? 'vlevo' : 'vpravo'}" style="--x:${x(l)}px;--r:${r(l)}deg;--x2:${Math.round((x(l) + x(l + 1)) / 2)}px;--r2:${r(l + .5)}deg"><button class="obratel ${druh}" ${druh === 'zamek' ? 'aria-disabled="true"' : `data-level="${l}"`} aria-label="Level ${l}, ${esc(nazev)}, ${popis}" title="${popis}"><svg viewBox="0 0 160 84" aria-hidden="true">${OBRATEL}</svg><span>${l}${druh === 'hotov' ? FAJFKA : ''}</span></button><p aria-hidden="true">${esc(nazev)}</p></li>`;
+    return `<li class="${x(l) > 0 ? 'vlevo' : 'vpravo'}" style="--x:${x(l) / 16}rem;--r:${r(l)}deg;--x2:${(x(l) + x(l + 1)) / 32}rem;--r2:${r(l + .5)}deg"><button class="obratel ${druh}" ${druh === 'zamek' ? 'aria-disabled="true"' : `data-level="${l}"`} aria-label="Level ${l}, ${esc(nazev)}, ${popis}" title="${popis}"><svg viewBox="0 0 160 84" aria-hidden="true">${OBRATEL}</svg><span>${l}${druh === 'hotov' ? FAJFKA : ''}</span></button><p aria-hidden="true">${esc(nazev)}</p></li>`;
   }).join('')}</ol>`;
 }
 const usek = levely => L.faze.map(f => [f, levely.filter(l => l.faze === f.id)]).filter(([, l]) => l.length)
@@ -133,7 +133,7 @@ function kresliKviz() {
   if (o.druh === 'najdi') telo += zpetna ? '' : '<button class="tl" data-akce="potvrdit" disabled>Klepni na model a potvrď</button>';
   else if (o.typ !== 'pary') {
     const vol = o.typ === 'anone' ? [['Pravda', o.pravda], ['Nepravda', !o.pravda]].map(([t, ok], i) => ({ t, ok, i })) : k.michani.map(i => ({ t: o.moznosti[i], ok: i === 0, i }));
-    telo += `<div class="moznosti">${vol.map((m, n) => `<button data-volba="${m.i}" ${zpetna || o.typ === 'model' ? 'disabled' : ''} class="${!zpetna ? '' : m.ok ? 'ano' : k.volba === m.i ? 'ne' : 'mimo'}"><b aria-hidden="true">${'ABCD'[n]}</b><span>${text(m.t)}</span></button>`).join('')}</div>`;
+    telo += `<div class="moznosti">${vol.map((m, n) => `<button data-volba="${m.i}" ${zpetna || o.typ === 'model' ? 'disabled' : ''} class="${!zpetna ? '' : m.ok ? 'ano' : k.volba === m.i ? 'ne' : 'mimo'}"><b aria-hidden="true">${'ABCD'[n]}</b><span>${text(delitelne(m.t, 17))}</span></button>`).join('')}</div>`;
   } else {
     const karta = (strana, i) => `<button data-strana="${strana}" data-i="${i}"><span>${text(delitelne(o.pary[i][strana]))}</span></button>`;
     telo += `<p class="rada">${!zpetna ? 'Klepni na pojem a pak na ten, ke kterému patří. Provázek můžeš i natáhnout.' : posl.ok ? 'Všechny provázky drží.' : 'Zelené provázky sedí, červené ne.'}</p>
@@ -144,7 +144,7 @@ function kresliKviz() {
   const hlava = k.druh === 'soutez'
     ? `<div class="kviz-hlava cas"><span>${k.i + 1} z ${k.celkem}</span><div class="prubeh"><i id="cas-pruh"></i></div><b id="cas-cislo" role="timer"></b></div>`
     : `<div class="kviz-hlava"><button data-akce="zavrit" aria-label="Ukončit">×</button><div class="prubeh" role="progressbar" aria-valuenow="${splneno}" aria-valuemax="${k.celkem}"><i style="width:${splneno / k.celkem * 100}%"></i></div><span>${k.druh === 'level' ? 'Level ' + k.klic : `${k.i + 1} z ${k.celkem}`}</span></div>`;
-  main.innerHTML = `<div class="kviz-obal">${hlava}<section class="otazka"><div class="mluvi">${avatar(poza)}<div class="bublina"><h1>${text(o.otazka)}</h1></div></div>${telo}
+  main.innerHTML = `<div class="kviz-obal">${hlava}<section class="otazka o-${o.typ === 'model' || o.typ === 'pary' ? o.typ : 'volba'}"><div class="mluvi">${avatar(poza)}<div class="bublina"><h1>${text(delitelne(o.otazka, 17))}</h1></div></div>${telo}
 ${k.druh === 'vstupni' ? '<button class="odkaz nevim" data-akce="nevim">Nevím</button>' : ''}</section>
 ${zpetna ? `<div class="zpetna ${posl.ok ? 'ano' : 'ne'}" role="status"><div><div><strong>${text(k.hlaska.text)}</strong>${o.typ === 'pary' ? opravaPar(o, k.spoje) : ''}<p>${omyl(o, posl)}${text(o.vysvetleni || '')}</p></div><button class="tl" data-akce="dal">Pokračovat</button></div></div>` : '<div></div>'}</div>`;
   if (zpetna) $('[data-akce=dal]').focus({ preventScroll: true });
