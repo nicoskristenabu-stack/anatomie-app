@@ -42,6 +42,7 @@ main>*{width:100%}
 button,.tl{font:700 1.0625rem/1.2 Gabarito,"Trebuchet MS",sans-serif;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tl{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:.75rem 1.5rem;border-radius:1rem;border:3px solid var(--ink);background:var(--cervena);color:#fff;font-size:1.1875rem}
 @media(hover:hover){.tl:hover{background:#bd2a22}}
+a.tl{text-decoration:none}
 .tl.svetle{background:var(--kost);color:var(--ink)}
 @media(hover:hover){.tl.svetle:hover{background:#fff}}
 .tl.mala{min-height:2.75rem;padding:.5rem 1rem;font-size:1rem;border-width:2px;border-radius:.75rem}

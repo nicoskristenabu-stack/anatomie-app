@@ -3,8 +3,8 @@ import { banka, otazkyLevelu, otazkyTestu } from './otazky.js';
 import { PRAZDNE, dobre, delitelne, provazky } from './provazky.js';
 import { nacti3D, umisti3D, autoriModelu } from './model3d.js';
 import { hlidej, pridat, jdePridat, nejdrivPridat, popisStavu, jeNovaVerze } from './instalace.js';
-import { jakUklada, doKodu, zKodu } from './uloziste.js';
-import { zeStavu, doStavu, slouc } from './postup.js';
+import { jakUklada, doKodu, zKodu, doOdkazu, zOdkazu } from './uloziste.js';
+import { zeStavu, doStavu, slouc, otisk } from './postup.js';
 import * as ucet from './ucet.js';
 
 const $ = (s, k = document) => k.querySelector(s);
@@ -81,11 +81,15 @@ function vykresli(fokus = false) {
   ukazListy();
   if (fokus) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
-/** Lišty nahoře: postup tu nevydrží, je tu nová verze. V kvízu ne, aby nikoho nevyrušily, a u 3D modelu na ně není místo. */
+/** Adresa, na kterou se má přejít, když aplikace běží vložená v cizí stránce (claude.ai). Jinde null. */
+const novaAdresa = () => window !== window.parent && L.nova_adresa || null;
+/** Lišty nahoře: aplikace se přestěhovala, postup tu nevydrží, je tu nová verze. V kvízu ne, aby nikoho nevyrušily, a u 3D modelu na ně není místo. */
 function ukazListy() {
   const kde = document.body.className, lista = (trida, co, akce, tlacitko) => main.insertAdjacentHTML('afterbegin', `<p class="oznameni ${trida}" role="status"><span>${co}</span><button class="tl svetle mala" data-akce="${akce}">${tlacitko}</button></p>`);
   if (ucet.majitel() && !ucet.prihlaseny() && !$('.odhlaseny') && ['cesta', 'testy', 'profil'].includes(kde)) lista('odhlaseny', 'Přihlášení skončilo, postup se teď ukládá jen tady.', 'prihlasit', 'Přihlásit se');
-  if (uklada !== 'natrvalo' && !ucet.prihlaseny() && !$('.neuklada') && ['cesta', 'testy', 'profil'].includes(kde)) lista('neuklada', NEUKLADA[uklada], 'kod', 'Kód postupu');
+  if (novaAdresa()) {
+    if (!$('.nova-adresa') && ['vitej', 'cesta', 'testy', 'profil'].includes(kde)) main.insertAdjacentHTML('afterbegin', `<p class="oznameni nova-adresa"><span>Anatomie se přestěhovala. Na nové adrese postup nezmizí a nové verze přibývají samy.</span><a class="tl svetle mala" href="${esc(doOdkazu(novaAdresa(), stav))}" target="_blank" rel="noopener">${stav.level ? 'Přejít i s postupem' : 'Přejít tam'}</a></p>`);
+  } else if (uklada !== 'natrvalo' && !ucet.prihlaseny() && !$('.neuklada') && ['cesta', 'testy', 'profil'].includes(kde)) lista('neuklada', NEUKLADA[uklada], 'kod', 'Kód postupu');
   if (jeNovaVerze() && !$('.nova-verze') && ['cesta', 'testy', 'profil'].includes(kde)) lista('nova-verze', 'Je tu nová verze aplikace.', 'nacist', 'Načíst');
 }
 const NEUKLADA = {
@@ -113,16 +117,43 @@ function ukazKod() {
     catch { pole.focus(); pole.select(); hlaska.textContent = 'Zkopírovat se nepodařilo. Kód je označený, zkopíruj ho ručně.'; }
   });
 }
+const meze = () => ({ levelu: maxLevel(), zalozky: Object.fromEntries(T.kapitoly.flatMap(k => k.zalozky.map(x => [x.id, x.casti.length]))) });
 function vlozKod() {
   const okno = dialog('Mám kód postupu', `<p>Vlož kód, který máš uložený.${stav.level ? ` Nahradí postup, který tu máš teď (level ${Math.min(stav.level, maxLevel())}, ${cislo(stav.xp)} XP).` : ''}</p>
 <textarea class="kod" rows="4" aria-label="Kód postupu" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ANATOMIE1."></textarea><p class="hlaska" role="alert"></p>
 <div class="radek"><button class="tl mala" data-obnov>Obnovit postup</button><button class="tl svetle mala" data-zavri>Zrušit</button></div>`);
   $('[data-obnov]', okno).addEventListener('click', () => {
-    const z = zKodu($('textarea', okno).value, { levelu: maxLevel(), zalozky: Object.fromEntries(T.kapitoly.flatMap(k => k.zalozky.map(x => [x.id, x.casti.length]))) });
+    const z = zKodu($('textarea', okno).value, meze());
     if (!z) { $('.hlaska', okno).textContent = 'Tohle není celý kód. Zkopíruj ho znovu od „ANATOMIE1.“ až do konce.'; return; }
     stav = { ...NOVY(), ...z, restart: stav.restart + 1 }; levelKonec = null; obrazovka = 'cesta'; otevrena = null;
     uloz(); okno.close(); vykresli(true);
   });
+}
+/** Postup z odkazu na staré stránce. Kde ještě žádný není, vezme se rovnou, jinak se nejdřív zeptá. Spojením se nic neztratí. */
+function prevezmi(kod) {
+  const z = zKodu(kod, meze());
+  if (!z) return dialog('Postup se nepřenesl', '<p>V odkazu není celý. Na staré stránce si v profilu zkopíruj Kód postupu a tady ho vlož přes „Mám kód postupu“.</p><button class="tl mala" data-zavri>Rozumím</button>');
+  const tady = zeStavu(stav), spolu = slouc(tady, { ...zeStavu({ ...NOVY(), ...z }), r: tady.r });
+  if (otisk(spolu) === otisk(tady)) return; // na odkaz se kliklo podruhé
+  const vezmi = () => {
+    if (!stav.level) stav.kviz = null; // rozdělaný vstupní test už není potřeba
+    nastavPostup(spolu, true); levelKonec = null; obrazovka = 'cesta'; otevrena = null;
+    uloz(); vykresli(true);
+    const ucty = ucet.jePrihlaseni() && !ucet.prihlaseny();
+    const okno = dialog('Postup je tady', `<p>Máš level ${Math.min(stav.level, maxLevel())} a ${cislo(stav.xp)} XP. Odteď používej tuhle adresu.${ucty ? ' Ještě si založ účet, ať postup najdeš i na jiném zařízení a&nbsp;v&nbsp;aplikaci na ploše.' : ''}</p>
+<div class="radek">${ucty ? '<button class="tl mala" data-ucet>Založit účet</button><button class="tl svetle mala" data-zavri>Teď ne</button>' : '<button class="tl mala" data-zavri>Pokračovat</button>'}</div>`);
+    $('[data-ucet]', okno)?.addEventListener('click', () => { okno.close(); oknoPrihlaseni(); });
+  };
+  if (!stav.level) return vezmi();
+  const okno = dialog('Přidat postup ze staré stránky?', `<p>Je v něm level ${Math.min(z.level, maxLevel())} a ${cislo(z.xp)} XP. Spojí se s tím, co tu máš, nic se nesmaže.</p>
+<div class="radek"><button class="tl mala" data-pridat>Přidat</button><button class="tl svetle mala" data-zavri>Nepřidávat</button></div>`);
+  $('[data-pridat]', okno).addEventListener('click', () => { okno.close(); vezmi(); });
+}
+/** Kód se z adresy hned smaže, aby nezůstal v historii ani v záložce. */
+function kodZAdresy() {
+  const kod = zOdkazu(location.hash);
+  if (kod !== null) history.replaceState(null, '', location.pathname + location.search);
+  return kod;
 }
 
 /* ---------- účet ---------- */
@@ -511,7 +542,7 @@ ${tyden()}<p>${stav.vstupni ? `Vstupní test: ${stav.vstupni.body} ze 100 bodů,
 ${DEMO(POSUN + '<button class="tl svetle mala" data-akce="znovu">Začít úplně od začátku</button>', `Dnes je v aplikaci ${denMesic(dnes())}. Posunem o den si ověříš, jak roste nebo padá streak. Začátek smaže celý postup.`)}</div>
 <div class="sloupec"><div id="ucet" class="prenos" ${ucet.jePrihlaseni() ? '' : 'hidden'}></div>${popisStavu() ? `<div class="na-plose"><h2>Aplikace na ploše</h2><p>${popisStavu()}</p>${jdePridat() ? '<button class="tl svetle mala" data-akce="naplochu">Přidat na plochu</button>' : ''}</div>` : ''}
 <div><h2>Co je zatím jen ukázka</h2><ul class="odrazky"><li>Otázky vznikají z databáze ${DB.items.length} kostí a svalů, dalších ${Z.length} vychází ze zkouškového testu. Nic z toho ještě nikdo odborně nezkontroloval.</li><li>Osnova ${maxLevel()} levelů, bodování, časy testů a pásma kromě levelů 1, 15 a 35 jsou návrh.</li></ul></div>
-<div class="prenos"><h2>Přenos postupu</h2><p>${ucet.prihlaseny() ? 'Postup máš v účtu.' : { natrvalo: 'Postup se ukládá jen v tomhle prohlížeči.', dozavreni: 'Aplikace je tu vložená v jiné stránce a prohlížeč její postup po zavření smaže.', vubec: 'Prohlížeč tu ukládání nedovolí. Bývá to v anonymním okně nebo se zakázanými cookies třetích stran.' }[uklada]} Kódem ho přeneseš na jiné zařízení nebo na jinou adresu, i bez účtu.</p>
+<div class="prenos"><h2>Přenos postupu</h2><p>${ucet.prihlaseny() ? 'Postup máš v účtu.' : { natrvalo: 'Postup se ukládá jen v tomhle prohlížeči.', dozavreni: 'Aplikace je tu vložená v jiné stránce a prohlížeč její postup po zavření smaže.', vubec: 'Prohlížeč tu ukládání nedovolí. Bývá to v anonymním okně nebo se zakázanými cookies třetích stran.' }[uklada]} Kódem ho přeneseš na jiné zařízení nebo na jinou adresu, i bez účtu.${novaAdresa() ? ` Nová adresa je ${esc(new URL(novaAdresa()).host)}.` : ''}</p>
 <div class="radek"><button class="tl svetle mala" data-akce="kod">Kód postupu</button><button class="tl svetle mala" data-akce="vlozkod">Mám kód postupu</button></div></div><div id="autori"><h2>Autoři 3D modelu</h2></div></div></div>
 <div style="margin-top:36px" class="sloupec"><h2>Kosťa ve všech pózách</h2><div class="pozy">${POZY.map(avatar).join('')}</div></div></section>`;
   $('#autori').append(...autoriModelu()); kresliUcet();
@@ -568,6 +599,8 @@ function zHashe() {
   return true;
 }
 function jdi() {
+  const kod = kodZAdresy();
+  if (kod !== null) return prevezmi(kod);
   if (!zHashe()) return;
   if (!stav.kviz && stav.level) { levelKonec = null; vykresli(true); }
 }
@@ -585,6 +618,7 @@ try {
   const { bodovani, predcasny_konec: konec, pasma } = osnova.vstupni_test;
   L = { ...nastaveni, osnova, levely: osnova.levely, pasma, vstupni: { ...bodovani, konecPo: konec.po_otazce, konecPod: konec.pod_bodu } };
   Z = zk.otazky; O = [...ot.otazky, ...Z]; B = banka(DB, pohledy);
+  const kod = kodZAdresy();
   stav = nacti(); zHashe();
   let kresleno = false;
   const pripojeno = ucet.spust({ cti: () => stav, pri: prislo, pohyb() {
@@ -594,6 +628,7 @@ try {
   } });
   if (!stav.level && !stav.kviz) await Promise.race([pripojeno, new Promise(r => setTimeout(r, 1500))]); // ať úvod neproblikne, než se zjistí, jestli tu je přihlášení
   kresleno = true; vykresli();
+  if (kod !== null) prevezmi(kod);
 } catch (e) {
   console.error(e);
   main.innerHTML = '<p class="nacitam">Obsah se nepodařilo načíst. Zkus stránku obnovit.</p>';

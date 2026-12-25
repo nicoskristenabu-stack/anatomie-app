@@ -1,7 +1,8 @@
 // Kontroluje, kdy aplikace upozorní, že postup nevydrží, a že se kódem postupu nic neztratí. Spuštění z kořene repozitáře: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { jakUklada, doKodu, zKodu } from '../js/uloziste.js';
+import { readFileSync } from 'node:fs';
+import { jakUklada, doKodu, zKodu, doOdkazu, zOdkazu } from '../js/uloziste.js';
 
 const APPLE = 'AppleWebKit/605.1.15 (KHTML, like Gecko)';
 const SAFARI = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${APPLE} Version/26.0 Safari/605.1.15`;
@@ -70,4 +71,16 @@ test('z upraveného kódu se do aplikace dostanou jen čísla v mezích', () => 
   assert.deepEqual(zKodu(zabal({ l: 3, x: zle, v: [zle, zle], h: { 1: zle, 99: 1, [zle]: 1 }, d: [zle, 1e99, 5], p: zle, t: { z1_smery: [[zle], [500, 5, 1], [1, 1, 1]], [zle]: [[1, 1, 1]], constructor: [[1, 1, 1]] } }), MEZE), {
     level: 3, vstupni: null, hotove: {}, xp: 0, dny: ['2026-01-06'], posun: 0, testy: { z1_smery: [null, { nej: 100, body: 5, pokusu: 1 }] }
   });
+});
+
+test('odkaz na novou adresu s sebou vezme postup', () => {
+  const adresa = JSON.parse(readFileSync(new URL('../data/nastaveni.json', import.meta.url))).nova_adresa;
+  assert.match(adresa, /^https:\/\/[^/?#]+\/$/, 'za adresu se připojuje kód');
+  const stav = { level: 4, vstupni: null, hotove: { 3: { chyby: 1 } }, xp: 250, dny: ['2026-12-24'], posun: 0, testy: {} };
+  const url = new URL(doOdkazu(adresa, stav));
+  assert.equal(url.origin + url.pathname, adresa, 'postup je jen za #, na server nejde');
+  const z = zKodu(zOdkazu(url.hash));
+  assert.deepEqual([z.level, z.xp, z.dny, z.hotove], [4, 250, ['2026-12-24'], { 3: { chyby: 1 } }]);
+  assert.equal(doOdkazu(adresa, { ...stav, level: 0 }), adresa, 'kdo ještě nezačal, nemá co přenášet');
+  for (const h of ['', '#profil', '#testy/z1_lebka']) assert.equal(zOdkazu(h), null, h);
 });
