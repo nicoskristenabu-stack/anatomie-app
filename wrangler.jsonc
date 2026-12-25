@@ -8,5 +8,10 @@
   "assets": { "directory": ".", "run_worker_first": ["/api/*"] }, // co se na web nedává, je v .assetsignore
   "durable_objects": { "bindings": [{ "name": "UCTY", "class_name": "UcetObjekt" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UcetObjekt"] }],
-  "observability": { "enabled": false } // žádné záznamy o tom, kdo kdy co dělal
+  "observability": { "enabled": false }, // žádné záznamy o tom, kdo kdy co dělal
+  // Náhled, který Cloudflare postaví pro každou větev. Účty má vlastní a prázdné, na ty opravdové nedosáhne. Bez tohohle oddílu kontrola u pull requestu selže.
+  "previews": {
+    "vars": { "PIN": "ano" },
+    "durable_objects": { "bindings": [{ "name": "UCTY", "class_name": "UcetObjekt" }] }
+  }
 }

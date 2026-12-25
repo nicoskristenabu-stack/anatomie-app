@@ -47,7 +47,7 @@ Na vlastní adrese se jde přihlásit jménem a PINem. Postup se pak ukládá i 
 
 ## Web a přidání na plochu
 
-Web i účty běží na Cloudflare Workers, zdarma. Nastavení je ve `wrangler.jsonc`, co se na web nedává, v `.assetsignore`. Propojí se jednou v Cloudflare: **Workers & Pages → Create application → GitHub →** repozitář `anatomie-app` **→ Save and Deploy**, název nechat `anatomie-app`. Od té doby se do pár minut nasadí všechno, co se dostane do `main`.
+Web i účty běží na Cloudflare Workers, zdarma. Nastavení je ve `wrangler.jsonc`, co se na web nedává, v `.assetsignore`. Propojí se jednou v Cloudflare: **Workers & Pages → Create application → GitHub →** repozitář `anatomie-app` **→ Save and Deploy**, název nechat `anatomie-app`. Od té doby se do pár minut nasadí všechno, co se dostane do `main`. Každý pull request dostane vlastní náhled s oddělenými účty (oddíl `previews`).
 
 - **Přidání na plochu** nabízí aplikace na úvodní obrazovce a v profilu. Návody pro jednotlivá zařízení jsou v `prototyp/js/instalace.js`, název a ikona v `manifest.webmanifest`.
 - **Bez internetu** funguje celá, i s 3D modelem. Při první návštěvě se stáhne asi 6 MB.
