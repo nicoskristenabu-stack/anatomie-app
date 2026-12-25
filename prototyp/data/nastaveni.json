@@ -1,5 +1,6 @@
 {
-  "popis": "Pravidla levelů. Levely, body vstupního testu a pásma jsou v /osnova/osnova.json. druhy = na co se fáze ptá z databáze; nejvicNaPolozku = kolik otázek smí být v levelu o jedné kosti nebo svalu; podilVlastnich = největší podíl ručně psaných otázek, když databáze stačí; nejmensiPlocha3D = kolik cm² musí být na modelu vidět, aby se část dala hledat; volne = levely fáze jsou otevřené od začátku, nečekají na předchozí.",
+  "popis": "Pravidla levelů. Levely, body vstupního testu a pásma jsou v /osnova/osnova.json. druhy = na co se fáze ptá z databáze; nejvicNaPolozku = kolik otázek smí být v levelu o jedné kosti nebo svalu; podilVlastnich = největší podíl ručně psaných otázek, když databáze stačí; nejmensiPlocha3D = kolik cm² musí být na modelu vidět, aby se část dala hledat; volne = levely fáze jsou otevřené od začátku, nečekají na předchozí; nova_adresa = kam aplikace pošle lidi, kteří ji mají otevřenou na claude.ai.",
+  "nova_adresa": "https://anatomie-app.nicoskristenabu.workers.dev/",
   "xpZaOtazku": 10,
   "nejvicNaPolozku": 4,
   "podilVlastnich": 0.35,

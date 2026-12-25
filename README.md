@@ -32,6 +32,8 @@ Kontrolu tvorby otázek, pravidel testů, ukládání postupu, účtů a provozu
 
 Postup i výsledky testů se ukládají v prohlížeči, do `localStorage`, a kdo se přihlásí, má je i na serveru. V prohlížeči vydrží jen tam, kde aplikace běží na vlastní adrese. Když je vložená v cizí stránce, jako na claude.ai, Safari a každý prohlížeč na iPhonu postup po zavření smaže a Chrome se zakázanými cookies třetích stran ho neuloží vůbec. Aplikace to pozná, upozorní na to žlutou lištou a nabídne kód postupu, kterým se dá pokračovat příště nebo jinde. Rozhoduje o tom `prototyp/js/uloziste.js`.
 
+Kdo má aplikaci otevřenou na claude.ai, vidí nahoře lištu s odkazem na novou adresu. Odkaz s sebou vezme i postup: je v něm za `#`, takže nejde na server, a nová adresa ho po otevření uloží, nebo spojí s tím, co už tam je. Adresa se mění v `prototyp/data/nastaveni.json` (`nova_adresa`).
+
 ## Účty
 
 Na vlastní adrese se jde přihlásit jménem a PINem. Postup se pak ukládá i na server a na jiném zařízení se po přihlášení načte. E-mail ani nic dalšího se nechce.
@@ -45,7 +47,7 @@ Na vlastní adrese se jde přihlásit jménem a PINem. Postup se pak ukládá i 
 
 ## Web a přidání na plochu
 
-Web i účty běží na Cloudflare Workers, zdarma. Nastavení je ve `wrangler.jsonc`, co se na web nedává, v `.assetsignore`. Propojí se jednou v Cloudflare: **Workers & Pages → Create application → GitHub →** repozitář `anatomie-app` **→ Save and Deploy**, název nechat `anatomie-app`. Od té doby se do pár minut nasadí všechno, co se dostane do `main`.
+Web i účty běží na Cloudflare Workers, zdarma. Nastavení je ve `wrangler.jsonc`, co se na web nedává, v `.assetsignore`. Propojí se jednou v Cloudflare: **Workers & Pages → Create application → GitHub →** repozitář `anatomie-app` **→ Save and Deploy**, název nechat `anatomie-app`. Od té doby se do pár minut nasadí všechno, co se dostane do `main`. Každý pull request dostane vlastní náhled s oddělenými účty (oddíl `previews`).
 
 - **Přidání na plochu** nabízí aplikace na úvodní obrazovce a v profilu. Návody pro jednotlivá zařízení jsou v `prototyp/js/instalace.js`, název a ikona v `manifest.webmanifest`.
 - **Bez internetu** funguje celá, i s 3D modelem. Při první návštěvě se stáhne asi 6 MB.

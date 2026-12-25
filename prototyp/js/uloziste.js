@@ -29,3 +29,9 @@ export function zKodu(kod, meze) {
   const { restart, ...stav } = doStavu(d, { testy: {} }); // kolikrátý je to začátek, patří k účtu, ne ke kódu
   return stav;
 }
+
+const PRENOS = '#postup=';
+/** Odkaz na jinou adresu aplikace, který s sebou vezme i postup. Co je za #, prohlížeč serveru neposílá. */
+export const doOdkazu = (adresa, stav) => stav.level ? adresa + PRENOS + doKodu(stav) : adresa;
+/** Kód z takového odkazu, nebo null, když v adrese žádný není. */
+export const zOdkazu = hash => hash.startsWith(PRENOS) ? hash.slice(PRENOS.length) : null;
